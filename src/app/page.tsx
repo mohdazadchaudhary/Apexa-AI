@@ -18,6 +18,7 @@ import { TiltCard } from "@/components/motion/tilt-card";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
 const FEATURES = [
@@ -103,7 +104,13 @@ const FAQ = [
   },
 ] as const;
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const displayName = user?.email?.split("@")[0] ?? "Account";
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <header className="sticky top-0 z-40 border-b border-border bg-card/85 backdrop-blur-md">
@@ -130,9 +137,22 @@ export default function Home() {
 
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
-            <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>
-              Sign in
-            </Link>
+            {user ? (
+              <Link
+                href="/profile"
+                className={buttonVariants({ variant: "ghost", size: "sm" })}
+                aria-label={`Profile of ${displayName}`}
+              >
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-[10px] font-semibold text-primary">
+                  {displayName.charAt(0).toUpperCase()}
+                </span>
+                <span className="hidden sm:inline">{displayName}</span>
+              </Link>
+            ) : (
+              <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+                Sign in
+              </Link>
+            )}
             <Link href="/analyze" className={buttonVariants({ size: "sm" })}>
               Analyze resume
               <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -160,7 +180,7 @@ export default function Home() {
                 <h1 className="text-5xl font-semibold leading-[0.98] tracking-tight text-foreground sm:text-6xl lg:text-8xl">
                   Know what your
                   <br />
-                  resume <span className="bg-gradient-to-r from-[#F9706B] via-[#F9A03F] to-[#F6D53C] bg-clip-text text-transparent">proves</span>.
+                  resume <span className="bg-gradient-to-r from-[#F97316] via-[#EC4899] to-[#8B5CF6] bg-clip-text text-transparent">proves</span>.
                 </h1>
 
                 <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
