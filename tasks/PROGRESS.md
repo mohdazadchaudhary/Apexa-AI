@@ -4,7 +4,7 @@ Updated by every agent at the end of each stage.
 
 | Chunk | Name | Stage (1-7) | Status | Owner | Branch | Notes |
 |---|---|---|---|---|---|---|
-| C0 | Project setup | 1 | Not started | | chunk/C0-setup | |
+| C0 | Project setup | 7 | Accepted | Agent | chunk/C0-setup | Next.js 16 + Tailwind 4 + Vitest + ESLint 9 + CI |
 | C1 | Auth and data layer | | Not started | | | |
 | C2 | Role KB and config | | Not started | | | |
 | C3 | Upload and extraction | | Not started | | | |
@@ -26,6 +26,7 @@ Status values: Not started, In progress, In review, In testing, Accepted, Blocke
 |---|---|---|
 | 2026-12-15 | Scores computed by code; LLM only parses and writes advice | Explainable, deterministic |
 | 2026-12-15 | Minimum job requirements (salary, location, hours, workload) filter and rank roles | Replaces missing salary data source |
+| 2026-12-17 | Layered architecture with a pure domain core; no microservices | Single Next.js deploy, small team, serverless steps already isolate the pipeline |
 
 ## Open questions
 1. Final 8 to 10 roles and verified role data
