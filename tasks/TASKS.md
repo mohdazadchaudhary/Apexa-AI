@@ -56,25 +56,25 @@ Acceptance: invalid config fails fast with a clear message; roles endpoint retur
 
 ## C3 Upload and text extraction (M)
 Goal: resume file to clean text. (FR-IN-01/02, FR-EXT)
-- [ ] T3.1 File validation: type by extension + magic bytes, size 5 MB
-- [ ] T3.2 PDF extraction (unpdf) and DOCX extraction (mammoth)
-- [ ] T3.3 Text normalisation (whitespace, bullets, hyphenation)
-- [ ] T3.4 Scanned/short text detection (under 200 chars gives SCANNED_FILE)
-- [ ] T3.5 Store file in Supabase Storage; compute resume hash
-- [ ] T3.6 Unit tests with fixtures (good, docx, scanned)
+- [x] T3.1 File validation: type by extension + magic bytes, size 5 MB
+- [x] T3.2 PDF extraction (unpdf) and DOCX extraction (mammoth)
+- [x] T3.3 Text normalisation (whitespace, bullets, hyphenation)
+- [x] T3.4 Scanned/short text detection (under 200 chars gives SCANNED_FILE)
+- [x] T3.5 Store file in Supabase Storage; compute resume hash
+- [x] T3.6 Unit tests with fixtures (good, docx, scanned)
 Acceptance: AC-10; extraction tests pass; error codes match `docs/04-API.md`.
 
 ## C4 Redaction, LLM adapter and parsing (L)
 Goal: resume text to validated structured JSON. (FR-PAR)
-- [ ] T4.1 Redaction: email, phone formats (+91), name, address; tests
-- [ ] T4.2 LLM adapter interface + Gemini provider + Ollama provider; timeout
-- [ ] T4.3 ParsedResume Zod schema from `docs/03-DATA-MODEL.md`
-- [ ] T4.4 Parser prompt (docs/06) with delimiter and injection guard
-- [ ] T4.5 JSON extraction (strip fences), validate, retry once, then fallback
-- [ ] T4.6 Rule-based fallback parser (sections, skills from synonym table, months)
-- [ ] T4.7 Synonym normalisation of skills
-- [ ] T4.8 Cache by hash + role
-- [ ] T4.9 Tests: bad JSON, injection text, personal data absent from payload (AC-08)
+- [x] T4.1 Redaction: email, phone formats (+91), name, address; tests
+- [x] T4.2 LLM adapter interface + Gemini provider + Ollama provider; timeout
+- [x] T4.3 ParsedResume Zod schema from `docs/03-DATA-MODEL.md`
+- [x] T4.4 Parser prompt (docs/06) with delimiter and injection guard
+- [x] T4.5 JSON extraction (strip fences), validate, retry once, then fallback
+- [x] T4.6 Rule-based fallback parser (sections, skills from synonym table, months)
+- [x] T4.7 Synonym normalisation of skills
+- [x] T4.8 Cache by hash + role
+- [x] T4.9 Tests: bad JSON, injection text, personal data absent from payload (AC-08)
 Acceptance: AC-08; invalid LLM output never crashes; fallback sets `fallbackUsed`.
 
 ## C5 Scoring engine (M)

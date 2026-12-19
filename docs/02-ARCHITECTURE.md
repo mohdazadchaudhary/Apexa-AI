@@ -24,7 +24,7 @@ Browser (Next.js UI)
    v
 API route -> create analysis row (status queued) -> run pipeline steps
    |
-   +-> extract   (unpdf / mammoth) -> clean text
+   +-> extract   (unpdf / mammoth; scan -> multimodal LLM OCR) -> clean text
    +-> redact    (regex: name, email, phone)
    +-> parse     (LLM adapter -> Zod validate -> retry -> fallback)
    +-> enrich    (GitHub REST API; pasted LinkedIn text via parser)

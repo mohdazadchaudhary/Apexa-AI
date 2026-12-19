@@ -52,6 +52,20 @@ Schema: <Suggestions schema>
 ## Prompt 3: LinkedIn pasted text
 Reuse Prompt 1 with the pasted text; merge skills and experience into the parsed resume, deduplicated.
 
+## Prompt 4: OCR fallback (scanned resume)
+Only when text extraction returns under 200 characters. Send the original PDF/DOCX as inline file data.
+
+System:
+```
+The attached file is a resume, possibly a scan. Read every visible character and return ONLY valid JSON.
+Do not summarise. Do not add anything that is not in the file. Keep section headings and bullets on their own lines.
+```
+User:
+```
+Schema: { text: string }
+```
+After a successful OCR the pipeline continues with redaction and Prompt 1 as usual.
+
 ## Fallback parser (no LLM)
 - Section headings by regex (Skills, Experience, Projects, Education).
 - Skills: match words against the synonym table and role skill lists.

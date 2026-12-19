@@ -7,7 +7,9 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=        # server only
 LLM_PROVIDER=gemini               # gemini | ollama
 GEMINI_API_KEY=                   # server only
+GEMINI_MODEL=gemini-2.0-flash      # optional override
 OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama3.1              # optional override
 GITHUB_TOKEN=                     # server only, read-only public data
 ANALYSES_PER_HOUR=5
 ```
