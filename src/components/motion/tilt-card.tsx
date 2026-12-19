@@ -18,19 +18,19 @@ export function TiltCard({
   children,
   className,
   contentClassName,
-  maxTilt = 2,
+  maxTilt = motionTokens.distance.tilt,
 }: TiltCardProps) {
   const reducedMotion = useReducedMotionPreference();
   const pointerX = useMotionValue(0.5);
   const pointerY = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(pointerY, [0, 1], [maxTilt, -maxTilt]), {
-    stiffness: 300,
-    damping: 30,
-  });
-  const rotateY = useSpring(useTransform(pointerX, [0, 1], [-maxTilt, maxTilt]), {
-    stiffness: 300,
-    damping: 30,
-  });
+  const rotateX = useSpring(
+    useTransform(pointerY, [0, 1], [maxTilt, -maxTilt]),
+    motionTokens.spring.gentle
+  );
+  const rotateY = useSpring(
+    useTransform(pointerX, [0, 1], [-maxTilt, maxTilt]),
+    motionTokens.spring.gentle
+  );
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     if (reducedMotion || event.pointerType !== "mouse") return;
@@ -59,7 +59,6 @@ export function TiltCard({
       <motion.div
         className={cn("motion-tilt-card", contentClassName)}
         style={{ rotateX: reducedMotion ? 0 : rotateX, rotateY: reducedMotion ? 0 : rotateY }}
-        transition={motionTokens.spring.gentle}
       >
         {children}
         <span className="motion-tilt-glare" aria-hidden="true" />

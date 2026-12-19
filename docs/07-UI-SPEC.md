@@ -51,6 +51,10 @@ Empty (no analyses), loading skeletons, failed (message + retry), fallback notic
 
 Labels on all inputs, focus rings, chart data also available as a table, alt text on icons.
 
+## Motion
+
+Use the typed timing and spring values in `src/lib/motion/` for interaction and route transitions. Keep movement short and tied to meaningful state changes; use opacity and transforms for overlays and entrances. Cards only lift on fine pointer hover. Avoid continuous decorative movement and broad `transition: all` rules. The global Motion provider and CSS `prefers-reduced-motion` rules must honor the user setting; keyboard access and immediate actions must never depend on animation completion. Validate the main navigation, dialogs, JD inspector, profile theme control, resume improver tabs, and analysis progress on desktop and narrow mobile widths.
+
 ## /builder resume workspace
 
 Use a compact split pane with controlled Contact, Summary, Experience, Projects, Education, Skills, and Certifications fields. Section order is changed with labeled up/down controls. Resume content is saved locally in the browser and is not written to the analysis database. The preview uses selectable single-column text with standard headings; A4/Letter print size is selected before browser PDF export. The JD inspector shows deterministic recognized-keyword coverage, matched keywords, missing hard skills, and section/format checks. Bullet suggestions are shown for review before applying and must not add unsupported metrics or skills.

@@ -695,8 +695,8 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
 
                 <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-secondary">
                   <div
-                    className="h-full rounded-full bg-primary transition-all"
-                    style={{ width: `${role.profileFit}%` }}
+                    className="h-full origin-left rounded-full bg-primary transition-transform duration-[var(--motion-standard)] ease-[var(--motion-ease-standard)]"
+                    style={{ transform: `scaleX(${role.profileFit / 100})` }}
                   />
                 </div>
 

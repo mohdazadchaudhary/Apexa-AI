@@ -224,6 +224,18 @@ Goal: adapt the existing Apexa experience to a premium dark product aesthetic wh
 - [ ] T15.5 Update UI/design docs and validate the production build
       Acceptance: the app opens in dark mode by default, the home theme toggle switches themes without layout overflow, and resume analysis/editor behavior remains intact. Do not add fabricated testimonials, logos, user counts, or pricing.
 
+## C16 Advanced motion system (M) — design extension
+
+Goal: add a consistent, restrained motion language to the existing Apexa interface using the installed Motion dependency and free Transitions.dev patterns.
+
+- [ ] T16.1 Define typed motion durations, easing, spring, and reusable reveal/swap variants
+- [ ] T16.2 Add shared card, control, theme, toggle, and route transition behavior
+- [ ] T16.3 Animate nav indicators, menus, mobile nav, dialogs, JD inspector, tabs, and analysis progress state changes
+- [ ] T16.4 Respect reduced motion and keyboard/mobile interaction; avoid layout-thrashing and broad `transition: all`
+- [ ] T16.5 Audit shared CSS tokens, existing durations, and animation conflicts; update UI motion docs
+- [ ] T16.6 Validate lint, typecheck, tests, desktop/mobile behavior, keyboard operation, and reduced-motion behavior
+      Acceptance: existing analysis and resume workflows remain functional, shared motion values are tokenized, reduced-motion preference removes nonessential movement, and all validation checks pass.
+
 ---
 
 ## Risk buffer

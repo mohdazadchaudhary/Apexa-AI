@@ -19,7 +19,7 @@ export const staggerVariants: Variants = {
   visible: {
     transition: {
       delayChildren: motionTokens.duration.micro,
-      staggerChildren: 0.04,
+      staggerChildren: motionTokens.duration.stagger,
     },
   },
 };
@@ -27,23 +27,27 @@ export const staggerVariants: Variants = {
 export const staggerItemVariants: Variants = revealVariants;
 
 export const swapVariants: Variants = {
-  initial: { opacity: 0, y: motionTokens.distance.subtle, filter: "blur(2px)" },
+  initial: {
+    opacity: 0,
+    y: motionTokens.distance.subtle,
+    filter: `blur(${motionTokens.blur.small}px)`,
+  },
   animate: {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
     transition: {
       duration: motionTokens.duration.fast,
-      ease: "easeInOut",
+      ease: motionTokens.ease.standard,
     },
   },
   exit: {
     opacity: 0,
     y: -motionTokens.distance.subtle,
-    filter: "blur(2px)",
+    filter: `blur(${motionTokens.blur.small}px)`,
     transition: {
       duration: motionTokens.duration.micro,
-      ease: "easeInOut",
+      ease: motionTokens.ease.standard,
     },
   },
 };

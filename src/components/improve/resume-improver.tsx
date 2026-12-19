@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type DragEvent, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import {
   AlertCircle,
   AlertTriangle,
@@ -385,7 +386,7 @@ export function ResumeImprover({
                 onDragLeave={onDragLeave}
                 onDrop={onDrop}
                 className={cn(
-                  "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-9 text-center transition-all",
+                  "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-9 text-center transition-[color,border-color,background-color,box-shadow] duration-[var(--motion-fast)]",
                   isDragging
                     ? "border-primary bg-accent/60"
                     : "border-border bg-background/60 hover:border-primary/60 hover:bg-accent/30"
@@ -708,12 +709,22 @@ export function ResumeImprover({
                   className={cn(
                     "inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer",
                     activeTab === tab.id
-                      ? "bg-primary text-primary-foreground shadow-xs"
-                      : "bg-card text-muted-foreground border border-border hover:text-foreground"
+                      ? "relative z-0 text-primary-foreground"
+                      : "relative z-0 bg-card text-muted-foreground border border-border hover:text-foreground"
                   )}
                 >
+                  {activeTab === tab.id && (
+                    <motion.span
+                      layoutId="improver-tab-indicator"
+                      className="absolute inset-0 z-0 rounded-lg bg-primary shadow-xs"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      aria-hidden
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-2">
                   <tab.Icon className="h-4 w-4" aria-hidden />
                   {tab.label}
+                  </span>
                 </button>
               ))}
             </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { motion } from "framer-motion";
 import {
   Camera,
   Code2,
@@ -340,12 +341,22 @@ export function ProfileEditor({
               role="radio"
               aria-checked={theme === value}
               onClick={() => applyTheme(value)}
-              className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
-                theme === value ? "bg-card text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground"
+              className={`relative flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium transition-colors duration-[var(--motion-fast)] cursor-pointer ${
+                theme === value ? "text-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
             >
+              {theme === value && (
+                <motion.span
+                  layoutId="profile-theme-indicator"
+                  className="absolute inset-0 z-0 rounded-lg bg-card shadow-xs"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  aria-hidden
+                />
+              )}
+              <span className="relative z-10 inline-flex items-center gap-1.5">
               <Icon className="h-3.5 w-3.5" aria-hidden />
               {label}
+              </span>
             </button>
           ))}
         </div>

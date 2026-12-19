@@ -23,8 +23,13 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
       initial={reducedMotion ? false : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.14 }}
-      variants={revealVariants}
-      transition={{ delay, duration: motionTokens.duration.standard }}
+      variants={{
+        ...revealVariants,
+        visible: {
+          ...revealVariants.visible,
+          transition: { duration: motionTokens.duration.standard, delay },
+        },
+      }}
     >
       {children}
     </motion.div>

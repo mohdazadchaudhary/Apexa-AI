@@ -1,8 +1,12 @@
 "use client";
 
 import * as React from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 
+import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
+import { motionTokens } from "@/lib/motion/tokens";
+import { motionTransitions } from "@/lib/motion/transitions";
 import { cn } from "@/lib/utils";
 
 interface DialogProps {
@@ -26,6 +30,7 @@ export function Dialog({
   className,
 }: DialogProps) {
   const titleId = React.useId();
+  const reducedMotion = useReducedMotionPreference();
 
   React.useEffect(() => {
     if (!open) return;
@@ -36,26 +41,34 @@ export function Dialog({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onClose]);
 
-  if (!open) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={titleId}
-    >
-      <div
-        className="fixed inset-0 bg-foreground/40 transition-opacity"
-        onClick={onClose}
-        aria-hidden
-      />
-      <div
-        className={cn(
-          "relative z-10 w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)]",
-          className
-        )}
-      >
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          initial={reducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0, transition: motionTransitions.exit }}
+          transition={motionTransitions.enter}
+        >
+          <div
+            className="fixed inset-0 bg-foreground/40"
+            onClick={onClose}
+            aria-hidden
+          />
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            initial={reducedMotion ? false : { opacity: 0, scale: motionTokens.scale.dialog, y: motionTokens.distance.small }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: motionTokens.scale.dialog, y: 4, transition: motionTransitions.exit }}
+            transition={motionTokens.spring.responsive}
+            className={cn(
+              "relative z-10 w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)]",
+              className
+            )}
+          >
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
             <h2 id={titleId} className="text-lg font-semibold text-foreground">
@@ -75,7 +88,9 @@ export function Dialog({
           </button>
         </div>
         <div className="mt-5">{children}</div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

@@ -30,8 +30,10 @@ export function ThemeToggle() {
       aria-label="Toggle dark mode"
       title="Toggle dark mode"
     >
-      <Moon className="h-4 w-4 dark:hidden" aria-hidden />
-      <Sun className="hidden h-4 w-4 dark:block" aria-hidden />
+      <span className="theme-toggle-icons relative flex h-4 w-4" aria-hidden="true">
+        <Moon className="theme-icon theme-icon-moon absolute inset-0 h-4 w-4" />
+        <Sun className="theme-icon theme-icon-sun absolute inset-0 h-4 w-4" />
+      </span>
     </Button>
   );
 }

@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 
 import { AppFooter } from "@/components/layout/app-footer";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
+import { TiltCard } from "@/components/motion/tilt-card";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -125,6 +127,7 @@ export default function Home() {
         <section className="premium-hero overflow-hidden border-b border-border">
           <div className="mx-auto max-w-6xl px-4 pb-16 pt-20 sm:px-6 sm:pt-28 lg:pb-20">
             <div className="mx-auto max-w-4xl space-y-7 text-center">
+              <Reveal className="space-y-7">
               <Badge variant="default" className="px-3 py-1">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
                 Evidence-based resume analysis
@@ -163,11 +166,12 @@ export default function Home() {
                   Exportable visual report
                 </span>
               </div>
+              </Reveal>
             </div>
 
             {/* Hero Preview Card */}
             <div className="mx-auto mt-16 max-w-4xl">
-              <div className="rounded-lg border border-border bg-card p-5 shadow-[var(--surface-shadow)] sm:p-7">
+              <TiltCard className="rounded-lg" contentClassName="rounded-lg border border-border bg-card p-5 shadow-[var(--surface-shadow)] sm:p-7">
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <div>
                     <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
@@ -226,7 +230,7 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </TiltCard>
             </div>
           </div>
         </section>
@@ -271,11 +275,11 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerGroup className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((feature) => (
-              <div
+              <StaggerItem
                 key={feature.title}
-                className="rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)] transition-colors duration-200 hover:border-primary/40"
+                className="motion-card rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)]"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent text-primary">
                   <feature.icon className="h-5 w-5" aria-hidden />
@@ -284,9 +288,9 @@ export default function Home() {
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {feature.description}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </section>
 
         {/* How it works */}
@@ -301,11 +305,11 @@ export default function Home() {
               </h2>
             </div>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <StaggerGroup className="mt-10 grid gap-6 md:grid-cols-3">
               {STEPS.map((item) => (
-                <div
+                <StaggerItem
                   key={item.step}
-                  className="rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)]"
+                  className="motion-card rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)]"
                 >
                   <span className="font-mono text-xs font-bold text-primary">
                     STEP {item.step}
@@ -314,9 +318,9 @@ export default function Home() {
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
 
             <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:p-8">
               <div className="space-y-1">

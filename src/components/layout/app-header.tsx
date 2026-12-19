@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronDown,
   FileText,
@@ -19,6 +20,9 @@ import {
 import { signOut } from "@/app/actions/auth";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
+import { motionTokens } from "@/lib/motion/tokens";
+import { motionTransitions } from "@/lib/motion/transitions";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -40,6 +44,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const reducedMotion = useReducedMotionPreference();
   const menuRef = useRef<HTMLDivElement>(null);
 
   const displayName = userEmail ? userEmail.split("@")[0] : "Account";
@@ -90,13 +95,21 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "border-b-2 px-3 py-1.5 text-sm font-medium transition-colors",
+                    "relative px-3 py-1.5 text-sm font-medium transition-colors duration-[var(--motion-fast)]",
                     active
-                      ? "border-primary text-foreground"
-                      : "border-transparent text-muted-foreground hover:text-foreground"
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {link.label}
+                  {active && (
+                    <motion.span
+                      layoutId="app-nav-indicator"
+                      className="absolute inset-x-3 -bottom-[1.125rem] h-0.5 rounded-full bg-primary"
+                      transition={reducedMotion ? { duration: 0 } : motionTokens.spring.responsive}
+                      aria-hidden
+                    />
+                  )}
                 </Link>
               );
             })}
@@ -130,16 +143,22 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
               <span className="hidden sm:inline max-w-[120px] truncate">{displayName}</span>
               <ChevronDown
                 className={cn(
-                  "h-3.5 w-3.5 text-muted-foreground transition-transform duration-150",
+                  "h-3.5 w-3.5 text-muted-foreground transition-transform duration-[var(--motion-fast)]",
                   menuOpen && "rotate-180"
                 )}
                 aria-hidden
               />
             </button>
 
+            <AnimatePresence>
             {menuOpen && (
-              <div
+              <motion.div
                 role="menu"
+                initial={reducedMotion ? false : { opacity: 0, y: -4, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -2, scale: 0.99, transition: { duration: motionTokens.duration.fast } }}
+                transition={motionTransitions.enter}
+                style={{ transformOrigin: "top right" }}
                 className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-border bg-card p-1.5 shadow-[var(--surface-shadow)]"
               >
                 {userEmail && (
@@ -199,8 +218,9 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
                     Sign out
                   </button>
                 </form>
-              </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </div>
 
           <Button
@@ -212,13 +232,32 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           >
-            {mobileOpen ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={mobileOpen ? "close" : "menu"}
+                initial={reducedMotion ? false : { opacity: 0, rotate: -35, scale: 0.88 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 35, scale: 0.88, transition: { duration: motionTokens.duration.micro } }}
+                transition={{ duration: motionTokens.duration.fast, ease: motionTokens.ease.standard }}
+                className="flex"
+              >
+                {mobileOpen ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+              </motion.span>
+            </AnimatePresence>
           </Button>
         </div>
       </div>
 
+      <AnimatePresence initial={false}>
       {mobileOpen && (
-        <div className="border-t border-border bg-card px-4 py-3 xl:hidden">
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={{ opacity: 0, height: 0, transition: { duration: motionTokens.duration.fast } }}
+                transition={motionTransitions.enter}
+          className="overflow-hidden border-t border-border bg-card xl:hidden"
+        >
+          <div className="px-4 py-3">
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
@@ -249,8 +288,10 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
               </Link>
             </div>
           </nav>
-        </div>
+          </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </header>
   );
 }
