@@ -1,10 +1,12 @@
 import { LlmError, type LlmCompleteArgs, type LlmProvider } from "./types";
 
 const API_BASE = "https://generativelanguage.googleapis.com/v1beta";
-const DEFAULT_MODEL = "gemini-2.0-flash";
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
 interface GeminiPart {
   text?: string;
+  /** Reasoning parts of thinking models - never part of the answer. */
+  thought?: boolean;
   inline_data?: { mime_type: string; data: string };
 }
 
@@ -56,7 +58,10 @@ export class GeminiProvider implements LlmProvider {
 
     const data = (await response.json()) as GeminiResponse;
     const text =
-      data.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("") ?? "";
+      data.candidates?.[0]?.content?.parts
+        ?.filter((part) => !part.thought)
+        .map((part) => part.text ?? "")
+        .join("") ?? "";
     if (!text.trim()) {
       throw new LlmError("LLM_UNAVAILABLE", "The AI provider returned an empty response.");
     }

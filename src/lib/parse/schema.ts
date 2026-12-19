@@ -14,8 +14,13 @@ export const SKILL_CATEGORIES = [
 
 export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
 
+/** LLMs commonly send null for "unknown" - treat it as absent. */
+function optional<T extends z.ZodType>(schema: T) {
+  return z.preprocess((value) => (value === null ? undefined : value), schema.optional());
+}
+
 export const ParsedResumeSchema = z.object({
-  college: z.string().optional(),
+  college: optional(z.string()),
   cgpa: z.number().nullable().optional(),
   skills: z
     .array(z.object({ name: z.string().min(1), category: z.enum(SKILL_CATEGORIES) }))
@@ -24,7 +29,7 @@ export const ParsedResumeSchema = z.object({
     .array(
       z.object({
         title: z.string(),
-        company: z.string().optional(),
+        company: optional(z.string()),
         months: z.number().int().min(0),
         bullets: z.array(z.string()),
       })
@@ -37,20 +42,20 @@ export const ParsedResumeSchema = z.object({
         tech: z.array(z.string()),
         bullets: z.array(z.string()),
         has_metrics: z.boolean(),
-        link: z.string().optional(),
+        link: optional(z.string()),
       })
     )
     .default([]),
   education: z
-    .array(z.object({ degree: z.string(), year: z.number().int().optional() }))
+    .array(z.object({ degree: z.string(), year: optional(z.number().int()) }))
     .default([]),
   certifications: z.array(z.string()).default([]),
   links: z
     .object({
-      github: z.string().optional(),
-      linkedin: z.string().optional(),
-      figma: z.string().optional(),
-      other: z.array(z.string()).optional(),
+      github: optional(z.string()),
+      linkedin: optional(z.string()),
+      figma: optional(z.string()),
+      other: optional(z.array(z.string())),
     })
     .default({}),
 });
