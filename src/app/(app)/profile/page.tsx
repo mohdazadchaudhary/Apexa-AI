@@ -1,139 +1,217 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Mail, User, ShieldCheck, Clock, FileText } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { redirect } from "next/navigation";
+import {
+  ArrowUpRight,
+  Award,
+  Clock,
+  FileText,
+  LogOut,
+  Plus,
+  ShieldCheck,
+  User,
+} from "lucide-react";
 
-export default function ProfilePage() {
+import { signOut } from "@/app/actions/auth";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { getRole } from "@/lib/config";
+import { listAnalyses } from "@/lib/supabase/repositories/analyses";
+import { createClient } from "@/lib/supabase/server";
+
+export default async function ProfilePage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) redirect("/login");
+
+  const rows = await listAnalyses(supabase, user.id);
+  const completedScores = rows
+    .map((row) => (row.scores as { profileFit?: number } | null)?.profileFit)
+    .filter((score): score is number => typeof score === "number");
+
+  const averageScore =
+    completedScores.length > 0
+      ? Math.round(completedScores.reduce((sum, s) => sum + s, 0) / completedScores.length)
+      : null;
+
+  const email = user.email ?? "Unknown";
+  const initial = email.charAt(0).toUpperCase();
+  const joinedDate = user.created_at
+    ? new Date(user.created_at).toLocaleDateString(undefined, {
+        month: "short",
+        year: "numeric",
+      })
+    : "—";
+  const emailVerified = Boolean(user.email_confirmed_at);
+
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 space-y-8">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-orange-100 bg-gradient-to-r from-orange-50 to-pink-50 p-8 shadow-lg"
-      >
-        <div className="flex items-center gap-4 mb-6">
-          <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center text-orange-600 text-2xl font-bold shadow-lg">
-            U
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold text-slate-800">Your Profile</h1>
-            <p className="text-orange-700 text-sm">unknown.h.timeverse@gmail.com</p>
-          </div>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-4">
-          {[
-            {
-              icon: User,
-              label: "Account",
-              value: "unknown.h.timeverse@gmail.com",
-              color: "text-orange-600",
-            },
-            {
-              icon: ShieldCheck,
-              label: "Email verified",
-              value: "Yes",
-              color: "text-green-600",
-            },
-            {
-              icon: Clock,
-              label: "Member since",
-              value: "Dec 2026",
-              color: "text-purple-600",
-            },
-            {
-              icon: Mail,
-              label: "Notifications",
-              value: "On",
-              color: "text-blue-600",
-            },
-          ].map((item) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="rounded-lg border border-slate-100 bg-white p-4 flex items-center gap-4"
-            >
-              <div className={`p-2 rounded-lg ${item.color} bg-${item.color.split("-")[0]}-50 flex items-center justify-center`}>
-                <item.icon className="h-5 w-5" aria-hidden />
+    <main className="mx-auto max-w-5xl px-4 py-8 space-y-6 sm:px-6 sm:py-10">
+      {/* Profile Header Card */}
+      <Card>
+        <CardContent className="p-6 sm:p-8">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-2xl font-bold text-primary">
+                {initial}
               </div>
-              <div>
-                <p className="text-xs text-slate-400 uppercase font-semibold">{item.label}</p>
-                <p className="text-sm font-medium text-slate-700">{item.value}</p>
+              <div className="min-w-0">
+                <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                  {email.split("@")[0]}
+                </h1>
+                <p className="truncate text-sm text-muted-foreground">{email}</p>
               </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
+            </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-        >
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-bold text-slate-800">Account Settings</h2>
-            <Button variant="outline" size="sm">Save changes</Button>
+            <form action={signOut}>
+              <Button type="submit" variant="outline" size="sm">
+                <LogOut className="h-4 w-4" aria-hidden />
+                Sign out
+              </Button>
+            </form>
           </div>
-          <div className="space-y-3">
-            <div className="flex items-center justify-between p-3 rounded-lg border border-slate-100">
-              <span className="text-sm text-slate-600">Email notifications</span>
-              <Button variant="outline" size="sm" className="h-7 px-3">
-                On
-              </Button>
-            </div>
-            <div className="flex items-center justify-between p-3 rounded-lg border border-slate-100">
-              <span className="text-sm text-slate-600">Marketing emails</span>
-              <Button variant="outline" size="sm" className="h-7 px-3">
-                Off
-              </Button>
-            </div>
-            <div className="flex items-center justify-between p-3 rounded-lg border border-orange-100 bg-orange-50">
-              <span className="text-sm text-orange-800 font-medium">Delete account</span>
-              <Button variant="outline" size="sm" className="text-red-600 border-red-200 hover:bg-red-50">
-                Delete
-              </Button>
-            </div>
-          </div>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-        >
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-bold text-slate-800">Past Analyses</h2>
-            <Link href="/history" className="text-sm font-medium text-orange-600 hover:underline">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl border border-border bg-background/60 p-4">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <User className="h-3.5 w-3.5 text-primary" aria-hidden />
+                <span>Account status</span>
+              </div>
+              <p className="mt-1.5 text-sm font-semibold text-foreground">Active</p>
+            </div>
+
+            <div className="rounded-xl border border-border bg-background/60 p-4">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden />
+                <span>Email verification</span>
+              </div>
+              <p className="mt-1.5 text-sm font-semibold text-foreground">
+                {emailVerified ? "Verified" : "Pending"}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-border bg-background/60 p-4">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <Clock className="h-3.5 w-3.5 text-sky-600" aria-hidden />
+                <span>Member since</span>
+              </div>
+              <p className="mt-1.5 text-sm font-semibold text-foreground">{joinedDate}</p>
+            </div>
+
+            <div className="rounded-xl border border-border bg-background/60 p-4">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <Award className="h-3.5 w-3.5 text-amber-600" aria-hidden />
+                <span>Average fit score</span>
+              </div>
+              <p className="mt-1.5 font-mono text-sm font-bold text-foreground">
+                {averageScore !== null ? `${averageScore}/100` : "—"}
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="grid gap-6 lg:grid-cols-12">
+        {/* Privacy & Data */}
+        <Card className="lg:col-span-5">
+          <CardHeader>
+            <CardTitle>Privacy & Data</CardTitle>
+            <CardDescription>
+              How Apexa protects your resume and personal information.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm">
+            <div className="rounded-xl border border-border bg-background/60 p-3.5">
+              <p className="font-medium text-foreground">Row-level isolation</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Only your authenticated session can read or delete your analyses and uploaded files.
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-background/60 p-3.5">
+              <p className="font-medium text-foreground">Automatic PII redaction</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Name, email, and phone are removed before any external AI call.
+              </p>
+            </div>
+            <div className="pt-1">
+              <Link href="/history" className={buttonVariants({ variant: "outline", size: "sm" })}>
+                Manage saved analyses
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Recent Analyses */}
+        <Card className="lg:col-span-7">
+          <CardHeader className="flex flex-row items-center justify-between gap-2">
+            <div>
+              <CardTitle>Recent Analyses</CardTitle>
+              <CardDescription className="mt-1">
+                Your latest resume evaluations ({rows.length} total).
+              </CardDescription>
+            </div>
+            <Link href="/history" className="text-xs font-semibold text-primary hover:underline">
               View all
             </Link>
-          </div>
-          <div className="space-y-3">
-            <div className="flex items-center justify-between p-3 rounded-lg border border-slate-100">
-              <div className="flex items-center gap-3">
-                <FileText className="h-5 w-5 text-slate-400" aria-hidden />
-                <div>
-                  <p className="text-sm font-medium text-slate-700">Backend Developer</p>
-                  <p className="text-xs text-slate-500">Resume upload · Today</p>
-                </div>
+          </CardHeader>
+          <CardContent>
+            {rows.length === 0 ? (
+              <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border p-8 text-center">
+                <FileText className="h-6 w-6 text-muted-foreground" aria-hidden />
+                <p className="text-sm text-muted-foreground">No analyses recorded yet.</p>
+                <Link href="/analyze" className={buttonVariants({ size: "sm" })}>
+                  <Plus className="h-4 w-4" aria-hidden />
+                  Analyze a resume
+                </Link>
               </div>
-              <span className="text-sm font-bold text-orange-600">44/100</span>
-            </div>
-            <div className="flex items-center justify-between p-3 rounded-lg border border-slate-100">
-              <div className="flex items-center gap-3">
-                <FileText className="h-5 w-5 text-slate-400" aria-hidden />
-                <div>
-                  <p className="text-sm font-medium text-slate-700">Android Developer</p>
-                  <p className="text-xs text-slate-500">Resume upload · Yesterday</p>
-                </div>
+            ) : (
+              <div className="space-y-2.5">
+                {rows.slice(0, 4).map((row) => {
+                  const roleTitle = getRole(row.target_role_id)?.title ?? row.target_role_id;
+                  const score =
+                    (row.scores as { profileFit?: number } | null)?.profileFit ?? null;
+                  return (
+                    <Link
+                      key={row.id}
+                      href={`/analyses/${row.id}`}
+                      className="flex items-center justify-between rounded-xl border border-border bg-background/50 p-3.5 transition-colors hover:border-stone-300 hover:bg-secondary/40"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
+                          <FileText className="h-4 w-4" aria-hidden />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-foreground">
+                            {roleTitle}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            {new Date(row.created_at).toLocaleDateString(undefined, {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            })}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2.5 shrink-0">
+                        {score !== null ? (
+                          <Badge variant="default" className="font-mono">
+                            {score}/100
+                          </Badge>
+                        ) : (
+                          <Badge variant="secondary">{row.status}</Badge>
+                        )}
+                        <ArrowUpRight className="h-4 w-4 text-muted-foreground" aria-hidden />
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
-              <span className="text-sm font-bold text-orange-600">36/100</span>
-            </div>
-          </div>
-        </motion.div>
+            )}
+          </CardContent>
+        </Card>
       </div>
     </main>
   );

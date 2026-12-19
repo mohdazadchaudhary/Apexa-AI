@@ -14,7 +14,7 @@ export default async function AnalysisPage({ params }: { params: Promise<{ id: s
   if (!row) notFound();
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
+    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <AnalysisProgress
         analysisId={row.id}
         initialStatus={row.status}

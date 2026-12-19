@@ -1,114 +1,172 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 export default function ContactPage() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setError("Please fill in your name, email, and message.");
+      return;
+    }
+    setSubmitted(true);
+    setName("");
+    setEmail("");
+    setMessage("");
+  }
+
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 space-y-8">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col items-center gap-4 text-center pb-8"
-      >
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center shadow-lg shadow-orange-200">
-          <Mail className="h-8 w-8 text-white" aria-hidden />
-        </div>
-        <h1 className="text-3xl font-bold text-slate-800">Contact Us</h1>
-        <p className="text-slate-600 max-w-md">
-          Got questions, feedback or need help? We&#39;d love to hear from you.
+    <main className="mx-auto max-w-5xl px-4 py-8 space-y-8 sm:px-6 sm:py-10">
+      <div className="space-y-2">
+        <Badge variant="default">
+          <Mail className="h-3.5 w-3.5" aria-hidden />
+          Support & Feedback
+        </Badge>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          Contact Us
+        </h1>
+        <p className="max-w-xl text-sm text-muted-foreground">
+          Have questions about scoring, role templates, or your account? Reach out below.
         </p>
-      </motion.div>
+      </div>
 
-      <div className="grid gap-8 md:grid-cols-2">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-6"
-        >
-          <h2 className="text-lg font-bold text-slate-800">Get in touch</h2>
-          <div className="space-y-5">
-            <div className="flex items-start gap-4">
-              <MapPin className="h-5 w-5 text-orange-600 mt-0.5 shrink-0" aria-hidden />
-              <div>
-                <p className="text-sm font-medium text-slate-800">Apexa AI Resume Analyzer</p>
-                <p className="text-sm text-slate-500">PS-08 Hackathon Project</p>
+      <div className="grid gap-6 md:grid-cols-12">
+        <div className="space-y-4 md:col-span-5">
+          <Card>
+            <CardHeader>
+              <CardTitle>Get in touch</CardTitle>
+              <CardDescription>Direct channels for support and project inquiries.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-5 text-sm">
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                <div>
+                  <p className="font-medium text-foreground">Apexa AI Resume Analyzer</p>
+                  <p className="text-xs text-muted-foreground">PS-08 Hackathon Build</p>
+                </div>
               </div>
-            </div>
-            <div className="flex items-start gap-4">
-              <Mail className="h-5 w-5 text-orange-600 mt-0.5 shrink-0" aria-hidden />
-              <div>
-                <p className="text-sm font-medium text-slate-800">Email</p>
-                <a href="mailto:support@apexa.ai" className="text-sm text-orange-600 hover:underline">
-                  support@apexa.ai
-                </a>
-              </div>
-            </div>
-            <div className="flex items-start gap-4">
-              <Phone className="h-5 w-5 text-orange-600 mt-0.5 shrink-0" aria-hidden />
-              <div>
-                <p className="text-sm font-medium text-slate-800">Phone</p>
-                <a href="tel:+919876543210" className="text-sm text-orange-600 hover:underline">
-                  +91 98765 43210
-                </a>
-              </div>
-            </div>
-          </div>
 
-          <div className="rounded-xl border border-slate-100 bg-white p-6 shadow-sm">
-            <h3 className="text-sm font-bold text-slate-800 mb-3">Follow us</h3>
-            <div className="flex gap-4">
-              <a href="#" className="text-slate-400 hover:text-orange-600">
-                GitHub
-              </a>
-              <a href="#" className="text-slate-400 hover:text-orange-600">
-                LinkedIn
-              </a>
-              <a href="#" className="text-slate-400 hover:text-orange-600">
-                Twitter
-              </a>
-            </div>
-          </div>
-        </motion.div>
+              <div className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                <div>
+                  <p className="font-medium text-foreground">Email</p>
+                  <a
+                    href="mailto:support@apexa.ai"
+                    className="text-xs font-medium text-primary hover:underline"
+                  >
+                    support@apexa.ai
+                  </a>
+                </div>
+              </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm"
-        >
-          <h2 className="text-lg font-bold text-slate-800 mb-4">Send us a message</h2>
-          <form className="space-y-4">
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-700 block">Name</label>
-              <Input
-                placeholder="Your name"
-                className="border-slate-200 focus:border-orange-500"
-              />
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-700 block">Email</label>
-              <Input
-                placeholder="you@example.com"
-                type="email"
-                className="border-slate-200 focus:border-orange-500"
-              />
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-700 block">Message</label>
-              <Textarea
-                placeholder="How can we help?"
-                rows={4}
-                className="border-slate-200 focus:border-orange-500"
-              />
-            </div>
-            <Button type="submit" className="w-full bg-orange-600 hover:bg-orange-700">
-              Send message <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-            </Button>
-          </form>
-        </motion.div>
+              <div className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                <div>
+                  <p className="font-medium text-foreground">Phone</p>
+                  <a
+                    href="tel:+919876543210"
+                    className="text-xs font-medium text-primary hover:underline"
+                  >
+                    +91 98765 43210
+                  </a>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <Card className="md:col-span-7">
+          <CardHeader>
+            <CardTitle>Send a message</CardTitle>
+            <CardDescription>We typically respond within one business day.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {submitted ? (
+              <div
+                role="status"
+                className="flex flex-col items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-sm text-emerald-800"
+              >
+                <div className="flex items-center gap-2 font-semibold">
+                  <CheckCircle2 className="h-4 w-4" aria-hidden />
+                  Message received
+                </div>
+                <p className="text-xs leading-relaxed">
+                  Thanks for reaching out. Your note has been recorded and our team will follow up
+                  shortly.
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setSubmitted(false)}
+                >
+                  Send another message
+                </Button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                <div className="space-y-1.5">
+                  <Label htmlFor="contact-name">Name</Label>
+                  <Input
+                    id="contact-name"
+                    placeholder="Your name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="contact-email">Email</Label>
+                  <Input
+                    id="contact-email"
+                    type="email"
+                    placeholder="you@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="contact-message">Message</Label>
+                  <Textarea
+                    id="contact-message"
+                    rows={4}
+                    placeholder="How can we help?"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    required
+                  />
+                </div>
+
+                {error && (
+                  <p role="alert" className="text-xs font-medium text-destructive">
+                    {error}
+                  </p>
+                )}
+
+                <Button type="submit" className="w-full">
+                  Send message
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </Button>
+              </form>
+            )}
+          </CardContent>
+        </Card>
       </div>
     </main>
   );

@@ -1,158 +1,344 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { FileText, Sparkles, ArrowRight, CheckCircle2, ShieldCheck, Users } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Code2,
+  FileText,
+  Gauge,
+  Lock,
+  ShieldCheck,
+  Sparkles,
+  Target,
+} from "lucide-react";
+
+import { AppFooter } from "@/components/layout/app-footer";
+import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const FEATURES = [
+  {
+    icon: Gauge,
+    title: "Deterministic scoring",
+    description:
+      "Every point comes from transparent, weighted formulas. Same resume and role always produce the exact same score.",
+  },
+  {
+    icon: Sparkles,
+    title: "Fact-grounded rewrites",
+    description:
+      "AI bullet suggestions only refine facts already present in your resume — nothing fabricated or exaggerated.",
+  },
+  {
+    icon: Target,
+    title: "Top 3 role matches",
+    description:
+      "Ranks best-fit roles while respecting your minimum salary, locations, working hours, and workload preferences.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "PII redaction built in",
+    description:
+      "Name, email, and phone are stripped before any external AI call. Your documents remain private to your account.",
+  },
+  {
+    icon: Code2,
+    title: "GitHub evidence",
+    description:
+      "Connect your GitHub username so real repositories, stars, and recent commits strengthen your profile score.",
+  },
+  {
+    icon: Lock,
+    title: "No scraping, no lock-in",
+    description:
+      "Uses official GitHub REST APIs and optional pasted text. Export reports to PDF or delete your data anytime.",
+  },
+] as const;
+
+const STEPS = [
+  {
+    step: "01",
+    title: "Upload resume & set preferences",
+    description:
+      "Drop a PDF or DOCX resume, choose a target role, and optionally add your GitHub or minimum job requirements.",
+  },
+  {
+    step: "02",
+    title: "Extract, redact & score",
+    description:
+      "Apexa strips personal contact info, parses skills and projects, and scores every component with visible weights.",
+  },
+  {
+    step: "03",
+    title: "Review report & top-3 roles",
+    description:
+      "Inspect missing ATS keywords, rewritten bullet suggestions, and your top 3 best-fit roles in one exportable view.",
+  },
+] as const;
 
 export default function Home() {
-  const features = [
-    {
-      icon: FileText,
-      title: "Explainable scores",
-      text: "Formula-based scoring — no AI guesses. Same input, same score, every time.",
-      color: "bg-orange-100 text-orange-600",
-    },
-    {
-      icon: Sparkles,
-      title: "Smart suggestions",
-      text: "Rewrites grounded in your resume facts — nothing invented.",
-      color: "bg-pink-100 text-pink-600",
-    },
-    {
-      icon: ArrowRight,
-      title: "Top 3 roles",
-      text: "Best-fit roles respecting your salary, location, hours & workload.",
-      color: "bg-purple-100 text-purple-600",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Privacy first",
-      text: "Name, email & phone redacted before any external AI call.",
-      color: "bg-green-100 text-green-600",
-    },
-    {
-      icon: CheckCircle2,
-      title: "GitHub evidence",
-      text: "Real platform activity counts toward your score — not just claims.",
-      color: "bg-blue-100 text-blue-600",
-    },
-    {
-      icon: Users,
-      title: "Built for students",
-      text: "Free-tier friendly, role data you can edit, minimums that filter roles.",
-      color: "bg-indigo-100 text-indigo-600",
-    },
-  ];
-
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-8">
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="flex flex-col items-center gap-6 text-center max-w-3xl px-4"
-      >
-        <div className="flex items-center gap-2">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-orange-200">
-            <FileText className="h-7 w-7" aria-hidden />
-          </div>
-          <h1 className="text-5xl font-bold tracking-tight text-slate-800">Apexa</h1>
-        </div>
-        <p className="text-lg text-slate-600 max-w-md leading-relaxed">
-          AI resume analyzer. Review your resume against a job role, get an explainable score and
-          concrete improvements.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3">
-          <Link href="/analyze" className={buttonVariants()}>
-            Analyze my resume <Sparkles className="ml-1 h-4 w-4" aria-hidden />
-          </Link>
-          <Link href="/builder" className={buttonVariants({ variant: "outline" })}>
-            Resume Builder
-          </Link>
-          <Link href="/login" className={buttonVariants({ variant: "outline", size: "sm" })}>
-            Sign in
-          </Link>
-        </div>
-        <div className="mt-8 flex gap-3 items-center justify-center text-sm text-slate-500">
-          <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-          <span>Private · Deterministic scoring · No scraping</span>
-        </div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="grid gap-4 md:grid-cols-3 w-full max-w-4xl px-4 mt-12"
-      >
-        {features.map((feature) => (
-          <motion.div
-            key={feature.title}
-            whileHover={{ y: -5 }}
-            className="rounded-xl border border-orange-100 bg-white p-6 shadow-sm flex flex-col gap-3"
-          >
-            <div className={`h-12 w-12 rounded-lg ${feature.color} flex items-center justify-center shadow-sm`}>
-              <feature.icon className="h-6 w-6" aria-hidden />
-            </div>
-            <h3 className="text-sm font-bold text-slate-800">{feature.title}</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">{feature.text}</p>
-          </motion.div>
-        ))}
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-        className="w-full max-w-4xl px-4 py-12"
-      >
-        <h2 className="text-2xl font-bold text-slate-800 mb-8 text-center">How it works</h2>
-        <div className="flex flex-col md:flex-row gap-8 items-start">
-          {[
-            { step: "1", title: "Upload", text: "Upload your PDF/DOCX resume and pick a target role." },
-            { step: "2", title: "Analyze", text: "We extract, score and match your profile against the role." },
-            { step: "3", title: "Improve", text: "Get suggestions, missing keywords and top-3 role fits." },
-          ].map((step) => (
-            <motion.div
-              key={step.step}
-              whileHover={{ scale: 1.02 }}
-              className="flex gap-3"
-            >
-              <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm shadow-sm">
-                {step.step}
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-slate-800">{step.title}</h3>
-                <p className="text-xs text-slate-500 leading-relaxed">{step.text}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-        className="w-full max-w-4xl px-4 py-12 border-t border-slate-200"
-      >
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <div>
-            <h2 className="text-xl font-bold text-slate-800">Trusted by job seekers</h2>
-            <p className="text-sm text-slate-500">Transparent scoring you can understand and trust.</p>
-          </div>
-          <div className="flex gap-2 text-sm text-slate-500">
-            <span className="flex items-center gap-1">
-              <span className="text-yellow-400">★</span> 4.8 / 5.0
+    <div className="flex min-h-screen flex-col bg-background">
+      <header className="sticky top-0 z-40 border-b border-border bg-card/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <Link href="/" className="flex items-center gap-2.5 font-bold tracking-tight text-foreground">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
+              <FileText className="h-4 w-4" aria-hidden />
             </span>
-            <span>·</span>
-            <span>10,000+ analyses</span>
-            <span>·</span>
-            <span>95% completion rate</span>
+            <span className="text-lg">Apexa</span>
+          </Link>
+
+          <nav aria-label="Primary" className="hidden sm:flex items-center gap-6 text-sm font-medium text-muted-foreground">
+            <Link href="#features" className="hover:text-foreground transition-colors">
+              Features
+            </Link>
+            <Link href="#how-it-works" className="hover:text-foreground transition-colors">
+              How it works
+            </Link>
+            <Link href="/improve" className="hover:text-foreground transition-colors">
+              Resume Improver
+            </Link>
+            <Link href="/templates" className="hover:text-foreground transition-colors">
+              Templates
+            </Link>
+            <Link href="/about" className="hover:text-foreground transition-colors">
+              About
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+              Sign in
+            </Link>
+            <Link href="/analyze" className={buttonVariants({ size: "sm" })}>
+              Analyze resume
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </Link>
           </div>
         </div>
-      </motion.div>
-    </main>
+      </header>
+
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="border-b border-border bg-gradient-to-b from-card to-background">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-24">
+            <div className="space-y-6 lg:col-span-7">
+              <Badge variant="default" className="px-3 py-1">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+                Code measures · AI explains
+              </Badge>
+
+              <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+                Transparent resume scoring built for real career decisions.
+              </h1>
+
+              <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Evaluate your resume against a target role with deterministic formulas, spot missing
+                ATS keywords, get fact-grounded bullet rewrites, and discover your top 3 best-fit
+                roles.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link href="/analyze" className={buttonVariants({ size: "lg" })}>
+                  Analyze my resume
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+                <Link
+                  href="/builder"
+                  className={buttonVariants({ variant: "outline", size: "lg" })}
+                >
+                  Open Resume Builder
+                </Link>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden />
+                  PDF & DOCX up to 5 MB
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden />
+                  PII redacted before AI calls
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden />
+                  Exportable visual report
+                </span>
+              </div>
+            </div>
+
+            {/* Hero Preview Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-md">
+                <div className="flex items-center justify-between border-b border-border pb-4">
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                      Sample Breakdown
+                    </p>
+                    <p className="mt-0.5 text-base font-semibold text-foreground">
+                      Full-Stack Developer
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <span className="font-mono text-3xl font-bold tabular-nums text-primary">
+                      82
+                    </span>
+                    <span className="font-mono text-xs text-muted-foreground">/100</span>
+                  </div>
+                </div>
+
+                <div className="mt-5 space-y-3.5">
+                  {[
+                    { label: "Skills match", value: 88, color: "bg-primary" },
+                    { label: "Projects & impact", value: 80, color: "bg-sky-500" },
+                    { label: "Experience", value: 74, color: "bg-emerald-500" },
+                    { label: "ATS keywords", value: 85, color: "bg-amber-500" },
+                  ].map((item) => (
+                    <div key={item.label} className="space-y-1.5">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-medium text-foreground">{item.label}</span>
+                        <span className="font-mono font-semibold tabular-nums text-muted-foreground">
+                          {item.value}%
+                        </span>
+                      </div>
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
+                        <div
+                          className={cn("h-full rounded-full", item.color)}
+                          style={{ width: `${item.value}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5 rounded-xl border border-border bg-background p-3.5">
+                  <p className="text-xs font-semibold text-foreground">Top matched roles</p>
+                  <div className="mt-2 space-y-1.5 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="text-muted-foreground">1. Full-Stack Developer</span>
+                      <Badge variant="success" className="font-mono">82% fit</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-muted-foreground">2. Frontend Engineer</span>
+                      <Badge variant="secondary" className="font-mono">78% fit</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-muted-foreground">3. Backend Developer</span>
+                      <Badge variant="secondary" className="font-mono">71% fit</Badge>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Entry Point 1: AI Resume Improver */}
+        <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
+          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-primary/25 bg-accent/40 p-6 shadow-xs sm:flex-row sm:items-center sm:p-8">
+            <div className="max-w-2xl space-y-2">
+              <Badge variant="default">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden />
+                New Feature
+              </Badge>
+              <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                Improve Your Resume with AI
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Transform your existing resume into a professional, ATS-friendly resume using
+                AI-powered insights.
+              </p>
+            </div>
+            <Link
+              href="/improve"
+              className={cn(buttonVariants({ size: "lg" }), "shrink-0")}
+            >
+              Improve My Resume
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section id="features" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+          <div className="max-w-2xl space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              Why Apexa
+            </p>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              Built for clarity, privacy, and verifiable proof
+            </h2>
+            <p className="text-sm text-muted-foreground sm:text-base">
+              Every score component is visible and reproducible — no black-box ratings.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map((feature) => (
+              <div
+                key={feature.title}
+                className="rounded-xl border border-border bg-card p-6 shadow-xs transition-all duration-150 hover:border-stone-300 hover:shadow-sm"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent text-primary">
+                  <feature.icon className="h-5 w-5" aria-hidden />
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-foreground">{feature.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {feature.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="how-it-works" className="border-t border-border bg-card/60">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+            <div className="max-w-2xl space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                Workflow
+              </p>
+              <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                From resume upload to actionable report
+              </h2>
+            </div>
+
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {STEPS.map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-xl border border-border bg-card p-6 shadow-xs"
+                >
+                  <span className="font-mono text-xs font-bold text-primary">
+                    STEP {item.step}
+                  </span>
+                  <h3 className="mt-2 text-base font-semibold text-foreground">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:p-8">
+              <div className="space-y-1">
+                <h3 className="text-lg font-semibold text-foreground">
+                  Ready to benchmark your resume?
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  Upload a PDF or DOCX and get your deterministic breakdown in under a minute.
+                </p>
+              </div>
+              <Link href="/analyze" className={buttonVariants({ size: "lg" })}>
+                Start analysis
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <AppFooter />
+    </div>
   );
 }

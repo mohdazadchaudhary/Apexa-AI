@@ -59,6 +59,7 @@ When `status = completed`, `report` is:
 | Code | HTTP | When |
 |---|---|---|
 | UNAUTHENTICATED | 401 | No session |
+| FORBIDDEN | 403 | Signed in but not allowed (e.g. admin-only route) |
 | NOT_FOUND | 404 | Analysis not yours or missing |
 | FILE_TOO_LARGE | 413 | Over 5 MB |
 | UNSUPPORTED_FILE | 415 | Not pdf/docx |

@@ -1,0 +1,145 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { AlertCircle, CheckCircle2, Eye, EyeOff, FileText, Lock, Mail } from "lucide-react";
+
+import { resendConfirmation, signIn, signInWithGoogle, signUp } from "@/app/actions/auth";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+interface LoginFormProps {
+  error?: string;
+  message?: string;
+  next?: string;
+  googleEnabled: boolean;
+  needsConfirmation: boolean;
+}
+
+export function LoginForm({
+  error,
+  message,
+  next,
+  googleEnabled,
+  needsConfirmation,
+}: LoginFormProps) {
+  const [showPassword, setShowPassword] = useState(false);
+
+  return (
+    <div className="w-full max-w-md space-y-6 rounded-2xl border border-border bg-card p-7 shadow-lg sm:p-8">
+      <div className="space-y-2 text-center">
+        <Link
+          href="/"
+          className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm"
+          aria-label="Apexa home"
+        >
+          <FileText className="h-5 w-5" aria-hidden />
+        </Link>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">Welcome to Apexa</h1>
+        <p className="text-sm text-muted-foreground">
+          Sign in or create an account to analyze your resume
+        </p>
+      </div>
+
+      {error && (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm text-red-700"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {message && (
+        <div
+          role="status"
+          className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm text-emerald-700"
+        >
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <span>{message}</span>
+        </div>
+      )}
+
+      <form className="space-y-4" noValidate>
+        {next && <input type="hidden" name="next" value={next} />}
+
+        <div className="space-y-2">
+          <Label htmlFor="email">Email address</Label>
+          <div className="relative">
+            <Mail className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-muted-foreground" aria-hidden />
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              required
+              className="pl-10"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="password">Password</Label>
+          <div className="relative">
+            <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-muted-foreground" aria-hidden />
+            <Input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="current-password"
+              placeholder="Minimum 6 characters"
+              minLength={6}
+              required
+              className="pl-10 pr-10"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute right-3 top-2.5 rounded p-0.5 text-muted-foreground hover:text-foreground cursor-pointer"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 pt-1">
+          <Button type="submit" formAction={signIn} className="w-full">
+            Sign in
+          </Button>
+          <Button type="submit" variant="outline" formAction={signUp} className="w-full">
+            Create account
+          </Button>
+        </div>
+
+        {needsConfirmation && (
+          <Button type="submit" variant="secondary" formAction={resendConfirmation} className="w-full">
+            Resend confirmation email
+          </Button>
+        )}
+      </form>
+
+      {googleEnabled && (
+        <>
+          <div className="relative">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t border-border" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-card px-2.5 font-medium text-muted-foreground">or</span>
+            </div>
+          </div>
+
+          <form>
+            <Button type="submit" variant="outline" formAction={signInWithGoogle} className="w-full">
+              Continue with Google
+            </Button>
+          </form>
+        </>
+      )}
+    </div>
+  );
+}

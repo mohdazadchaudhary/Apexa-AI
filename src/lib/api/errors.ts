@@ -6,6 +6,7 @@ import { RepositoryError } from "@/lib/supabase/repositories/analyses";
 
 export type ApiErrorCode =
   | "UNAUTHENTICATED"
+  | "FORBIDDEN"
   | "NOT_FOUND"
   | "FILE_TOO_LARGE"
   | "UNSUPPORTED_FILE"
@@ -17,6 +18,7 @@ export type ApiErrorCode =
 
 const STATUS: Record<ApiErrorCode, number> = {
   UNAUTHENTICATED: 401,
+  FORBIDDEN: 403,
   NOT_FOUND: 404,
   FILE_TOO_LARGE: 413,
   UNSUPPORTED_FILE: 415,
