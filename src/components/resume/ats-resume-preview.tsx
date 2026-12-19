@@ -1,11 +1,29 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 
 import type { ResumeDraft } from "@/lib/resume/schema";
+import { DEFAULT_TEMPLATE_ID, getResumeTemplate } from "@/lib/resume/templates";
 import styles from "./resume-preview.module.css";
 
 export type PaperSize = "A4" | "Letter";
+
+/** Design controls applied to the live preview (and kept out of the ATS text layer). */
+export interface ResumeStyle {
+  fontFamily: "sans" | "serif";
+  fontSizePt: number;
+  marginMm: number;
+  accentColor: string;
+  zoom: number;
+}
+
+export const DEFAULT_RESUME_STYLE: ResumeStyle = {
+  fontFamily: "sans",
+  fontSizePt: 10,
+  marginMm: 14,
+  accentColor: "#7c3aed",
+  zoom: 1,
+};
 
 function safeHref(value: string): string | null {
   const candidate = /^https?:\/\//i.test(value) ? value : `https://${value}`;
@@ -47,12 +65,22 @@ function displayDate(start: string, end: string, current = false): string {
 
 export function AtsResumePreview({
   resume,
-  templateId = "modern",
+  templateId = DEFAULT_TEMPLATE_ID,
+  style = DEFAULT_RESUME_STYLE,
+  paperSize: controlledPaperSize,
+  onPaperSizeChange,
 }: {
   resume: ResumeDraft;
   templateId?: string;
+  style?: ResumeStyle;
+  /** Optional controlled paper size so exports can match the preview. */
+  paperSize?: PaperSize;
+  onPaperSizeChange?: (size: PaperSize) => void;
 }) {
-  const [paperSize, setPaperSize] = useState<PaperSize>("A4");
+  const [internalPaperSize, setInternalPaperSize] = useState<PaperSize>("A4");
+  const paperSize = controlledPaperSize ?? internalPaperSize;
+  const setPaperSize = onPaperSizeChange ?? setInternalPaperSize;
+  const template = getResumeTemplate(templateId);
   const pageStyle = useMemo(
     () =>
       paperSize === "A4"
@@ -205,6 +233,13 @@ export function AtsResumePreview({
     ) : null,
   };
 
+  const ordered = resume.sectionOrder.filter((section) => sections[section]);
+  const sidebar =
+    template.layout === "split"
+      ? ordered.filter((section) => template.sidebar.includes(section))
+      : [];
+  const main = ordered.filter((section) => !sidebar.includes(section));
+
   return (
     <div className="min-w-0">
       <div className="no-print mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
@@ -224,8 +259,21 @@ export function AtsResumePreview({
       <style>{`@page { size: ${paperSize}; margin: 14mm; }`}</style>
       <article
         className={styles.paper}
-        data-template={templateId}
-        style={pageStyle}
+        data-template={template.id}
+        style={
+          {
+            ...pageStyle,
+            padding: `${style.marginMm}mm`,
+            fontSize: `${style.fontSizePt}pt`,
+            fontFamily:
+              style.fontFamily === "serif"
+                ? "Georgia, 'Times New Roman', serif"
+                : undefined,
+            backgroundPosition: `0 -${style.marginMm}mm`,
+            zoom: style.zoom,
+            "--resume-accent": style.accentColor,
+          } as CSSProperties
+        }
         aria-label="Live resume preview"
       >
         {(resume.contact.fullName || resume.contact.title || contactItems(resume).length > 0) && (
@@ -243,8 +291,19 @@ export function AtsResumePreview({
             )}
           </header>
         )}
-        <div className={styles.sections}>
-          {resume.sectionOrder.map((section) => sections[section])}
+        <div className={styles.paperBody} data-layout={template.layout}>
+          {template.layout === "split" ? (
+            <>
+              {sidebar.length > 0 && (
+                <aside className={styles.rail}>{sidebar.map((section) => sections[section])}</aside>
+              )}
+              <div className={styles.mainColumn}>{main.map((section) => sections[section])}</div>
+            </>
+          ) : (
+            <div className={styles.sections}>
+              {ordered.map((section) => sections[section])}
+            </div>
+          )}
         </div>
         {!resume.contact.fullName &&
           !resume.summary &&

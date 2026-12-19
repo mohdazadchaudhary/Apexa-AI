@@ -2,29 +2,37 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { FileSearch, Printer } from "lucide-react";
+import { Download, FileSearch, FileText, Printer } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { AtsResumePreview } from "@/components/resume/ats-resume-preview";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import {
+  AtsResumePreview,
+  DEFAULT_RESUME_STYLE,
+  type PaperSize,
+  type ResumeStyle,
+} from "@/components/resume/ats-resume-preview";
 import { AtsScoreDrawer } from "@/components/resume/ats-score-drawer";
 import { ResumeEditor } from "@/components/resume/resume-editor";
+import { config } from "@/lib/config";
+import { downloadBlob, resumeFileName } from "@/lib/resume/download";
+import { exportResumeDocx } from "@/lib/resume/export-docx";
+import { exportResumePdf } from "@/lib/resume/export-pdf";
+import { weakestBullets, scoreResumeDraft } from "@/lib/resume/analyse";
 import { EMPTY_RESUME_DRAFT, ResumeDraftSchema, type ResumeDraft } from "@/lib/resume/schema";
+import { DEFAULT_TEMPLATE_ID, RESUME_TEMPLATES, suggestTemplate } from "@/lib/resume/templates";
+import type { Scores } from "@/lib/score";
 
 const STORAGE_KEY = "apexa.resume-builder.v2";
-const TEMPLATES = [
-  { id: "modern", label: "Modern Professional" },
-  { id: "minimal", label: "Minimalist" },
-  { id: "creative", label: "Creative Professional" },
-  { id: "tech", label: "Technical Resume" },
-] as const;
-type TemplateId = (typeof TEMPLATES)[number]["id"];
+type TemplateId = string;
 
 function BuilderWorkspace() {
   const searchParams = useSearchParams();
   const templateParam = searchParams.get("template");
-  const initialTemplate: TemplateId = TEMPLATES.some((item) => item.id === templateParam)
+  const initialTemplate: TemplateId = RESUME_TEMPLATES.some((item) => item.id === templateParam)
     ? (templateParam as TemplateId)
-    : "modern";
+    : DEFAULT_TEMPLATE_ID;
   const [resume, setResume] = useState<ResumeDraft>(EMPTY_RESUME_DRAFT);
   const [templateId, setTemplateId] = useState<TemplateId>(initialTemplate);
   const [jobDescription, setJobDescription] = useState("");
@@ -32,6 +40,17 @@ function BuilderWorkspace() {
   const [hydrated, setHydrated] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [savedAt, setSavedAt] = useState<Date | null>(null);
+  const [resumeStyle, setResumeStyle] = useState<ResumeStyle>(DEFAULT_RESUME_STYLE);
+  const [paperSize, setPaperSize] = useState<PaperSize>("A4");
+  const [exporting, setExporting] = useState<"pdf" | "docx" | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const [targetRoleId, setTargetRoleId] = useState(config.roles[0]?.id ?? "");
+  const [scores, setScores] = useState<Scores | null>(null);
+  const [aiBusy, setAiBusy] = useState<"improve" | null>(null);
+  const [aiNote, setAiNote] = useState<string | null>(null);
+
+  const targetRole = config.roles.find((role) => role.id === targetRoleId) ?? config.roles[0]!;
+  const suggestedTemplate = suggestTemplate(resume);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -44,12 +63,16 @@ function BuilderWorkspace() {
               resume?: unknown;
               templateId?: unknown;
               jobDescription?: unknown;
+              style?: unknown;
             };
             const result = ResumeDraftSchema.safeParse(value.resume);
             if (result.success) setResume(result.data);
-            if (TEMPLATES.some((template) => template.id === value.templateId))
+            if (RESUME_TEMPLATES.some((template) => template.id === value.templateId))
               setTemplateId(value.templateId as TemplateId);
             if (typeof value.jobDescription === "string") setJobDescription(value.jobDescription);
+            if (value.style && typeof value.style === "object") {
+              setResumeStyle({ ...DEFAULT_RESUME_STYLE, ...(value.style as Partial<ResumeStyle>) });
+            }
           }
         }
       } catch {
@@ -67,7 +90,7 @@ function BuilderWorkspace() {
       try {
         window.localStorage.setItem(
           STORAGE_KEY,
-          JSON.stringify({ resume, templateId, jobDescription })
+          JSON.stringify({ resume, templateId, jobDescription, style: resumeStyle })
         );
         setDirty(false);
         setSavedAt(new Date());
@@ -76,7 +99,7 @@ function BuilderWorkspace() {
       }
     }, 450);
     return () => window.clearTimeout(timer);
-  }, [dirty, hydrated, jobDescription, resume, templateId]);
+  }, [dirty, hydrated, jobDescription, resume, resumeStyle, templateId]);
 
   useEffect(() => {
     if (!dirty) return;
@@ -98,9 +121,95 @@ function BuilderWorkspace() {
     setDirty(true);
   }
 
+  function updateStyle(patch: Partial<ResumeStyle>) {
+    setResumeStyle((prev) => ({ ...prev, ...patch }));
+    setDirty(true);
+  }
+
   function updateJobDescription(next: string) {
     setJobDescription(next);
     setDirty(true);
+  }
+
+  async function download(format: "pdf" | "docx") {
+    setExporting(format);
+    setExportError(null);
+    try {
+      const options = { ...resumeStyle, templateId, paperSize };
+      const blob =
+        format === "pdf"
+          ? new Blob([await exportResumePdf(resume, options)], { type: "application/pdf" })
+          : await exportResumeDocx(resume, options);
+      downloadBlob(blob, resumeFileName(resume, format));
+    } catch {
+      setExportError(`Could not create the ${format === "pdf" ? "PDF" : "Word"} file. Try again.`);
+    } finally {
+      setExporting(null);
+    }
+  }
+
+  /** "Submit" the draft to the same deterministic scoring engine the analysis uses. */
+  function submitForScore() {
+    setScores(scoreResumeDraft(resume, targetRole));
+    setAiNote(null);
+  }
+
+  /** Score first, then spend the AI budget on the weakest bullets only. */
+  async function improveWithAi() {
+    setAiBusy("improve");
+    setAiNote(null);
+    try {
+      setScores(scoreResumeDraft(resume, targetRole));
+      const picks = weakestBullets(resume, targetRole, 2);
+      if (!picks.length) {
+        setAiNote("Add an experience bullet first - there is nothing to improve yet.");
+        return;
+      }
+      let next = resume;
+      const notes: string[] = [];
+      for (const pick of picks) {
+        const response = await fetch("/api/resume/refine-bullet", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            resume: next,
+            experienceIndex: pick.experienceIndex,
+            bulletIndex: pick.bulletIndex,
+            jobDescription,
+          }),
+        });
+        if (!response.ok) {
+          notes.push("The AI could not refine a bullet this time.");
+          break;
+        }
+        const data = (await response.json()) as {
+          improved: string;
+          rationale: string;
+          needsMetric: boolean;
+        };
+        next = {
+          ...next,
+          experience: next.experience.map((entry, index) =>
+            index === pick.experienceIndex
+              ? {
+                  ...entry,
+                  bullets: entry.bullets.map((bullet, bulletIndex) =>
+                    bulletIndex === pick.bulletIndex ? data.improved : bullet
+                  ),
+                }
+              : entry
+          ),
+        };
+        notes.push(data.needsMetric ? `${data.rationale} (add a real metric)` : data.rationale);
+      }
+      updateResume(next);
+      setScores(scoreResumeDraft(next, targetRole));
+      setAiNote(notes.join(" ") || "Done.");
+    } catch {
+      setAiNote("Something went wrong while improving. Try again.");
+    } finally {
+      setAiBusy(null);
+    }
   }
 
   return (
@@ -132,32 +241,207 @@ function BuilderWorkspace() {
             type="button"
             variant="outline"
             size="sm"
-            className="h-8 text-xs"
             onClick={() => setInspectorOpen(true)}
           >
             <FileSearch className="mr-1.5 h-3.5 w-3.5" aria-hidden />
             Job match
           </Button>
-          <Button type="button" size="sm" className="h-8 text-xs" onClick={() => window.print()}>
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => void download("pdf")}
+            disabled={exporting !== null}
+          >
+            <Download className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+            {exporting === "pdf" ? "Creating PDF..." : "Download PDF"}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => void download("docx")}
+            disabled={exporting !== null}
+          >
+            <FileText className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+            {exporting === "docx" ? "Creating Word..." : "Download Word"}
+          </Button>
+          <Button type="button" variant="ghost" size="sm" onClick={() => window.print()}>
             <Printer className="mr-1.5 h-3.5 w-3.5" aria-hidden />
-            Print / Save PDF
+            Print
           </Button>
         </div>
       </div>
+      {exportError && (
+        <p role="alert" className="mb-3 border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+          {exportError}
+        </p>
+      )}
 
       <div className="no-print mb-4 flex flex-wrap items-center gap-2 border-b border-border pb-3">
         <span className="mr-1 text-xs font-medium text-muted-foreground">Template</span>
-        {TEMPLATES.map((template) => (
-          <button
+        {RESUME_TEMPLATES.map((template) => (
+          <Button
             key={template.id}
             type="button"
-            onClick={() => updateTemplate(template.id)}
+            size="sm"
+            variant={template.id === templateId ? "default" : "outline"}
             aria-pressed={template.id === templateId}
-            className={`h-8 border px-2.5 text-xs transition-colors ${template.id === templateId ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:bg-secondary"}`}
+            title={template.description}
+            onClick={() => updateTemplate(template.id)}
           >
-            {template.label}
-          </button>
+            {template.name}
+          </Button>
         ))}
+        {suggestedTemplate.id !== templateId && (
+          <span className="ml-auto flex items-center gap-1 text-xs text-muted-foreground">
+            Suggested:
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="h-7 px-2 text-xs"
+              onClick={() => updateTemplate(suggestedTemplate.id)}
+            >
+              {suggestedTemplate.name}
+            </Button>
+          </span>
+        )}
+      </div>
+
+      <div className="no-print mb-4 flex flex-wrap items-end gap-3 border-b border-border pb-3 text-xs">
+        <label className="flex flex-col gap-1">
+          <span className="font-medium text-muted-foreground">Font</span>
+          <Select
+            className="h-8 w-24 text-xs"
+            value={resumeStyle.fontFamily}
+            onChange={(event) =>
+              updateStyle({ fontFamily: event.target.value as ResumeStyle["fontFamily"] })
+            }
+            aria-label="Resume font family"
+          >
+            <option value="sans">Sans</option>
+            <option value="serif">Serif</option>
+          </Select>
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="font-medium text-muted-foreground">Size (pt)</span>
+          <Input
+            type="number"
+            min={8}
+            max={12}
+            step={0.5}
+            className="h-8 w-16"
+            value={resumeStyle.fontSizePt}
+            onChange={(event) => updateStyle({ fontSizePt: Number(event.target.value) || 10 })}
+            aria-label="Resume font size in points"
+          />
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="font-medium text-muted-foreground">Margin (mm)</span>
+          <Input
+            type="number"
+            min={6}
+            max={22}
+            className="h-8 w-16"
+            value={resumeStyle.marginMm}
+            onChange={(event) => updateStyle({ marginMm: Number(event.target.value) || 14 })}
+            aria-label="Resume margin in millimetres"
+          />
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="font-medium text-muted-foreground">Accent</span>
+          <input
+            type="color"
+            className="h-8 w-10 cursor-pointer rounded border border-input bg-card"
+            value={resumeStyle.accentColor}
+            onChange={(event) => updateStyle({ accentColor: event.target.value })}
+            aria-label="Resume accent colour"
+          />
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="font-medium text-muted-foreground">Zoom</span>
+          <Select
+            className="h-8 w-20 text-xs"
+            value={String(resumeStyle.zoom)}
+            onChange={(event) => updateStyle({ zoom: Number(event.target.value) })}
+            aria-label="Preview zoom"
+          >
+            <option value="0.75">75%</option>
+            <option value="1">100%</option>
+            <option value="1.25">125%</option>
+          </Select>
+        </label>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="h-8 text-xs"
+          onClick={() => updateStyle(DEFAULT_RESUME_STYLE)}
+        >
+          Reset design
+        </Button>
+      </div>
+
+      <div className="no-print mb-4 border border-border bg-card p-3">
+        <div className="flex flex-wrap items-end gap-3">
+          <label className="flex flex-col gap-1 text-xs">
+            <span className="font-medium text-muted-foreground">Target role</span>
+            <Select
+              className="h-8 w-56 text-xs"
+              value={targetRoleId}
+              onChange={(event) => setTargetRoleId(event.target.value)}
+              aria-label="Target role for scoring"
+            >
+              {config.roles.map((role) => (
+                <option key={role.id} value={role.id}>
+                  {role.title}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <Button type="button" size="sm" onClick={submitForScore}>
+            Submit &amp; score
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() => void improveWithAi()}
+            disabled={aiBusy !== null}
+          >
+            {aiBusy === "improve" ? "Improving..." : "Improve with AI"}
+          </Button>
+          {aiNote && (
+            <p role="status" className="text-xs text-muted-foreground">
+              {aiNote}
+            </p>
+          )}
+        </div>
+        {scores && (
+          <div className="mt-3 border-t border-border pt-2 text-xs">
+            <p>
+              <span className="font-mono text-lg font-semibold tabular-nums">
+                {scores.profileFit}
+              </span>
+              <span className="ml-1 text-muted-foreground">
+                / 100 profile fit for {targetRole.title}
+              </span>
+            </p>
+            <p className="mt-1 font-mono text-[11px] tabular-nums text-muted-foreground">
+              skills {scores.components.skills} · projects {scores.components.projects} ·
+              experience {scores.components.experience} · keywords {scores.components.keywords} ·
+              college {scores.components.college}
+              {scores.components.platform !== null
+                ? ` · platform ${scores.components.platform}`
+                : ""}
+            </p>
+            {scores.missingMustSkills.length > 0 && (
+              <p className="mt-1 text-muted-foreground">
+                Missing must-have skills: {scores.missingMustSkills.join(", ")}
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.92fr)] xl:gap-7">
@@ -168,7 +452,13 @@ function BuilderWorkspace() {
           <ResumeEditor value={resume} onChange={updateResume} jobDescription={jobDescription} />
         </section>
         <section className="min-w-0 lg:sticky lg:top-20" aria-label="Resume preview">
-          <AtsResumePreview resume={resume} templateId={templateId} />
+          <AtsResumePreview
+            resume={resume}
+            templateId={templateId}
+            style={resumeStyle}
+            paperSize={paperSize}
+            onPaperSizeChange={setPaperSize}
+          />
         </section>
       </div>
 

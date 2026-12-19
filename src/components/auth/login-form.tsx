@@ -5,9 +5,9 @@ import { useState } from "react";
 import { AlertCircle, CheckCircle2, Eye, EyeOff, FileText, Lock, Mail } from "lucide-react";
 
 import { resendConfirmation, signIn, signInWithGoogle, signUp } from "@/app/actions/auth";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { SubmitButton } from "@/components/ui/submit-button";
 
 interface LoginFormProps {
   error?: string;
@@ -181,15 +181,24 @@ export function LoginForm({
         )}
 
         <div className="pt-1">
-          <Button type="submit" className="w-full" formAction={mode === "signin" ? signIn : signUp}>
+          <SubmitButton
+            className="w-full"
+            formAction={mode === "signin" ? signIn : signUp}
+            pendingLabel={mode === "signin" ? "Signing in..." : "Creating account..."}
+          >
             {mode === "signin" ? "Sign in" : "Create account"}
-          </Button>
+          </SubmitButton>
         </div>
 
         {needsConfirmation && (
-          <Button type="submit" variant="secondary" formAction={resendConfirmation} className="w-full">
+          <SubmitButton
+            variant="secondary"
+            formAction={resendConfirmation}
+            pendingLabel="Sending..."
+            className="w-full"
+          >
             Resend confirmation email
-          </Button>
+          </SubmitButton>
         )}
       </form>
 
@@ -205,9 +214,14 @@ export function LoginForm({
           </div>
 
           <form>
-            <Button type="submit" variant="outline" formAction={signInWithGoogle} className="w-full">
+            <SubmitButton
+              variant="outline"
+              formAction={signInWithGoogle}
+              pendingLabel="Opening Google..."
+              className="w-full"
+            >
               Continue with Google
-            </Button>
+            </SubmitButton>
           </form>
         </>
       )}
