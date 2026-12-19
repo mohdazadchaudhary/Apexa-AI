@@ -21,6 +21,7 @@ Updated by every agent at the end of each stage.
 | C14   | Candidate ATS resume workspace | 4           | In review   | Agent |                | Candidate-side only; structured editor, deterministic JD inspector, safe bullet refiner, selectable-text print preview. Typecheck, lint, and build pass. |
 | C15   | Premium product UI refresh      | 4           | In review   | Agent |                | Dark-first tokens, screenshot-inspired landing hero, public theme toggle, shared surface cleanup, CSS/theme audit; responsive browser check and production build pass. |
 | C16   | Advanced motion system          | 7           | In review   | Agent |                | Free Transitions.dev patterns adapted to typed motion tokens; route/nav/dialog/JD drawer/tab/theme/card motion, reduced-motion safeguards, and CSS token audit complete. Desktop/mobile browser checks passed (nav, Escape, JD drawer, theme, tilt/reduced motion, no horizontal overflow); typecheck, lint, build, and all 148 tests pass. History was empty, so the delete-confirm modal could not be opened manually. |
+| C17   | Research & enhancement blueprint | 1           | In progress | Agent | Azad           | Six sources analysed (Sackett et al.; Hidden Workers; Hoffman et al.; ATS pack; Resume2Vec; Lo et al. - abstract only). System audit, gap analysis and prioritised roadmap in docs/research/MASTER-RESEARCH.md (v1.1). Master PDF pending while sources are still being collected. |
 
 Status values: Not started, In progress, In review, In testing, Accepted, Blocked.
 
