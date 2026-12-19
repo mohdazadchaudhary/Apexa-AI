@@ -1,5 +1,20 @@
 # 02 Architecture
 
+## Architecture style
+**Layered architecture with a pure domain core** (Clean Architecture's dependency rule applied inside the domain).
+
+| Layer | Where | Rule |
+|---|---|---|
+| Presentation | `src/app` pages, `src/components` | Renders, validates input, calls the API |
+| Application | `src/app/api` route handlers | Thin: auth, validation, orchestration only |
+| Domain | `src/lib/{extract,redact,parse,score,match,suggest,report}` | Pure functions: no network, no framework imports |
+| Infrastructure | `src/lib/{llm,platform,cache,supabase}` | Adapters behind interfaces (LLM provider, GitHub client, Supabase) |
+| Configuration | `src/config` | Role KB, weights, synonyms, prompts |
+
+Dependencies point inward only: presentation -> application -> domain. Infrastructure is injected into the application layer through interfaces (e.g. `LlmProvider`); the domain never imports infrastructure.
+
+Why not microservices: one Next.js deploy, a small team, and serverless route handlers already give step isolation per pipeline stage. Why not full Clean Architecture folders: the team is small and time-boxed; layers are enforced by module boundaries instead of extra directory ceremony.
+
 ## Overview
 One Next.js project (UI + API routes) with Supabase for auth, data and files. Business logic is pure TypeScript in `src/lib`.
 

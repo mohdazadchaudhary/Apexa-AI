@@ -28,12 +28,12 @@ Parallel option for a team: one person on UI (C10 with mocked API after C9 contr
 
 ## C0 Project setup (S)
 Goal: runnable skeleton, tooling, conventions.
-- [ ] T0.1 Create Next.js (TypeScript, App Router) project, pnpm, Tailwind, shadcn/ui
-- [ ] T0.2 Add Zod, Vitest, ESLint, Prettier, `typecheck` script
-- [ ] T0.3 Create folder layout from `docs/02-ARCHITECTURE.md`
-- [ ] T0.4 `.env.example`, `.gitignore`, README quick start
-- [ ] T0.5 GitHub repo, branch rule (`chunk/Cn-slug`), CI: lint + typecheck + test
-- [ ] T0.6 Copy `docs/`, `agents/`, `tasks/`, `AGENTS.md` into repo
+- [x] T0.1 Create Next.js (TypeScript, App Router) project, pnpm, Tailwind, shadcn/ui
+- [x] T0.2 Add Zod, Vitest, ESLint, Prettier, `typecheck` script
+- [x] T0.3 Create folder layout from `docs/02-ARCHITECTURE.md`
+- [x] T0.4 `.env.example`, `.gitignore`, README quick start
+- [x] T0.5 GitHub repo, branch rule (`chunk/Cn-slug`), CI: lint + typecheck + test
+- [x] T0.6 Copy `docs/`, `agents/`, `tasks/`, `AGENTS.md` into repo
 Acceptance: `pnpm dev` shows a home page; `pnpm test` runs one sample test; CI green.
 
 ## C1 Auth and data layer (M)
