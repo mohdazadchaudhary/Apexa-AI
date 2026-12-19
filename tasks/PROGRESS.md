@@ -1,0 +1,41 @@
+# PROGRESS
+
+Updated by every agent at the end of each stage.
+
+| Chunk | Name | Stage (1-7) | Status | Owner | Branch | Notes |
+|---|---|---|---|---|---|---|
+| C0 | Project setup | 1 | Not started | | chunk/C0-setup | |
+| C1 | Auth and data layer | | Not started | | | |
+| C2 | Role KB and config | | Not started | | | |
+| C3 | Upload and extraction | | Not started | | | |
+| C4 | Redaction, LLM, parsing | | Not started | | | |
+| C5 | Scoring engine | | Not started | | | |
+| C6 | Role matching + preferences | | Not started | | | |
+| C8 | Suggestions | | Not started | | | |
+| C9 | Orchestration and API | | Not started | | | |
+| C7 | GitHub enrichment | | Not started | | | |
+| C10 | UI form + progress | | Not started | | | |
+| C11 | UI report + charts | | Not started | | | |
+| C12 | Hardening, history, export | | Not started | | | |
+| C13 | Deploy and demo prep | | Not started | | | |
+
+Status values: Not started, In progress, In review, In testing, Accepted, Blocked.
+
+## Decisions log
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-12-15 | Scores computed by code; LLM only parses and writes advice | Explainable, deterministic |
+| 2026-12-15 | Minimum job requirements (salary, location, hours, workload) filter and rank roles | Replaces missing salary data source |
+
+## Open questions
+1. Final 8 to 10 roles and verified role data
+2. LLM provider for demo (Gemini free tier with redaction, or Ollama)
+3. Retention period for resumes
+4. Keep or drop college score
+
+## Backlog
+(add ideas here; do not expand the current chunk)
+
+## Bugs
+| # | Chunk | Description | Severity | Status |
+|---|---|---|---|---|

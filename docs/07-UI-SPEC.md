@@ -1,0 +1,43 @@
+# 07 UI Spec
+
+Responsive from 360 px. Tailwind + shadcn/ui. Recharts for charts. Colour is never the only signal (use icons and labels).
+
+## Pages
+| Route | Content |
+|---|---|
+| /login | Email / Google sign-in |
+| /analyze | Analysis form |
+| /analyses/[id] | Progress view, then report |
+| /history | Past analyses (role, score, date, delete) |
+
+## /analyze form (grouped sections)
+1. **Resume and role:** file drop zone (PDF/DOCX, 5 MB), role dropdown (from /api/roles).
+2. **Platforms (optional):** GitHub username, LinkedIn pasted text (textarea), other links.
+3. **My minimum requirements (optional):**
+   - Minimum salary (number, LPA)
+   - Locations (multi-select chips) + "Remote is fine" toggle
+   - Working hours (Fixed / Flexible / Shift OK)
+   - Workload (Relaxed / Balanced / Intense OK)
+   - Each with a "Must-have" toggle
+4. Privacy notice and Analyze button.
+
+## Progress view
+Stepper: Reading resume, Understanding it, Checking platforms, Scoring, Finding best roles, Writing suggestions. Poll every 2 s. Show errors with a retry button.
+
+## Report layout (top to bottom)
+| Block | Component | Data |
+|---|---|---|
+| Header | Role title, score gauge (radial), one-line summary | profileFit |
+| Skill match | Matched / missing chips (must vs good) | matchedSkills, missing* |
+| Charts row | Radar (skill categories), Donut (component contribution) | skillCategories, components x weights |
+| Keywords | Bar: matched vs missing + chip list | keywords |
+| Platform evidence | GitHub stats + language pie | platform |
+| Suggestions | Bullet list, rewritten bullets (original vs improved), skill gaps | suggestions |
+| Top 3 roles | Horizontal bars with % + preference table (meets / close / fails icons) | topRoles |
+| Actions | Export PDF, New analysis | |
+
+## States
+Empty (no analyses), loading skeletons, failed (message + retry), fallback notice ("Basic parsing was used"), excluded roles note.
+
+## Accessibility
+Labels on all inputs, focus rings, chart data also available as a table, alt text on icons.
