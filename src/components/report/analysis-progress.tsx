@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
   Brain,
@@ -23,6 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Progress } from "@/lib/api/progress";
+import { motionTokens } from "@/lib/motion/tokens";
 import type { AnalysisReport } from "@/lib/report";
 import { cn } from "@/lib/utils";
 
@@ -217,9 +219,19 @@ export function AnalysisProgress({
           <CardTitle id="progress-title" className="text-xl">
             Analysing your resume
           </CardTitle>
-          <p aria-live="polite" className="mt-1 text-sm text-muted-foreground">
-            {progress.label}
-          </p>
+          <div aria-live="polite" className="mt-1 min-h-5 text-sm text-muted-foreground">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={progress.label}
+                initial={{ opacity: 0, y: 3 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -2, transition: { duration: motionTokens.duration.micro } }}
+                transition={{ duration: motionTokens.duration.fast }}
+              >
+                {progress.label}
+              </motion.p>
+            </AnimatePresence>
+          </div>
         </div>
       </CardHeader>
 
@@ -233,8 +245,8 @@ export function AnalysisProgress({
           className="h-2.5 w-full overflow-hidden rounded-full bg-secondary"
         >
           <div
-            className="h-full rounded-full bg-primary transition-all duration-500 ease-out"
-            style={{ width: `${percent}%` }}
+            className="h-full origin-left rounded-full bg-primary transition-transform duration-[var(--motion-complex)] ease-[var(--motion-ease-standard)]"
+            style={{ transform: `scaleX(${percent / 100})` }}
           />
         </div>
 

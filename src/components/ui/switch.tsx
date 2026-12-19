@@ -56,7 +56,7 @@ export function Switch({
         <span
           aria-hidden
           className={cn(
-            "h-5 w-9 rounded-full border transition-colors duration-150",
+            "h-5 w-9 rounded-full border transition-colors duration-[var(--motion-fast)]",
             current
               ? "border-primary bg-primary"
               : "border-input bg-secondary"
@@ -65,7 +65,7 @@ export function Switch({
         <span
           aria-hidden
           className={cn(
-            "pointer-events-none absolute left-0.5 h-4 w-4 rounded-full border border-border bg-card shadow-xs transition-transform duration-150",
+            "pointer-events-none absolute left-0.5 h-4 w-4 rounded-full border border-border bg-card shadow-xs transition-transform duration-[var(--motion-fast)]",
             current ? "translate-x-4" : "translate-x-0"
           )}
         />

@@ -2,6 +2,7 @@ import type { Transition } from "framer-motion";
 
 export const motionTokens = {
   duration: {
+    stagger: 0.04,
     micro: 0.08,
     fast: 0.15,
     standard: 0.25,
@@ -10,12 +11,18 @@ export const motionTokens = {
   },
   distance: {
     subtle: 4,
+    small: 6,
     enter: 8,
     panel: 12,
+    hoverLift: 2,
+    tilt: 2,
   },
   scale: {
     popover: 0.97,
     dialog: 0.96,
+  },
+  blur: {
+    small: 2,
   },
   ease: {
     standard: [0.22, 1, 0.36, 1] as const,

@@ -20,6 +20,7 @@ Updated by every agent at the end of each stage.
 | C13   | Deploy and demo prep           |             | Not started |       |                |                                                                                                                             |
 | C14   | Candidate ATS resume workspace | 4           | In review   | Agent |                | Candidate-side only; structured editor, deterministic JD inspector, safe bullet refiner, selectable-text print preview. Typecheck, lint, and build pass. |
 | C15   | Premium product UI refresh      | 4           | In review   | Agent |                | Dark-first tokens, screenshot-inspired landing hero, public theme toggle, shared surface cleanup, CSS/theme audit; responsive browser check and production build pass. |
+| C16   | Advanced motion system          | 7           | In review   | Agent |                | Free Transitions.dev patterns adapted to typed motion tokens; route/nav/dialog/JD drawer/tab/theme/card motion, reduced-motion safeguards, and CSS token audit complete. Desktop/mobile browser checks passed (nav, Escape, JD drawer, theme, no horizontal overflow); typecheck, build, and 144 tests pass. ESLint exits 0 with one unrelated unused `_url` warning in `tests/unit/jobs.test.ts`. |
 
 Status values: Not started, In progress, In review, In testing, Accepted, Blocked.
 

@@ -182,7 +182,7 @@ export function AnalysisForm({ roles }: { roles: RoleOption[] }) {
               onDragLeave={onDragLeave}
               onDrop={onDrop}
               className={cn(
-                "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center transition-all duration-150",
+                "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center transition-[color,border-color,background-color,box-shadow] duration-[var(--motion-fast)]",
                 isDragging
                   ? "border-primary bg-accent/60"
                   : selectedFile

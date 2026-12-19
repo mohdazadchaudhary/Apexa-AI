@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
+import { motionTokens } from "@/lib/motion/tokens";
+import { motionTransitions } from "@/lib/motion/transitions";
 import { analyzeJobDescription } from "@/lib/resume/jd-match";
 import type { ResumeDraft } from "@/lib/resume/schema";
 
@@ -26,6 +30,7 @@ export function AtsScoreDrawer({
     () => analyzeJobDescription(resume, jobDescription),
     [resume, jobDescription]
   );
+  const reducedMotion = useReducedMotionPreference();
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -34,19 +39,26 @@ export function AtsScoreDrawer({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onClose]);
-  if (!open) return null;
-
   return (
-    <div
+    <AnimatePresence>
+      {open && <motion.div
       className="fixed inset-0 z-50 flex justify-end bg-black/25"
+      initial={reducedMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: motionTransitions.exit }}
+      transition={motionTransitions.enter}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <aside
+      <motion.aside
         role="dialog"
         aria-modal="true"
         aria-labelledby="ats-inspector-title"
+        initial={reducedMotion ? false : { x: motionTokens.distance.panel }}
+        animate={{ x: 0 }}
+        exit={{ x: motionTokens.distance.panel, transition: motionTransitions.exit }}
+        transition={motionTransitions.panel}
         className="flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-border bg-background"
       >
         <header className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-background px-5 py-4">
@@ -173,7 +185,8 @@ export function AtsScoreDrawer({
             </div>
           )}
         </div>
-      </aside>
-    </div>
+      </motion.aside>
+    </motion.div>}
+    </AnimatePresence>
   );
 }
