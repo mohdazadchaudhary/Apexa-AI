@@ -2,6 +2,8 @@
 
 Priority: **M** Must, **S** Should, **C** Could.
 
+> Scope note: these requirements are the PS-08 hackathon MVP of the Apexa AI platform. The full product PRD (skill verification, roadmap, interviews, coach, QR profile, job matching) is in `docs/submission/`; those are later phases, not this build.
+
 ## Functional requirements
 
 ### Auth
