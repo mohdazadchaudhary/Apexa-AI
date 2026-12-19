@@ -20,7 +20,7 @@
 }
 
 .header {
-  border-bottom: 1px solid #a1a1aa;
+  border-bottom: 1px solid color-mix(in srgb, var(--resume-accent, #a1a1aa) 35%, #a1a1aa);
   margin-bottom: 5mm;
   padding-bottom: 3mm;
   text-align: center;
@@ -31,24 +31,6 @@
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.15;
-}
-
-.paper[data-template="minimal"] .header {
-  border-bottom: 0;
-  text-align: left;
-}
-.paper[data-template="minimal"] .contact {
-  justify-content: flex-start;
-}
-.paper[data-template="creative"] .header {
-  border-bottom: 2px solid #1d4ed8;
-  text-align: left;
-}
-.paper[data-template="creative"] .contact {
-  justify-content: flex-start;
-}
-.paper[data-template="tech"] .header h1 {
-  font-family: "Courier New", monospace;
 }
 
 .title {
@@ -63,6 +45,10 @@
   margin-top: 2mm;
   font-size: 8.5pt;
 }
+
+.paperBody {
+  min-width: 0;
+}
 .sections {
   display: flex;
   flex-direction: column;
@@ -74,12 +60,13 @@
 }
 .sections h2 {
   margin: 0 0 1.5mm;
-  border-bottom: 1px solid #a1a1aa;
+  border-bottom: 1px solid color-mix(in srgb, var(--resume-accent, #a1a1aa) 40%, #a1a1aa);
   padding-bottom: 0.8mm;
   font-size: 10pt;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: var(--resume-accent, #18181b);
 }
 .sections p {
   margin: 0.5mm 0;
@@ -113,17 +100,228 @@
   padding-left: 0.5mm;
 }
 
+/* ---------- Split layouts (Editorial Column, Bold Split) ---------- */
+
+.paperBody[data-layout="split"] {
+  display: grid;
+  grid-template-columns: minmax(0, 0.37fr) minmax(0, 0.63fr);
+}
+.rail {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4mm;
+  padding-right: 5mm;
+  border-right: 1px solid #b5b5b5;
+}
+.mainColumn {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4mm;
+  padding-left: 5mm;
+}
+
+/* ---------- 1. Technical Classic ---------- */
+
+.paper[data-template="technical"] {
+  font-size: 9.5pt;
+}
+.paper[data-template="technical"] .header h1 {
+  font-size: 20pt;
+  letter-spacing: 0.02em;
+}
+.paper[data-template="technical"] .sections {
+  gap: 3mm;
+}
+.paper[data-template="technical"] .sections h2 {
+  border-bottom: 1px solid var(--resume-accent, #18181b);
+  letter-spacing: 0.08em;
+  color: #18181b;
+}
+
+/* ---------- 2. Pill Headers ---------- */
+
+.paper[data-template="pills"] .header {
+  border-bottom: 0;
+  text-align: left;
+}
+.paper[data-template="pills"] .contact {
+  justify-content: flex-start;
+}
+.paper[data-template="pills"] .header h1 {
+  font-size: 22pt;
+}
+.paper[data-template="pills"] .sections {
+  gap: 5mm;
+}
+.paper[data-template="pills"] .sections h2 {
+  display: inline-block;
+  margin-bottom: 2mm;
+  border: 0;
+  border-radius: 999px;
+  background: #ededed;
+  padding: 0.9mm 4mm;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #3f3f46;
+}
+
+/* ---------- 3. Executive Serif ---------- */
+
+.paper[data-template="executive"] {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10pt;
+}
+.paper[data-template="executive"] .header h1 {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.paper[data-template="executive"] .sections h2 {
+  border-top: 1px solid var(--resume-accent, #18181b);
+  border-bottom: 1px solid var(--resume-accent, #18181b);
+  padding: 1mm 0;
+  letter-spacing: 0.14em;
+  color: var(--resume-accent, #18181b);
+}
+
+/* ---------- 4. Minimal Line ---------- */
+
+.paper[data-template="minimal"] .header {
+  border-top: 2px solid #18181b;
+  border-bottom: 1px solid #18181b;
+  padding-top: 4mm;
+  text-align: left;
+}
+.paper[data-template="minimal"] .contact {
+  justify-content: flex-start;
+}
+.paper[data-template="minimal"] .header h1 {
+  font-size: 24pt;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.paper[data-template="minimal"] .sections {
+  gap: 5mm;
+}
+.paper[data-template="minimal"] .sections h2 {
+  border-bottom: 1px solid #c8c8c8;
+  font-size: 9pt;
+  letter-spacing: 0.18em;
+  color: #18181b;
+}
+
+/* ---------- 5. Editorial Column ---------- */
+
+.paper[data-template="editorial"] {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.paper[data-template="editorial"] .header {
+  border-bottom: 1px solid #18181b;
+}
+.paper[data-template="editorial"] .header h1 {
+  font-size: 26pt;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.paper[data-template="editorial"] .title {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.paper[data-template="editorial"] .sections h2,
+.paper[data-template="editorial"] .rail h2,
+.paper[data-template="editorial"] .mainColumn h2 {
+  border: 0;
+  padding: 0;
+  font-size: 12pt;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: #18181b;
+}
+.paper[data-template="editorial"] .rail {
+  border-right-color: #18181b;
+}
+
+/* ---------- 6. Bold Split ---------- */
+
+.paper[data-template="bold-split"] .header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  border-bottom: 0;
+  text-align: left;
+}
+.paper[data-template="bold-split"] .header h1 {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 21pt;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.paper[data-template="bold-split"] .title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-weight: 700;
+}
+.paper[data-template="bold-split"] .contact {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+}
+.paper[data-template="bold-split"] .rail {
+  border-right: 2px solid #18181b;
+}
+.paper[data-template="bold-split"] .sections h2,
+.paper[data-template="bold-split"] .rail h2,
+.paper[data-template="bold-split"] .mainColumn h2 {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  border: 0;
+  padding: 0;
+  font-size: 11pt;
+  letter-spacing: 0.05em;
+  color: #18181b;
+}
+.paper[data-template="bold-split"] .rail h2::before,
+.paper[data-template="bold-split"] .mainColumn h2::before {
+  content: "";
+  width: 2.2mm;
+  height: 2.2mm;
+  flex-shrink: 0;
+  background: #18181b;
+  transform: rotate(45deg);
+}
+
 @media screen and (max-width: 720px) {
   .paper {
     width: 100% !important;
     min-height: 0 !important;
     padding: 8mm;
   }
+  .paperBody[data-layout="split"] {
+    grid-template-columns: 1fr;
+  }
+  .rail {
+    border-right: 0;
+    border-bottom: 1px solid #b5b5b5;
+    padding-right: 0;
+    padding-bottom: 3mm;
+  }
+  .mainColumn {
+    padding-left: 0;
+    padding-top: 3mm;
+  }
 }
 
 @media print {
   .paper header {
     display: block !important;
+  }
+  .paper[data-template="bold-split"] .header {
+    display: grid !important;
   }
   .paper {
     width: auto !important;

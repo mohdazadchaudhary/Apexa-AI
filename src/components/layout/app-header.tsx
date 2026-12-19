@@ -184,18 +184,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
                       onClick={closeMenus}
                       className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-secondary transition-colors"
                     >
-                      <Settings className="h-4 w-4 text-primary" aria-hidden />
-                      Admin dashboard
-                    </Link>
-                  )}
-                  {isAdmin && (
-                    <Link
-                      href="/admin"
-                      role="menuitem"
-                      onClick={closeMenus}
-                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-secondary transition-colors"
-                    >
-                      <ShieldCheck className="h-4 w-4 text-muted-foreground" aria-hidden />
+                      <ShieldCheck className="h-4 w-4 text-primary" aria-hidden />
                       Admin dashboard
                     </Link>
                   )}
