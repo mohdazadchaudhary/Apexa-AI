@@ -103,11 +103,11 @@ Acceptance: AC-04, AC-05; blank preferences never reduce a score.
 
 ## C8 Suggestions (M)
 Goal: bullet-point improvements, rewrites, keyword gaps. (FR-SUG)
-- [ ] T8.1 Suggestions Zod schema with caps
-- [ ] T8.2 Prompt (docs/06) using only resume facts
-- [ ] T8.3 Validation + retry; graceful "unavailable" result
-- [ ] T8.4 Guard: reject rewrites that add unknown tools/numbers (simple check against resume text)
-- [ ] T8.5 Tests with mocked LLM, including injection resume (IT-08)
+- [x] T8.1 Suggestions Zod schema with caps
+- [x] T8.2 Prompt (docs/06) using only resume facts
+- [x] T8.3 Validation + retry; graceful "unavailable" result
+- [x] T8.4 Guard: reject rewrites that add unknown tools/numbers (simple check against resume text)
+- [x] T8.5 Tests with mocked LLM, including injection resume (IT-08)
 Acceptance: AC-03; suggestions never contain facts absent from the resume.
 
 ## C9 Orchestration and API (L)

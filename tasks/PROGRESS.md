@@ -11,7 +11,7 @@ Updated by every agent at the end of each stage.
 | C4 | Redaction, LLM, parsing | 7 | Accepted | Agent | Azad | Gemini + Ollama adapter, Zod-validated parse, retry, fallback; AC-08 tested |
 | C5 | Scoring engine | 7 | Accepted | Agent | Azad | All formulas per docs/05; worked example = 66; AC-02 and AC-07 tested |
 | C6 | Role matching + preferences | 7 | Accepted | Agent | Azad | Ranking 0.8/0.2, must-have exclusion, closest-role fallback; AC-04, AC-05, IT-06 tested |
-| C8 | Suggestions | | Not started | | | |
+| C8 | Suggestions | 7 | Accepted | Agent | Azad | Zod caps, retry, grounded-rewrite guard, IT-08 tested |
 | C9 | Orchestration and API | | Not started | | | |
 | C7 | GitHub enrichment | | Not started | | | |
 | C10 | UI form + progress | | Not started | | | |
