@@ -4,7 +4,16 @@ import { NextResponse, type NextRequest } from "next/server";
 import { publicSupabaseEnv } from "@/lib/supabase/env";
 import type { Database } from "@/lib/supabase/types";
 
-const PROTECTED_PREFIXES = ["/analyze", "/analyses", "/history"];
+const PROTECTED_PREFIXES = [
+  "/analyze",
+  "/analyses",
+  "/history",
+  "/builder",
+  "/improve",
+  "/templates",
+  "/profile",
+  "/admin",
+];
 
 /**
  * Refreshes the Supabase session on every request and guards protected routes.

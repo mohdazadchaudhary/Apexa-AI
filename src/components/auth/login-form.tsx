@@ -156,6 +156,13 @@ export function LoginForm({
               At least 8 characters, with one letter and one number.
             </p>
           )}
+          {mode === "signin" && (
+            <p className="text-right text-xs">
+              <Link href="/forgot-password" className="font-medium text-primary hover:underline">
+                Forgot password?
+              </Link>
+            </p>
+          )}
         </div>
 
         {mode === "signup" && (
