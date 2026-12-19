@@ -79,15 +79,15 @@ Acceptance: AC-08; invalid LLM output never crashes; fallback sets `fallbackUsed
 
 ## C5 Scoring engine (M)
 Goal: deterministic component scores and profile fit. (FR-SCO)
-- [ ] T5.1 Skill scorer
-- [ ] T5.2 Project scorer
-- [ ] T5.3 Experience scorer
-- [ ] T5.4 Keyword scorer (matched/missing lists)
-- [ ] T5.5 College scorer (max weight 5%)
-- [ ] T5.6 Weight resolver with redistribution when platform missing
-- [ ] T5.7 Overall profile fit + breakdown object (Scores schema)
-- [ ] T5.8 Skill category aggregation for radar chart
-- [ ] T5.9 Unit tests incl. worked example = 66, determinism (AC-02), AC-07
+- [x] T5.1 Skill scorer
+- [x] T5.2 Project scorer
+- [x] T5.3 Experience scorer
+- [x] T5.4 Keyword scorer (matched/missing lists)
+- [x] T5.5 College scorer (max weight 5%)
+- [x] T5.6 Weight resolver with redistribution when platform missing
+- [x] T5.7 Overall profile fit + breakdown object (Scores schema)
+- [x] T5.8 Skill category aggregation for radar chart
+- [x] T5.9 Unit tests incl. worked example = 66, determinism (AC-02), AC-07
 Acceptance: all formulas equal `docs/05-SCORING.md`; AC-02 and AC-07 pass.
 
 ## C6 Role matching and preferences (M)
