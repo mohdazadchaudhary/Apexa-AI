@@ -1,0 +1,145 @@
+.paper {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 100%;
+  padding: 14mm;
+  border: 1px solid #e4e4e7;
+  background-color: #fff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #fff 0,
+    #fff calc(100% - 1px),
+    #e4e4e7 calc(100% - 1px),
+    #e4e4e7 100%
+  );
+  color: #18181b;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.header {
+  border-bottom: 1px solid #a1a1aa;
+  margin-bottom: 5mm;
+  padding-bottom: 3mm;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 19pt;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+.paper[data-template="minimal"] .header {
+  border-bottom: 0;
+  text-align: left;
+}
+.paper[data-template="minimal"] .contact {
+  justify-content: flex-start;
+}
+.paper[data-template="creative"] .header {
+  border-bottom: 2px solid #047857;
+  text-align: left;
+}
+.paper[data-template="creative"] .contact {
+  justify-content: flex-start;
+}
+.paper[data-template="tech"] .header h1 {
+  font-family: "Courier New", monospace;
+}
+
+.title {
+  margin-top: 1.5mm;
+  font-size: 10pt;
+}
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1mm 3mm;
+  margin-top: 2mm;
+  font-size: 8.5pt;
+}
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+}
+.sections section {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.sections h2 {
+  margin: 0 0 1.5mm;
+  border-bottom: 1px solid #a1a1aa;
+  padding-bottom: 0.8mm;
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sections p {
+  margin: 0.5mm 0;
+  white-space: pre-wrap;
+}
+.entry {
+  margin: 1.5mm 0 2mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.entryHeading {
+  display: flex;
+  justify-content: space-between;
+  gap: 5mm;
+  font-size: 9.5pt;
+}
+.entryHeading a {
+  color: inherit;
+  font-size: 8.5pt;
+}
+.meta {
+  color: #52525b;
+  font-size: 8.5pt;
+}
+.sections ul {
+  margin: 1mm 0 0 5mm;
+  padding-left: 3mm;
+}
+.sections li {
+  margin: 0.6mm 0;
+  padding-left: 0.5mm;
+}
+
+@media screen and (max-width: 720px) {
+  .paper {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 8mm;
+  }
+}
+
+@media print {
+  .paper header {
+    display: block !important;
+  }
+  .paper {
+    width: auto !important;
+    max-width: none;
+    min-height: 0 !important;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: #fff;
+    box-shadow: none;
+    font-size: 10pt;
+  }
+  .header,
+  .entryHeading,
+  .sections section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

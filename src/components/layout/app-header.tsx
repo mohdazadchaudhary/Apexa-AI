@@ -18,6 +18,7 @@ import {
 
 import { signOut } from "@/app/actions/auth";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -89,10 +90,10 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+                    "border-b-2 px-3 py-1.5 text-sm font-medium transition-colors",
                     active
-                      ? "bg-accent text-accent-foreground"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      ? "border-primary text-foreground"
+                      : "border-transparent text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {link.label}
@@ -103,6 +104,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
         </div>
 
         <div className="flex items-center gap-2.5">
+          <ThemeToggle />
           <Link
             href="/analyze"
             className={cn(
