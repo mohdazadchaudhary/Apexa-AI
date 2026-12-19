@@ -25,6 +25,7 @@ export function LoginForm({
   needsConfirmation,
 }: LoginFormProps) {
   const [showPassword, setShowPassword] = useState(false);
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
 
   return (
     <div className="w-full max-w-md space-y-6 rounded-2xl border border-border bg-card p-7 shadow-lg sm:p-8">
@@ -40,6 +41,25 @@ export function LoginForm({
         <p className="text-sm text-muted-foreground">
           Sign in or create an account to analyze your resume
         </p>
+      </div>
+
+      <div role="tablist" aria-label="Account" className="grid grid-cols-2 gap-1 rounded-xl bg-secondary p-1">
+        {(["signin", "signup"] as const).map((option) => (
+          <button
+            key={option}
+            type="button"
+            role="tab"
+            aria-selected={mode === option}
+            onClick={() => setMode(option)}
+            className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+              mode === option
+                ? "bg-card text-foreground shadow-xs"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {option === "signin" ? "Sign in" : "Create account"}
+          </button>
+        ))}
       </div>
 
       {error && (
@@ -89,7 +109,7 @@ export function LoginForm({
               id="password"
               name="password"
               type={showPassword ? "text" : "password"}
-              autoComplete="current-password"
+              autoComplete={mode === "signin" ? "current-password" : "new-password"}
               placeholder="Minimum 6 characters"
               minLength={6}
               required
@@ -106,12 +126,9 @@ export function LoginForm({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 pt-1">
-          <Button type="submit" formAction={signIn} className="w-full">
-            Sign in
-          </Button>
-          <Button type="submit" variant="outline" formAction={signUp} className="w-full">
-            Create account
+        <div className="pt-1">
+          <Button type="submit" className="w-full" formAction={mode === "signin" ? signIn : signUp}>
+            {mode === "signin" ? "Sign in" : "Create account"}
           </Button>
         </div>
 

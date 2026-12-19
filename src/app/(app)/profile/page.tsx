@@ -12,11 +12,13 @@ import {
 } from "lucide-react";
 
 import { signOut } from "@/app/actions/auth";
+import { ProfileSettings } from "@/components/profile/profile-settings";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getRole } from "@/lib/config";
 import { listAnalyses } from "@/lib/supabase/repositories/analyses";
+import { getProfile } from "@/lib/supabase/repositories/platform";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function ProfilePage() {
@@ -31,6 +33,15 @@ export default async function ProfilePage() {
   const completedScores = rows
     .map((row) => (row.scores as { profileFit?: number } | null)?.profileFit)
     .filter((score): score is number => typeof score === "number");
+
+  // Profiles table may not be migrated yet - fall back to the email name.
+  let profileName: string | null = null;
+  try {
+    const profile = await getProfile(supabase, user.id);
+    profileName = profile?.full_name ?? null;
+  } catch {
+    profileName = null;
+  }
 
   const averageScore =
     completedScores.length > 0
@@ -113,7 +124,18 @@ export default async function ProfilePage() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Account settings */}
+        <Card className="lg:col-span-12">
+          <CardHeader>
+            <CardTitle>Account settings</CardTitle>
+            <CardDescription>Update your display name and appearance.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ProfileSettings initialName={profileName} email={email} />
+          </CardContent>
+        </Card>
+
         {/* Privacy & Data */}
         <Card className="lg:col-span-5">
           <CardHeader>
