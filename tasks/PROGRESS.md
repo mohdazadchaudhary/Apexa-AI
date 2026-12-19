@@ -19,6 +19,7 @@ Updated by every agent at the end of each stage.
 | C12   | Hardening, history, export     | 7           | Accepted    | Agent | Azad           | History page + delete, PDF print, IT-08 injection test, security checklist updated                                          |
 | C13   | Deploy and demo prep           |             | Not started |       |                |                                                                                                                             |
 | C14   | Candidate ATS resume workspace | 4           | In review   | Agent |                | Candidate-side only; structured editor, deterministic JD inspector, safe bullet refiner, selectable-text print preview. Typecheck, lint, and build pass. |
+| C15   | Premium product UI refresh      | 4           | In review   | Agent |                | Dark-first tokens, screenshot-inspired landing hero, public theme toggle, shared surface cleanup, CSS/theme audit; responsive browser check and production build pass. |
 
 Status values: Not started, In progress, In review, In testing, Accepted, Blocked.
 

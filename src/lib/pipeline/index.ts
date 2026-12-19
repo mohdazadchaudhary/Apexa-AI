@@ -1,5 +1,6 @@
 import { progressFor, type Progress } from "@/lib/api/progress";
 import type { ApiErrorCode } from "@/lib/api/errors";
+import { getCachedJson, setCachedJson } from "@/lib/cache/db-cache";
 import { hashResumeText } from "@/lib/cache/hash";
 import { config, getRole } from "@/lib/config";
 import { extractResumeText, ExtractError, MIN_EXTRACTED_CHARS } from "@/lib/extract";
@@ -136,14 +137,27 @@ export async function runNextStep(
       case "parse": {
         const text = await readResumeText(client, row, deps.provider);
         const redacted = redactPersonalData(text);
+        const cacheKey = `parse:v1:${hashResumeText(redacted.text)}`;
+
+        // Durable cache: a repeat of the same resume skips the LLM entirely.
+        const cached = await getCachedJson(client, userId, cacheKey);
+        if (cached) {
+          await saveResult(client, analysisId, userId, { parsedResume: cached });
+          await setResumeHash(client, analysisId, userId, hashResumeText(text));
+          break;
+        }
+
         const result = await parseResume(redacted.text, deps.provider);
-        await saveResult(client, analysisId, userId, {
-          parsedResume: {
-            ...result.parsed,
-            fallbackUsed: result.fallbackUsed,
-          } as unknown as Json,
-        });
+        const parsedResume = {
+          ...result.parsed,
+          fallbackUsed: result.fallbackUsed,
+        } as unknown as Json;
+        await saveResult(client, analysisId, userId, { parsedResume });
         await setResumeHash(client, analysisId, userId, hashResumeText(text));
+        // Never cache the rule-based fallback: the LLM may just have been down.
+        if (!result.fallbackUsed) {
+          await setCachedJson(client, userId, cacheKey, parsedResume);
+        }
         break;
       }
 
@@ -197,6 +211,15 @@ export async function runNextStep(
         const role = getRole(row.target_role_id);
         if (!role) throw new PipelineError("INVALID_INPUT", "Unknown role.");
         const text = await readResumeText(client, row, deps.provider);
+        const cacheKey = `suggest:v1:${hashResumeText(text)}:${role.id}`;
+
+        const cached = await getCachedJson(client, userId, cacheKey);
+        if (cached) {
+          await saveResult(client, analysisId, userId, { suggestions: cached });
+          await updateStatus(client, analysisId, userId, "completed");
+          break;
+        }
+
         const result = await generateSuggestions(
           {
             parsed: row.parsed_resume as unknown as ParsedResume,
@@ -207,10 +230,12 @@ export async function runNextStep(
           deps.provider
         );
         // Store a marker instead of null so the step is not retried forever.
-        await saveResult(client, analysisId, userId, {
-          suggestions: (result.suggestions ?? { unavailable: true }) as unknown as Json,
-        });
+        const stored = (result.suggestions ?? { unavailable: true }) as unknown as Json;
+        await saveResult(client, analysisId, userId, { suggestions: stored });
         await updateStatus(client, analysisId, userId, "completed");
+        if (result.suggestions) {
+          await setCachedJson(client, userId, cacheKey, stored);
+        }
         break;
       }
     }

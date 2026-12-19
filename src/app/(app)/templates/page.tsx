@@ -89,7 +89,7 @@ export default async function TemplatesPage() {
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {TEMPLATES.map((template) => (
-          <Card key={template.id} className="flex flex-col justify-between transition-all hover:border-stone-300 hover:shadow-sm">
+          <Card key={template.id} className="flex flex-col justify-between transition-colors hover:border-primary/30">
             <div>
               <CardHeader className="pb-3">
                 <div className="mb-3 flex items-center justify-between">

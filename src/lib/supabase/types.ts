@@ -162,6 +162,24 @@ export type SettingInsert = {
   updated_at?: string;
 };
 
+export type LlmCacheRow = {
+  id: number;
+  user_id: string;
+  key: string;
+  value: Json;
+  created_at: string;
+  expires_at: string;
+};
+
+export type LlmCacheInsert = {
+  id?: number;
+  user_id: string;
+  key: string;
+  value: Json;
+  created_at?: string;
+  expires_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -211,6 +229,12 @@ export type Database = {
         Row: SettingRow;
         Insert: SettingInsert;
         Update: Partial<SettingInsert>;
+        Relationships: [];
+      };
+      llm_cache: {
+        Row: LlmCacheRow;
+        Insert: LlmCacheInsert;
+        Update: Partial<LlmCacheInsert>;
         Relationships: [];
       };
     };

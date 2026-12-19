@@ -10,9 +10,12 @@ import { Button } from "@/components/ui/button";
  */
 export function ThemeToggle() {
   function toggle() {
-    const isDark = document.documentElement.classList.toggle("dark");
+    const root = document.documentElement;
+    const isDark = root.classList.contains("dark");
+    root.classList.toggle("dark", !isDark);
+    root.classList.toggle("light", isDark);
     try {
-      localStorage.setItem("theme", isDark ? "dark" : "light");
+      localStorage.setItem("theme", isDark ? "light" : "dark");
     } catch {
       // private mode - ignore
     }

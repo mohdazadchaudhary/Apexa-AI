@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 /** Applies the saved theme before first paint so there is no flash. */
-const THEME_INIT = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}`;
+const THEME_INIT = `try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t==="light"){r.classList.add("light")}else if(t==="system"){var d=matchMedia("(prefers-color-scheme: dark)").matches;r.classList.toggle("dark",d);r.classList.toggle("light",!d)}else{r.classList.add("dark")}}catch(e){document.documentElement.classList.add("dark")}`;
 
 export default function RootLayout({
   children,

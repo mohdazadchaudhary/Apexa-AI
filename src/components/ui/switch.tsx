@@ -59,13 +59,13 @@ export function Switch({
             "h-5 w-9 rounded-full border transition-colors duration-150",
             current
               ? "border-primary bg-primary"
-              : "border-slate-300 bg-slate-200"
+              : "border-input bg-secondary"
           )}
         />
         <span
           aria-hidden
           className={cn(
-            "pointer-events-none absolute left-0.5 h-4 w-4 rounded-full bg-white shadow-xs transition-transform duration-150",
+            "pointer-events-none absolute left-0.5 h-4 w-4 rounded-full border border-border bg-card shadow-xs transition-transform duration-150",
             current ? "translate-x-4" : "translate-x-0"
           )}
         />

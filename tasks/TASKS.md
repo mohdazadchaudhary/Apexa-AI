@@ -213,6 +213,17 @@ Goal: improve the candidate-side builder without changing the PS-08 analysis pip
 - [ ] T14.7 Save drafts locally with clear save and unsaved-change states; update API/UI/prompt docs
       Acceptance: the candidate can edit structured sections, reorder them, inspect JD keyword coverage, review/refuse/apply grounded bullet suggestions, and print a multi-page text-based resume. No recruiter pipeline or database schema changes are included.
 
+## C15 Premium product UI refresh (M) — design extension
+
+Goal: adapt the existing Apexa experience to a premium dark product aesthetic while preserving the analyzer and candidate builder workflows.
+
+- [ ] T15.1 Establish dark-first neutral design tokens with light and system theme support
+- [ ] T15.2 Redesign the landing page with editorial hero type, restrained spotlight, and real product preview
+- [ ] T15.3 Apply shared tokens to app surfaces and controls; keep printable resume sheets isolated
+- [ ] T15.4 Audit legacy hard-coded colors, theme selectors, and responsive overflow
+- [ ] T15.5 Update UI/design docs and validate the production build
+      Acceptance: the app opens in dark mode by default, the home theme toggle switches themes without layout overflow, and resume analysis/editor behavior remains intact. Do not add fabricated testimonials, logos, user counts, or pricing.
+
 ---
 
 ## Risk buffer

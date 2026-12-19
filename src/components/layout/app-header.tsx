@@ -69,7 +69,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
   }, [menuOpen]);
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-border/80 bg-card/90 shadow-[0_4px_18px_-16px_rgb(20_24_72_/_35%)]">
+    <header className="no-print sticky top-0 z-40 border-b border-border bg-card shadow-[var(--surface-shadow)]">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-8">
           <Link

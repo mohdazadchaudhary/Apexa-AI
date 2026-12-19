@@ -41,3 +41,12 @@ Role = {
 - One person owns the file; changes go through PR.
 - Every role must have at least 3 must skills and 5 keywords.
 - Weights in a role override defaults and must sum to 1 (validated at startup).
+
+## Verifying values with market data
+Salary, hours and workload are **typical** values until verified. To replace them with real data:
+1. Create a free app at https://developer.adzuna.com (official job API, no scraping).
+2. Export `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` (optionally `ADZUNA_COUNTRY`, default `in`).
+3. Run `node scripts/verify-role-data.mjs` to preview median salary ranges from live postings.
+4. Run it with `--write` to update `salary_lpa` and record provenance (`market_data: { source, verified_at, sample_size }`).
+
+The UI keeps labelling role values as typical until `market_data` is present.

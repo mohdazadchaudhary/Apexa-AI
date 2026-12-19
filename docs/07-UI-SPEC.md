@@ -2,6 +2,8 @@
 
 Responsive from 360 px. Tailwind + shadcn/ui. Recharts for charts. Colour is never the only signal (use icons and labels).
 
+Visual direction: dark by default, with a near-black canvas, charcoal panels, fine neutral borders, white editorial display type on the landing page, and one restrained blue action accent. The landing hero may use a subtle warm spotlight and sparse static stars. Keep the workspace compact and utilitarian; the theme toggle preserves a complete light mode. Avoid fabricated brand logos, customer quotes, usage counts, or pricing claims.
+
 ## Pages
 
 | Route          | Content                                                                           |

@@ -192,12 +192,14 @@ export function ProfileEditor({
     setTheme(choice);
     try {
       if (choice === "system") {
-        window.localStorage.removeItem("theme");
+        window.localStorage.setItem("theme", "system");
         const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.classList.toggle("dark", dark);
+        document.documentElement.classList.toggle("light", !dark);
       } else {
         window.localStorage.setItem("theme", choice);
         document.documentElement.classList.toggle("dark", choice === "dark");
+        document.documentElement.classList.toggle("light", choice === "light");
       }
     } catch {
       // private mode - ignore
