@@ -1,9 +1,27 @@
 import Link from "next/link";
 
-import { signIn, signInWithGoogle, signUp } from "@/app/actions/auth";
+import { resendConfirmation, signIn, signInWithGoogle, signUp } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+
+/** Only show the Google button when the provider is actually configured. */
+async function isGoogleEnabled(): Promise<boolean> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return false;
+  try {
+    const response = await fetch(`${url}/auth/v1/settings`, {
+      headers: { apikey: key },
+      next: { revalidate: 300 },
+    });
+    if (!response.ok) return false;
+    const data = (await response.json()) as { external?: { google?: boolean } };
+    return Boolean(data.external?.google);
+  } catch {
+    return false;
+  }
+}
 
 export default async function LoginPage({
   searchParams,
@@ -11,6 +29,8 @@ export default async function LoginPage({
   searchParams: Promise<{ error?: string; message?: string; next?: string }>;
 }) {
   const { error, message, next } = await searchParams;
+  const googleEnabled = await isGoogleEnabled();
+  const needsConfirmation = error ? /confirm/i.test(error) : false;
 
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
@@ -65,22 +85,31 @@ export default async function LoginPage({
               Create account
             </Button>
           </div>
+          {needsConfirmation && (
+            <Button className="w-full" variant="outline" formAction={resendConfirmation}>
+              Resend confirmation email
+            </Button>
+          )}
         </form>
 
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <span className="w-full border-t" />
-          </div>
-          <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-background text-muted-foreground px-2">or</span>
-          </div>
-        </div>
+        {googleEnabled && (
+          <>
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background text-muted-foreground px-2">or</span>
+              </div>
+            </div>
 
-        <form>
-          <Button className="w-full" variant="outline" formAction={signInWithGoogle}>
-            Continue with Google
-          </Button>
-        </form>
+            <form>
+              <Button className="w-full" variant="outline" formAction={signInWithGoogle}>
+                Continue with Google
+              </Button>
+            </form>
+          </>
+        )}
       </div>
     </main>
   );
