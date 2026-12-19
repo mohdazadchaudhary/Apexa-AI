@@ -7,7 +7,7 @@ import { validateResumeFile, type ResumeFile, type SupportedFileType } from "./v
 
 export { ExtractError } from "./errors";
 export { normaliseText } from "./normalise";
-export { MAX_FILE_BYTES, type ResumeFile } from "./validate";
+export { MAX_FILE_BYTES, validateResumeFile, type ResumeFile } from "./validate";
 
 /** Below this, the file is probably a scan (image-only PDF). */
 export const MIN_EXTRACTED_CHARS = 200;
