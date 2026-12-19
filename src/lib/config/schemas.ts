@@ -65,6 +65,14 @@ export const RoleSchema = z
     workload: z.enum(["relaxed", "balanced", "intense"]),
     fullMarksMonths: z.number().positive().optional(),
     weights: WeightOverrideSchema.optional(),
+    /** Provenance once salary/hours/workload are verified against real postings. */
+    market_data: z
+      .object({
+        source: z.string().min(1),
+        verified_at: z.string().min(1),
+        sample_size: z.number().int().positive().optional(),
+      })
+      .optional(),
   })
   .superRefine((role, ctx) => {
     if (role.salary_lpa[0] > role.salary_lpa[1]) {

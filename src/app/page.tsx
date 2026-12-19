@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { AppFooter } from "@/components/layout/app-footer";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -79,7 +80,7 @@ const STEPS = [
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="sticky top-0 z-40 border-b border-border/80 bg-card/90 shadow-[0_4px_18px_-16px_rgb(20_24_72_/_35%)]">
+      <header className="sticky top-0 z-40 border-b border-border bg-card shadow-[var(--surface-shadow)]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5 font-bold tracking-tight text-foreground">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
@@ -107,6 +108,7 @@ export default function Home() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <ThemeToggle />
             <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>
               Sign in
             </Link>
@@ -120,38 +122,34 @@ export default function Home() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative overflow-hidden border-b border-border bg-background">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-24">
-            <div className="space-y-6 lg:col-span-7">
+        <section className="premium-hero overflow-hidden border-b border-border">
+          <div className="mx-auto max-w-6xl px-4 pb-16 pt-20 sm:px-6 sm:pt-28 lg:pb-20">
+            <div className="mx-auto max-w-4xl space-y-7 text-center">
               <Badge variant="default" className="px-3 py-1">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-                Code measures · AI explains
+                Evidence-based resume analysis
               </Badge>
 
-              <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
-                Transparent resume scoring built for real career decisions.
+              <h1 className="premium-heading text-5xl font-semibold leading-[0.98] tracking-tight text-foreground sm:text-6xl lg:text-8xl">
+                Know what your resume proves.
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Evaluate your resume against a target role with deterministic formulas, spot missing
-                ATS keywords, get fact-grounded bullet rewrites, and discover your top 3 best-fit
-                roles.
+              <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Compare your experience with a target role. See the skills and keywords that match,
+                what is missing, and how each score is calculated.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <Link href="/analyze" className={buttonVariants({ size: "lg" })}>
                   Analyze my resume
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
-                <Link
-                  href="/builder"
-                  className={buttonVariants({ variant: "outline", size: "lg" })}
-                >
+                <Link href="/builder" className={buttonVariants({ variant: "outline", size: "lg" })}>
                   Open Resume Builder
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-muted-foreground">
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
             <CheckCircle2 className="h-4 w-4 text-success" aria-hidden />
                   PDF & DOCX up to 5 MB
@@ -168,12 +166,12 @@ export default function Home() {
             </div>
 
             {/* Hero Preview Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-primary/20 bg-card/90 p-6 shadow-[0_30px_80px_-42px_rgb(81_70_229_/_42%)]">
+            <div className="mx-auto mt-16 max-w-4xl">
+              <div className="rounded-lg border border-border bg-card p-5 shadow-[var(--surface-shadow)] sm:p-7">
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <div>
                     <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                      Sample Breakdown
+                      Resume fit / sample data
                     </p>
                     <p className="mt-0.5 text-base font-semibold text-foreground">
                       Full-Stack Developer
@@ -235,7 +233,7 @@ export default function Home() {
 
         {/* Entry Point 1: AI Resume Improver */}
         <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-primary/25 bg-accent/40 p-6 shadow-xs sm:flex-row sm:items-center sm:p-8">
+          <div className="flex flex-col justify-between gap-6 rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)] sm:flex-row sm:items-center sm:p-8">
             <div className="max-w-2xl space-y-2">
               <Badge variant="default">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden />
@@ -277,7 +275,7 @@ export default function Home() {
             {FEATURES.map((feature) => (
               <div
                 key={feature.title}
-                className="rounded-2xl border border-border/80 bg-card p-6 shadow-[var(--surface-shadow)] transition-colors duration-200 hover:border-primary/40"
+                className="rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)] transition-colors duration-200 hover:border-primary/40"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent text-primary">
                   <feature.icon className="h-5 w-5" aria-hidden />
@@ -292,7 +290,7 @@ export default function Home() {
         </section>
 
         {/* How it works */}
-        <section id="how-it-works" className="border-t border-border bg-card/60">
+        <section id="how-it-works" className="border-t border-border bg-card">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
             <div className="max-w-2xl space-y-2">
               <p className="text-xs font-semibold uppercase tracking-wider text-primary">
@@ -307,7 +305,7 @@ export default function Home() {
               {STEPS.map((item) => (
                 <div
                   key={item.step}
-                  className="rounded-2xl border border-border/80 bg-card p-6 shadow-[var(--surface-shadow)]"
+                  className="rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)]"
                 >
                   <span className="font-mono text-xs font-bold text-primary">
                     STEP {item.step}

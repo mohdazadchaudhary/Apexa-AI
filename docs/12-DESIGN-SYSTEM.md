@@ -13,10 +13,10 @@ Fifteen screens, one prompt each, with a shared design system.
 
 Product: Apexa AI, tagline "From Claim to Proof, From Resume to Job". A career tool where students check a resume against a target role and see evidence-based gaps.
 
-Look: a real, working productivity website. Calm, precise, dense but readable. Flat surfaces, 1px borders, 8px radius on panels, 6px on controls. No purple or indigo gradients, glassmorphism, neon, stock illustrations, emoji or heavy shadows.
+Look: a real, working productivity website. Calm, precise, dense but readable. Default to a near-black canvas with restrained warm ambient light, crisp 1px borders, 8px radius on panels, and 6px on controls. Use editorial display type on the landing page and compact operational typography in the workspace. No purple gradients, glassmorphism, neon, stock illustrations, emoji or heavy shadows.
 
 Light colors: page #FAFAFA, surface #FFFFFF, border #E4E4E7, text #18181B, muted #71717A, accent slate blue #1D4ED8, text on accent #FFFFFF.
-Dark colors: page #0F1115, surface #16181D, border #27272A, text #F4F4F5, muted #A1A1AA, accent #60A5FA, text on accent #0F172A.
+Dark colors (default): page #0F1115, surface #16181D, border #27272A, text #F4F4F5, muted #A1A1AA, accent #60A5FA, text on accent #0F172A. The theme toggle keeps the light palette available.
 Status: success green, warning amber, error red, always with an icon and a word.
 
 Type: IBM Plex Sans for interface text, IBM Plex Mono for scores, counts and dates. Body 14px, page title 24px, section title 16px. Sentence case everywhere.

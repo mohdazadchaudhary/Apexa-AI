@@ -52,7 +52,7 @@ export function Dialog({
       />
       <div
         className={cn(
-          "relative z-10 w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-[var(--surface-shadow)]",
+          "relative z-10 w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)]",
           className
         )}
       >
