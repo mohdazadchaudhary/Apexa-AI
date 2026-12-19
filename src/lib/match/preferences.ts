@@ -17,6 +17,8 @@ export const PreferencesSchema = z.object({
   workload: z
     .object({ level: z.enum(["relaxed", "balanced", "intense"]), must: z.boolean() })
     .optional(),
+  github_username: z.string().optional(),
+  linkedin_text: z.string().optional(),
 });
 
 export type Preferences = z.infer<typeof PreferencesSchema>;

@@ -4,7 +4,7 @@ export interface Progress {
   label: string;
 }
 
-const TOTAL = 8;
+const TOTAL = 7;
 
 const BY_STATUS: Record<string, [number, string]> = {
   queued: [0, "Waiting to start"],
@@ -12,8 +12,9 @@ const BY_STATUS: Record<string, [number, string]> = {
   parsing: [2, "Understanding your profile"],
   enriching: [3, "Checking platforms"],
   scoring: [4, "Scoring your profile"],
+  matching: [5, "Finding best roles"],
   suggesting: [6, "Writing suggestions"],
-  completed: [8, "Done"],
+  completed: [7, "Done"],
   failed: [0, "Something went wrong"],
 };
 

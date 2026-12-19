@@ -5,6 +5,7 @@ import { config, getRole } from "@/lib/config";
 import { extractResumeText, ExtractError, MIN_EXTRACTED_CHARS } from "@/lib/extract";
 import { ocrResumeText } from "@/lib/extract/ocr";
 import type { LlmProvider } from "@/lib/llm";
+import { enrichPlatform } from "@/lib/platform";
 import { normalisePreferences, matchRoles } from "@/lib/match";
 import { parseResume, type ParsedResume } from "@/lib/parse";
 import type { PlatformData } from "@/lib/platform/types";
@@ -32,7 +33,7 @@ export class PipelineError extends Error {
   }
 }
 
-export type PipelineStep = "parse" | "score" | "match" | "suggest";
+export type PipelineStep = "parse" | "enrich" | "score" | "match" | "suggest";
 
 export interface PipelineDeps {
   provider: LlmProvider;
@@ -47,6 +48,7 @@ export interface StepOutcome {
 
 const STEP_STATUS: Record<PipelineStep, AnalysisStatus> = {
   parse: "parsing",
+  enrich: "enriching",
   score: "scoring",
   match: "scoring",
   suggest: "suggesting",
@@ -55,6 +57,14 @@ const STEP_STATUS: Record<PipelineStep, AnalysisStatus> = {
 /** Which step runs next, judged from what is already stored on the row. */
 export function nextStep(row: AnalysisRow): PipelineStep | "done" {
   if (!row.parsed_resume) return "parse";
+
+  const preferences = normalisePreferences(row.preferences ?? {});
+  const hasPlatformInput = Boolean(
+    (preferences as Record<string, unknown>).github_username ||
+      (preferences as Record<string, unknown>).linkedin_text
+  );
+  if (hasPlatformInput && row.platform_data === null) return "enrich";
+
   if (!row.scores) return "score";
   if (!row.top_roles) return "match";
   if (!row.suggestions) return "suggest";
@@ -134,6 +144,24 @@ export async function runNextStep(
           } as unknown as Json,
         });
         await setResumeHash(client, analysisId, userId, hashResumeText(text));
+        break;
+      }
+
+      case "enrich": {
+        const preferences = normalisePreferences(row.preferences ?? {});
+        const platform = await enrichPlatform({
+          githubUsername: (preferences as Record<string, unknown>).github_username as
+            | string
+            | undefined,
+          linkedinText: (preferences as Record<string, unknown>).linkedin_text as
+            | string
+            | undefined,
+          parsed: row.parsed_resume as unknown as ParsedResume | undefined,
+          resumeText: await readResumeText(client, row, deps.provider),
+        });
+        await saveResult(client, analysisId, userId, {
+          platformData: platform as unknown as Json,
+        });
         break;
       }
 

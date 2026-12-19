@@ -30,6 +30,13 @@ export async function POST(request: Request) {
       rawPreferences ? JSON.parse(String(rawPreferences)) : {}
     );
 
+    // Store optional platform inputs alongside preferences.
+    const github = String(form.get("github") ?? "").trim();
+    const linkedinText = String(form.get("linkedinText") ?? "").trim();
+    if (github) (preferences as Record<string, unknown>).github_username = github;
+    if (linkedinText)
+      (preferences as Record<string, unknown>).linkedin_text = linkedinText;
+
     const limit = await checkRateLimit(supabase, user.id);
     if (!limit.allowed) {
       return apiError("RATE_LIMITED", "Too many analyses this hour. Try again later.");
