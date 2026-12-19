@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Apexa AI">
+  <defs>
+    <linearGradient id="apexa-left" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F9706B" />
+      <stop offset="100%" stop-color="#F9A03F" />
+    </linearGradient>
+    <linearGradient id="apexa-right" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F9A03F" />
+      <stop offset="100%" stop-color="#F6D53C" />
+    </linearGradient>
+    <linearGradient id="apexa-arrow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0f0d14" />
+  <path d="M30 10 L10 52" stroke="url(#apexa-left)" stroke-width="11" stroke-linecap="round" fill="none" />
+  <path d="M30 10 L48 48" stroke="url(#apexa-right)" stroke-width="11" stroke-linecap="round" fill="none" />
+  <path d="M8 46 L50 24" stroke="url(#apexa-arrow)" stroke-width="9" stroke-linecap="round" fill="none" />
+  <path d="M38 16 L52 22 L44 34 Z" fill="url(#apexa-arrow)" />
+</svg>
