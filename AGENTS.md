@@ -35,6 +35,17 @@ Seven stages with gates. See `agents/00-workflow.md`.
 ## When unsure
 Ask one specific question. Do not guess scoring weights, schema fields or API shapes that are already defined in `docs/`.
 
+## UI Rules
+- Use the existing primitives in `src/components/ui` and Tailwind. No custom CSS unless unavoidable (then only in `globals.css`).
+- One font pair: IBM Plex Sans for UI, IBM Plex Mono for numbers/dates. Max 2 weights per font.
+- Palette: 1 primary, 1 neutral scale, 1 accent - defined as CSS variables in `globals.css`. Never hardcode hex values in components.
+- Spacing on an 8px scale. Generous whitespace. Max content width ~1200px.
+- Every page: clear header/hero, one CTA per section, consistent section padding.
+- Mobile-first; test at 360px and 1440px.
+- Subtle motion only (hover, fade-in). Always respect `prefers-reduced-motion`.
+- After every UI change: screenshot with the browser tools, critique against these rules, fix, repeat (max 3 loops).
+- Always add hover/focus states, empty states, and sufficient contrast. Status is never colour alone - pair it with an icon or a word.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
