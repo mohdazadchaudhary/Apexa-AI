@@ -1,4 +1,5 @@
 .paper {
+  --resume-accent: #a1a1aa;
   box-sizing: border-box;
   margin: 0 auto;
   max-width: 100%;
@@ -20,7 +21,7 @@
 }
 
 .header {
-  border-bottom: 1px solid #a1a1aa;
+  border-bottom: 1px solid var(--resume-accent);
   margin-bottom: 5mm;
   padding-bottom: 3mm;
   text-align: center;
@@ -41,14 +42,46 @@
   justify-content: flex-start;
 }
 .paper[data-template="creative"] .header {
-  border-bottom: 2px solid #1d4ed8;
+  border-bottom: 2px solid var(--resume-accent);
   text-align: left;
 }
 .paper[data-template="creative"] .contact {
   justify-content: flex-start;
 }
+.paper[data-template="creative"] .sections h2 {
+  color: var(--resume-accent);
+}
 .paper[data-template="tech"] .header h1 {
   font-family: "Courier New", monospace;
+}
+.paper[data-template="tech"] .sections h2 {
+  border-bottom-color: var(--resume-accent);
+}
+.paper[data-template="executive"] .header {
+  margin: -14mm -14mm 5mm;
+  padding: 8mm 14mm 5mm;
+  border-bottom: 0;
+  background: var(--resume-accent);
+  color: #fff;
+  text-align: left;
+}
+.paper[data-template="executive"] .header a {
+  color: inherit;
+}
+.paper[data-template="executive"] .contact {
+  justify-content: flex-start;
+}
+.paper[data-template="fresher"] .header {
+  border-bottom: 0;
+  border-left: 3px solid var(--resume-accent);
+  padding-left: 3mm;
+  text-align: left;
+}
+.paper[data-template="fresher"] .contact {
+  justify-content: flex-start;
+}
+.paper[data-template="fresher"] .sections h2 {
+  border-bottom-color: var(--resume-accent);
 }
 
 .title {
@@ -74,7 +107,7 @@
 }
 .sections h2 {
   margin: 0 0 1.5mm;
-  border-bottom: 1px solid #a1a1aa;
+  border-bottom: 1px solid var(--resume-accent);
   padding-bottom: 0.8mm;
   font-size: 10pt;
   font-weight: 700;
@@ -135,6 +168,10 @@
     background: #fff;
     box-shadow: none;
     font-size: 10pt;
+  }
+  .paper[data-template="executive"] .header {
+    margin: 0 0 5mm;
+    padding: 8mm;
   }
   .header,
   .entryHeading,

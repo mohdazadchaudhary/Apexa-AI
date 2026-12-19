@@ -66,7 +66,7 @@ Then run this as a second prompt on the same screen:
 Add a right-side "Job match" drawer: job description textarea with character count, overall match percentage with the note "Keyword coverage, not a hiring prediction", matched keyword chips, missing hard-skill chips, and section checks. Also show its empty state.
 
 ### 7. Templates (/templates)
-Design the Templates screen with the app header. Grid of 6 resume template cards, each with a realistic page thumbnail, name, category badge and "Use this template" [your six template names]. Then a section "From the Apexa library" with name, category, description and version. End with a slim banner linking to Analyze.
+Design the Templates screen with the app header. Render the six built-in templates from `src/config/resume-templates.json` as cards with name, category badge, description and "Use this template". Published library templates may appear in the same grid, with their version when available. End with a slim banner linking to Analyze. Keep the resume sheets single-column and selectable; do not reuse personal or example resume content in template previews.
 
 ### 8. History (/history)
 Design the History screen with the app header. Table of past analyses: role, score, status pill, date, Open and Delete. Include a delete confirmation dialog. Also show loading skeleton, error with "Retry", and empty state with "Analyze my first resume".

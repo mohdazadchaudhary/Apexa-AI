@@ -1,0 +1,80 @@
+[
+  {
+    "id": "modern",
+    "name": "Modern Professional",
+    "description": "A centered header and restrained gold rules for a polished, all-purpose resume.",
+    "category": "General & Product",
+    "layout": "modern",
+    "accent": "primary",
+    "icon": "file",
+    "source": "builtin",
+    "data": {
+      "accentColor": "#B7791F"
+    }
+  },
+  {
+    "id": "minimal",
+    "name": "Minimalist",
+    "description": "A left-aligned, monochrome layout with straightforward section dividers.",
+    "category": "ATS Classic",
+    "layout": "minimal",
+    "accent": "stone",
+    "icon": "layers",
+    "source": "builtin",
+    "data": {
+      "accentColor": "#475569"
+    }
+  },
+  {
+    "id": "creative",
+    "name": "Teal Accent",
+    "description": "Teal section details add visual character while keeping the text single-column.",
+    "category": "Design & UI/UX",
+    "layout": "creative",
+    "accent": "primary",
+    "icon": "sparkles",
+    "source": "builtin",
+    "data": {
+      "accentColor": "#0F766E"
+    }
+  },
+  {
+    "id": "tech",
+    "name": "Technical",
+    "description": "A compact technical style with monospaced name typography and clear divisions.",
+    "category": "Engineering",
+    "layout": "tech",
+    "accent": "primary",
+    "icon": "code",
+    "source": "builtin",
+    "data": {
+      "accentColor": "#155E75"
+    }
+  },
+  {
+    "id": "executive",
+    "name": "Executive",
+    "description": "A confident navy header and crisp hierarchy for experienced professionals.",
+    "category": "Leadership",
+    "layout": "executive",
+    "accent": "primary",
+    "icon": "file",
+    "source": "builtin",
+    "data": {
+      "accentColor": "#1E3A8A"
+    }
+  },
+  {
+    "id": "fresher",
+    "name": "Graduate Classic",
+    "description": "A clear blue-accented format that gives early-career experience room to lead.",
+    "category": "Students & Grads",
+    "layout": "fresher",
+    "accent": "primary",
+    "icon": "file",
+    "source": "builtin",
+    "data": {
+      "accentColor": "#2563EB"
+    }
+  }
+]

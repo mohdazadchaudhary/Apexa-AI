@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 
 import type { ResumeDraft } from "@/lib/resume/schema";
+import type { ResumeTemplateDefinition } from "@/lib/templates/resume";
 import styles from "./resume-preview.module.css";
 
 export type PaperSize = "A4" | "Letter";
@@ -48,9 +49,11 @@ function displayDate(start: string, end: string, current = false): string {
 export function AtsResumePreview({
   resume,
   templateId = "modern",
+  template,
 }: {
   resume: ResumeDraft;
   templateId?: string;
+  template?: ResumeTemplateDefinition;
 }) {
   const [paperSize, setPaperSize] = useState<PaperSize>("A4");
   const pageStyle = useMemo(
@@ -204,6 +207,10 @@ export function AtsResumePreview({
       </section>
     ) : null,
   };
+  const previewStyle: CSSProperties & { "--resume-accent"?: string } = {
+    ...pageStyle,
+    ...(template?.data?.accentColor ? { "--resume-accent": template.data.accentColor } : {}),
+  };
 
   return (
     <div className="min-w-0">
@@ -224,8 +231,8 @@ export function AtsResumePreview({
       <style>{`@page { size: ${paperSize}; margin: 14mm; }`}</style>
       <article
         className={styles.paper}
-        data-template={templateId}
-        style={pageStyle}
+        data-template={template?.layout ?? templateId}
+        style={previewStyle}
         aria-label="Live resume preview"
       >
         {(resume.contact.fullName || resume.contact.title || contactItems(resume).length > 0) && (

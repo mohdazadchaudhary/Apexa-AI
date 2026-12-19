@@ -9,29 +9,48 @@ import { AtsResumePreview } from "@/components/resume/ats-resume-preview";
 import { AtsScoreDrawer } from "@/components/resume/ats-score-drawer";
 import { ResumeEditor } from "@/components/resume/resume-editor";
 import { EMPTY_RESUME_DRAFT, ResumeDraftSchema, type ResumeDraft } from "@/lib/resume/schema";
+import {
+  ApiResumeTemplatesSchema,
+  mergeResumeTemplates,
+  resolveResumeTemplate,
+  type ResumeTemplateDefinition,
+} from "@/lib/templates/resume";
 
 const STORAGE_KEY = "apexa.resume-builder.v2";
-const TEMPLATES = [
-  { id: "modern", label: "Modern Professional" },
-  { id: "minimal", label: "Minimalist" },
-  { id: "creative", label: "Creative Professional" },
-  { id: "tech", label: "Technical Resume" },
-] as const;
-type TemplateId = (typeof TEMPLATES)[number]["id"];
 
 function BuilderWorkspace() {
   const searchParams = useSearchParams();
   const templateParam = searchParams.get("template");
-  const initialTemplate: TemplateId = TEMPLATES.some((item) => item.id === templateParam)
-    ? (templateParam as TemplateId)
-    : "modern";
+  const [templates, setTemplates] = useState<ResumeTemplateDefinition[]>(mergeResumeTemplates());
+  const [templateId, setTemplateId] = useState(templateParam ?? "modern");
+  const [libraryUnavailable, setLibraryUnavailable] = useState(false);
   const [resume, setResume] = useState<ResumeDraft>(EMPTY_RESUME_DRAFT);
-  const [templateId, setTemplateId] = useState<TemplateId>(initialTemplate);
   const [jobDescription, setJobDescription] = useState("");
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [savedAt, setSavedAt] = useState<Date | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    async function loadTemplates() {
+      try {
+        const response = await fetch("/api/templates?kind=resume");
+        if (!response.ok) throw new Error(`Template library request failed (${response.status}).`);
+        const result = ApiResumeTemplatesSchema.safeParse(await response.json());
+        if (!result.success) throw new Error("Template library returned an invalid response.");
+        if (!active) return;
+        setTemplates(mergeResumeTemplates(result.data));
+      } catch (error) {
+        console.error("Could not load published resume templates.", error);
+        if (active) setLibraryUnavailable(true);
+      }
+    }
+    void loadTemplates();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -47,8 +66,8 @@ function BuilderWorkspace() {
             };
             const result = ResumeDraftSchema.safeParse(value.resume);
             if (result.success) setResume(result.data);
-            if (TEMPLATES.some((template) => template.id === value.templateId))
-              setTemplateId(value.templateId as TemplateId);
+            if (!templateParam && typeof value.templateId === "string")
+              setTemplateId(value.templateId);
             if (typeof value.jobDescription === "string") setJobDescription(value.jobDescription);
           }
         }
@@ -59,7 +78,7 @@ function BuilderWorkspace() {
       }
     }, 0);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [templateParam]);
 
   useEffect(() => {
     if (!hydrated || !dirty) return;
@@ -93,10 +112,12 @@ function BuilderWorkspace() {
     setDirty(true);
   }, []);
 
-  function updateTemplate(next: TemplateId) {
+  function updateTemplate(next: string) {
     setTemplateId(next);
     setDirty(true);
   }
+
+  const selectedTemplate = resolveResumeTemplate(templates, templateId);
 
   function updateJobDescription(next: string) {
     setJobDescription(next);
@@ -147,18 +168,23 @@ function BuilderWorkspace() {
 
       <div className="no-print mb-4 flex flex-wrap items-center gap-2 border-b border-border pb-3">
         <span className="mr-1 text-xs font-medium text-muted-foreground">Template</span>
-        {TEMPLATES.map((template) => (
+        {templates.map((template) => (
           <button
             key={template.id}
             type="button"
             onClick={() => updateTemplate(template.id)}
-            aria-pressed={template.id === templateId}
-            className={`h-8 border px-2.5 text-xs transition-colors ${template.id === templateId ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:bg-secondary"}`}
+            aria-pressed={template.id === selectedTemplate.id}
+            className={`h-8 border px-2.5 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${template.id === selectedTemplate.id ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:bg-secondary"}`}
           >
-            {template.label}
+            {template.name}
           </button>
         ))}
       </div>
+      {libraryUnavailable && (
+        <p role="status" className="no-print -mt-2 mb-4 text-xs text-muted-foreground">
+          Published templates could not be loaded. Built-in templates are still available.
+        </p>
+      )}
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.92fr)] xl:gap-7">
         <section
@@ -168,7 +194,7 @@ function BuilderWorkspace() {
           <ResumeEditor value={resume} onChange={updateResume} jobDescription={jobDescription} />
         </section>
         <section className="min-w-0 lg:sticky lg:top-20" aria-label="Resume preview">
-          <AtsResumePreview resume={resume} templateId={templateId} />
+          <AtsResumePreview resume={resume} templateId={templateId} template={selectedTemplate} />
         </section>
       </div>
 
