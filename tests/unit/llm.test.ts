@@ -22,6 +22,31 @@ describe("GeminiProvider", () => {
     );
   });
 
+  it("ignores thought parts from thinking models", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              candidates: [
+                {
+                  content: {
+                    parts: [
+                      { text: "let me think about this", thought: true },
+                      { text: '{"ok":true}' },
+                    ],
+                  },
+                },
+              ],
+            }),
+            { status: 200 }
+          )
+      )
+    );
+    await expect(new GeminiProvider("key").completeJson(args)).resolves.toBe('{"ok":true}');
+  });
+
   it("maps HTTP errors to LLM_UNAVAILABLE", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("nope", { status: 500 })));
     await expect(new GeminiProvider("key").completeJson(args)).rejects.toMatchObject({

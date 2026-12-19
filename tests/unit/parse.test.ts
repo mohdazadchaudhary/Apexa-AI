@@ -50,6 +50,22 @@ describe("validateParsedResume", () => {
     expect(validateParsedResume("not json")).toBeNull();
     expect(validateParsedResume('{"skills": "nope"}')).toBeNull();
   });
+
+  it("treats null optionals as absent (what LLMs actually send)", () => {
+    const parsed = validateParsedResume(
+      JSON.stringify({
+        college: null,
+        links: { github: null, other: null },
+        education: [{ degree: "B.E.", year: null }],
+        experience: [{ title: "Intern", company: null, months: 2, bullets: [] }],
+      })
+    );
+    expect(parsed).not.toBeNull();
+    expect(parsed?.college).toBeUndefined();
+    expect(parsed?.links.github).toBeUndefined();
+    expect(parsed?.education[0]?.year).toBeUndefined();
+    expect(parsed?.experience[0]?.company).toBeUndefined();
+  });
 });
 
 describe("parseResume", () => {

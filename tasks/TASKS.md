@@ -133,25 +133,25 @@ Acceptance: missing/404/rate-limited profile skips platform and completes with a
 
 ## C10 UI: form and progress (M)
 Goal: user can submit and watch progress. (docs/07)
-- [ ] T10.1 App shell, navigation with icons, protected layout
-- [ ] T10.2 Analysis form sections: resume/role, platforms, minimum requirements (with must-have toggles)
-- [ ] T10.3 Client validation and error messages
-- [ ] T10.4 Privacy notice before upload
-- [ ] T10.5 Progress stepper polling every 2 s; failure with retry
-- [ ] T10.6 Responsive and keyboard checks
+- [x] T10.1 App shell, navigation with icons, protected layout
+- [x] T10.2 Analysis form sections: resume/role, platforms, minimum requirements (with must-have toggles)
+- [x] T10.3 Client validation and error messages
+- [x] T10.4 Privacy notice before upload
+- [x] T10.5 Progress stepper polling every 2 s; failure with retry
+- [x] T10.6 Responsive and keyboard checks
 Acceptance: first-time user completes a submission without help (NFR-USA-01); 360 px layout works.
 
 ## C11 UI: report and charts (L)
 Goal: the visual report. (FR-REP, docs/07)
-- [ ] T11.1 Score gauge + summary line
-- [ ] T11.2 Skill chips: matched vs missing (must/good)
-- [ ] T11.3 Radar chart (skill categories) and donut (component contribution)
-- [ ] T11.4 Keyword bar chart + list
-- [ ] T11.5 Suggestions block with original vs improved bullets
-- [ ] T11.6 Top 3 roles bars + preference table (icons + labels)
-- [ ] T11.7 Platform evidence panel (when data exists)
-- [ ] T11.8 Empty/loading/error/fallback-notice states; back controls on every sub-view
-- [ ] T11.9 Chart data tables for accessibility
+- [x] T11.1 Score gauge + summary line
+- [x] T11.2 Skill chips: matched vs missing (must/good)
+- [x] T11.3 Radar chart (skill categories) and donut (component contribution)
+- [x] T11.4 Keyword bar chart + list
+- [x] T11.5 Suggestions block with original vs improved bullets
+- [x] T11.6 Top 3 roles bars + preference table (icons + labels)
+- [x] T11.7 Platform evidence panel (when data exists)
+- [x] T11.8 Empty/loading/error/fallback-notice states; back controls on every sub-view
+- [x] T11.9 Chart data tables for accessibility
 Acceptance: AC-06; works with and without platform data.
 
 ## C12 Hardening, history and export (M)
