@@ -5,7 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/analyze";
+  const rawNext = searchParams.get("next") ?? "/analyze";
+  // Only internal paths - never an open redirect.
+  const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/analyze";
 
   if (code) {
     const supabase = await createClient();

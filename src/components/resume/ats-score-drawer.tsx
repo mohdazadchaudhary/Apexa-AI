@@ -132,7 +132,7 @@ export function AtsScoreDrawer({
                     {result.missingHardSkills.map((item) => (
                       <li
                         key={item}
-                        className="border border-amber-300 bg-amber-50 px-2 py-1 font-mono text-[11px] text-amber-900"
+                        className="border border-warning/30 bg-warning/10 px-2 py-1 font-mono text-[11px] text-warning"
                       >
                         {item}
                       </li>
@@ -154,7 +154,7 @@ export function AtsScoreDrawer({
                         <p className="mt-0.5 text-xs text-muted-foreground">{check.detail}</p>
                       </div>
                       <span
-                        className={`shrink-0 font-mono text-[10px] uppercase ${check.status === "pass" ? "text-emerald-700" : "text-amber-700"}`}
+                        className={`shrink-0 font-mono text-[10px] uppercase ${check.status === "pass" ? "text-success" : "text-warning"}`}
                       >
                         {check.status === "pass" ? "Pass" : "Review"}
                       </span>

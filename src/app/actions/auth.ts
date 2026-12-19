@@ -38,6 +38,10 @@ export async function resendConfirmation(formData: FormData) {
 export async function signUp(formData: FormData) {
   const email = String(formData.get("email") ?? "");
   const password = String(formData.get("password") ?? "");
+  // Mirror of the client rule - never trust the browser alone.
+  if (password.length < 8) {
+    redirect(`/login?error=${encodeURIComponent("Password must be at least 8 characters.")}`);
+  }
   const supabase = await createClient();
 
   const { data, error } = await supabase.auth.signUp({ email, password });

@@ -39,56 +39,60 @@
 }
 
 :root {
+  color-scheme: light;
   --radius: 0.5rem;
-  --background: #f6f7f6;
-  --foreground: #171b19;
+  --background: #fafafa;
+  --foreground: #18181b;
   --card: #ffffff;
-  --card-foreground: #171b19;
+  --card-foreground: #18181b;
   --popover: #ffffff;
-  --popover-foreground: #171b19;
-  --primary: #23633f;
-  --primary-hover: #1b4d31;
+  --popover-foreground: #18181b;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
   --primary-foreground: #ffffff;
-  --secondary: #edf0ed;
-  --secondary-foreground: #171b19;
-  --muted: #edf0ed;
-  --muted-foreground: #5c665f;
-  --accent: #e4ede6;
-  --accent-foreground: #23633f;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #27272a;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #eff6ff;
+  --accent-foreground: #1e40af;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
   --success: #1e7a46;
   --warning: #b45309;
   --info: #0b5e8a;
-  --border: #dde1de;
-  --input: #dde1de;
-  --ring: #23633f;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #1d4ed8;
+  --surface-shadow: 0 1px 2px rgb(24 24 27 / 4%);
 }
 
 .dark {
-  --background: #121514;
-  --foreground: #e7ebe8;
-  --card: #1a1e1c;
-  --card-foreground: #e7ebe8;
-  --popover: #1a1e1c;
-  --popover-foreground: #e7ebe8;
-  --primary: #5fae82;
-  --primary-hover: #74bf95;
-  --primary-foreground: #0e1a13;
-  --secondary: #222824;
-  --secondary-foreground: #e7ebe8;
-  --muted: #222824;
-  --muted-foreground: #9aa59e;
-  --accent: #24352c;
-  --accent-foreground: #8fcfab;
-  --destructive: #e5786f;
-  --destructive-foreground: #1a0b0a;
-  --success: #6fcf97;
-  --warning: #e8b04b;
-  --info: #6bb8e8;
-  --border: #2d3430;
-  --input: #2d3430;
-  --ring: #5fae82;
+  color-scheme: dark;
+  --background: #0f1115;
+  --foreground: #f4f4f5;
+  --card: #16181d;
+  --card-foreground: #f4f4f5;
+  --popover: #16181d;
+  --popover-foreground: #f4f4f5;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --primary-foreground: #0f172a;
+  --secondary: #27272a;
+  --secondary-foreground: #f4f4f5;
+  --muted: #202227;
+  --muted-foreground: #a1a1aa;
+  --accent: #172554;
+  --accent-foreground: #dbeafe;
+  --destructive: #f87171;
+  --destructive-foreground: #450a0a;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --info: #60a5fa;
+  --border: #27272a;
+  --input: #3f3f46;
+  --ring: #60a5fa;
+  --surface-shadow: 0 1px 2px rgb(0 0 0 / 28%);
 }
 
 @layer base {
@@ -104,10 +108,19 @@
     @apply bg-background text-foreground;
   }
 
+  ::selection { background: color-mix(in srgb, var(--primary) 24%, transparent); }
+  a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+  button, a { transition-duration: 180ms; }
+
   /* One focus policy everywhere: a visible ring on keyboard focus only. */
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
   }
+}
+
+@layer components {
+  .premium-surface { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); box-shadow: var(--surface-shadow); }
+  .premium-heading { letter-spacing: -0.035em; }
 }
 
 /* Skip link: hidden until focused. */
@@ -147,7 +160,7 @@
 @media print {
   body {
     background: white !important;
-    color: #171b19 !important;
+    color: #171a31 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }

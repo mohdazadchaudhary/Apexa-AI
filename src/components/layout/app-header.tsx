@@ -69,7 +69,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
   }, [menuOpen]);
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-border bg-card/85 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 border-b border-border/80 bg-card/90 shadow-[0_4px_18px_-16px_rgb(20_24_72_/_35%)]">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-8">
           <Link
@@ -82,7 +82,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
             <span className="text-lg">Apexa</span>
           </Link>
 
-          <nav aria-label="Main" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Main" className="hidden xl:flex items-center gap-1">
             {NAV_LINKS.map((link) => {
               const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
@@ -140,7 +140,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
             {menuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 mt-2 w-56 rounded-xl border border-border bg-card p-1.5 shadow-lg z-50"
+                className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-border bg-card p-1.5 shadow-[var(--surface-shadow)]"
               >
                 {userEmail && (
                   <div className="border-b border-border px-3 py-2 mb-1">
@@ -193,7 +193,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
                   <button
                     type="submit"
                     role="menuitem"
-                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-destructive hover:bg-red-50 transition-colors cursor-pointer"
+                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
                   >
                     <LogOut className="h-4 w-4" aria-hidden />
                     Sign out
@@ -207,7 +207,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
             type="button"
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="xl:hidden"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -218,7 +218,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-border bg-card px-4 py-3 md:hidden">
+        <div className="border-t border-border bg-card px-4 py-3 xl:hidden">
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const active = pathname === link.href || pathname.startsWith(`${link.href}/`);

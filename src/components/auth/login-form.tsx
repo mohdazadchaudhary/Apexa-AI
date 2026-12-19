@@ -26,9 +26,29 @@ export function LoginForm({
 }: LoginFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [clientError, setClientError] = useState<string | null>(null);
+
+  /** Signup-only checks; signin stays generic to avoid leaking anything. */
+  function validate(event: React.FormEvent<HTMLFormElement>) {
+    if (mode !== "signup") return;
+    const data = new FormData(event.currentTarget);
+    const password = String(data.get("password") ?? "");
+    const confirm = String(data.get("confirmPassword") ?? "");
+    if (password.length < 8 || !/[A-Za-z]/.test(password) || !/\d/.test(password)) {
+      event.preventDefault();
+      setClientError("Use at least 8 characters, with a letter and a number.");
+      return;
+    }
+    if (password !== confirm) {
+      event.preventDefault();
+      setClientError("Passwords do not match.");
+      return;
+    }
+    setClientError(null);
+  }
 
   return (
-    <div className="w-full max-w-md space-y-6 rounded-2xl border border-border bg-card p-7 shadow-lg sm:p-8">
+    <div className="w-full max-w-md space-y-6 rounded-2xl border border-border bg-card p-7 shadow-[var(--surface-shadow)] sm:p-8">
       <div className="space-y-2 text-center">
         <Link
           href="/"
@@ -65,24 +85,34 @@ export function LoginForm({
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm text-red-700"
+          className="flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-3 text-sm text-destructive"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <span>{error}</span>
         </div>
       )}
 
+      {clientError && (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-3 text-sm text-destructive"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <span>{clientError}</span>
+        </div>
+      )}
+
       {message && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm text-emerald-700"
+          className="flex items-start gap-2.5 rounded-xl border border-success/30 bg-success/10 px-3.5 py-3 text-sm text-success"
         >
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <span>{message}</span>
         </div>
       )}
 
-      <form className="space-y-4" noValidate>
+      <form className="space-y-4" onSubmit={validate} noValidate>
         {next && <input type="hidden" name="next" value={next} />}
 
         <div className="space-y-2">
@@ -110,8 +140,8 @@ export function LoginForm({
               name="password"
               type={showPassword ? "text" : "password"}
               autoComplete={mode === "signin" ? "current-password" : "new-password"}
-              placeholder="Minimum 6 characters"
-              minLength={6}
+              placeholder={mode === "signin" ? "Your password" : "At least 8 characters"}
+              minLength={mode === "signin" ? 6 : 8}
               required
               className="pl-10 pr-10"
             />
@@ -124,7 +154,31 @@ export function LoginForm({
               {showPassword ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
             </button>
           </div>
+          {mode === "signup" && (
+            <p className="text-xs text-muted-foreground">
+              At least 8 characters, with one letter and one number.
+            </p>
+          )}
         </div>
+
+        {mode === "signup" && (
+          <div className="space-y-2">
+            <Label htmlFor="confirmPassword">Confirm password</Label>
+            <div className="relative">
+              <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-muted-foreground" aria-hidden />
+              <Input
+                id="confirmPassword"
+                name="confirmPassword"
+                type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
+                placeholder="Repeat your password"
+                minLength={8}
+                required
+                className="pl-10"
+              />
+            </div>
+          </div>
+        )}
 
         <div className="pt-1">
           <Button type="submit" className="w-full" formAction={mode === "signin" ? signIn : signUp}>

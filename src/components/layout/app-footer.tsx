@@ -3,7 +3,7 @@ import { FileText, ShieldCheck } from "lucide-react";
 
 export function AppFooter() {
   return (
-    <footer className="no-print border-t border-border bg-card/60 mt-auto">
+    <footer className="no-print mt-auto border-t border-border/80 bg-card/70">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
           <span className="flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary">
@@ -12,7 +12,7 @@ export function AppFooter() {
           <span className="font-semibold text-foreground">Apexa</span>
           <span>·</span>
           <span className="inline-flex items-center gap-1">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden />
+            <ShieldCheck className="h-3.5 w-3.5 text-success" aria-hidden />
             Deterministic scoring & privacy-first parsing
           </span>
         </div>

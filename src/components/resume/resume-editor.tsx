@@ -188,7 +188,7 @@ function RefineBullet({
           <p className="mt-1 leading-relaxed">{suggestion.improved}</p>
           <p className="mt-1 text-muted-foreground">{suggestion.rationale}</p>
           {suggestion.needsMetric && !suggestion.fallbackUsed && (
-            <p className="mt-1 font-medium text-amber-800">
+            <p className="mt-1 font-medium text-warning">
               No metric was added. Add an outcome only if you can verify it.
             </p>
           )}

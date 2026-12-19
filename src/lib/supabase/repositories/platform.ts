@@ -17,12 +17,13 @@ export type PlatformClient = SupabaseClient<Database>;
 export type TemplateKind = "resume_templates" | "cover_page_templates";
 
 const MISSING_TABLE = "42P01";
+const MISSING_COLUMN = "42703";
 
 function fail(error: { message: string; code?: string }): never {
-  if (error.code === MISSING_TABLE) {
+  if (error.code === MISSING_TABLE || error.code === MISSING_COLUMN) {
     throw new RepositoryError(
       "DATABASE_ERROR",
-      "Platform tables are missing. Run supabase/migrations/0001_platform_tables.sql in the Supabase SQL Editor."
+      "Platform tables are missing or outdated. Run supabase/migrations/0001_platform_tables.sql and 0002_profile_fields.sql in the Supabase SQL Editor."
     );
   }
   throw new RepositoryError("DATABASE_ERROR", error.message);
@@ -35,9 +36,25 @@ export async function getProfile(client: PlatformClient, userId: string): Promis
   return data;
 }
 
+export interface ProfileInput {
+  userId: string;
+  fullName?: string;
+  role?: "user" | "admin";
+  avatarUrl?: string;
+  phone?: string;
+  location?: string;
+  headline?: string;
+  linkedinUrl?: string;
+  githubUrl?: string;
+  stackoverflowUrl?: string;
+  instagramUrl?: string;
+  xUrl?: string;
+  websiteUrl?: string;
+}
+
 export async function upsertProfile(
   client: PlatformClient,
-  input: { userId: string; fullName?: string; role?: "user" | "admin" }
+  input: ProfileInput
 ): Promise<ProfileRow> {
   const { data, error } = await client
     .from("profiles")
@@ -46,6 +63,18 @@ export async function upsertProfile(
         user_id: input.userId,
         ...(input.fullName !== undefined ? { full_name: input.fullName } : {}),
         ...(input.role ? { role: input.role } : {}),
+        ...(input.avatarUrl !== undefined ? { avatar_url: input.avatarUrl } : {}),
+        ...(input.phone !== undefined ? { phone: input.phone } : {}),
+        ...(input.location !== undefined ? { location: input.location } : {}),
+        ...(input.headline !== undefined ? { headline: input.headline } : {}),
+        ...(input.linkedinUrl !== undefined ? { linkedin_url: input.linkedinUrl } : {}),
+        ...(input.githubUrl !== undefined ? { github_url: input.githubUrl } : {}),
+        ...(input.stackoverflowUrl !== undefined
+          ? { stackoverflow_url: input.stackoverflowUrl }
+          : {}),
+        ...(input.instagramUrl !== undefined ? { instagram_url: input.instagramUrl } : {}),
+        ...(input.xUrl !== undefined ? { x_url: input.xUrl } : {}),
+        ...(input.websiteUrl !== undefined ? { website_url: input.websiteUrl } : {}),
         updated_at: new Date().toISOString(),
       },
       { onConflict: "user_id" }

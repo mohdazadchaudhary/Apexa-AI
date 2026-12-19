@@ -79,7 +79,7 @@ const STEPS = [
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="sticky top-0 z-40 border-b border-border bg-card/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-border/80 bg-card/90 shadow-[0_4px_18px_-16px_rgb(20_24_72_/_35%)]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5 font-bold tracking-tight text-foreground">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
@@ -88,7 +88,7 @@ export default function Home() {
             <span className="text-lg">Apexa</span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden sm:flex items-center gap-6 text-sm font-medium text-muted-foreground">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted-foreground">
             <Link href="#features" className="hover:text-foreground transition-colors">
               Features
             </Link>
@@ -120,7 +120,7 @@ export default function Home() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="border-b border-border bg-gradient-to-b from-card to-background">
+        <section className="relative overflow-hidden border-b border-border bg-background">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-24">
             <div className="space-y-6 lg:col-span-7">
               <Badge variant="default" className="px-3 py-1">
@@ -153,15 +153,15 @@ export default function Home() {
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden />
+            <CheckCircle2 className="h-4 w-4 text-success" aria-hidden />
                   PDF & DOCX up to 5 MB
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden />
+            <CheckCircle2 className="h-4 w-4 text-success" aria-hidden />
                   PII redacted before AI calls
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden />
+            <CheckCircle2 className="h-4 w-4 text-success" aria-hidden />
                   Exportable visual report
                 </span>
               </div>
@@ -169,7 +169,7 @@ export default function Home() {
 
             {/* Hero Preview Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-border bg-card p-6 shadow-md">
+              <div className="rounded-3xl border border-primary/20 bg-card/90 p-6 shadow-[0_30px_80px_-42px_rgb(81_70_229_/_42%)]">
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <div>
                     <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
@@ -190,9 +190,9 @@ export default function Home() {
                 <div className="mt-5 space-y-3.5">
                   {[
                     { label: "Skills match", value: 88, color: "bg-primary" },
-                    { label: "Projects & impact", value: 80, color: "bg-sky-500" },
-                    { label: "Experience", value: 74, color: "bg-emerald-500" },
-                    { label: "ATS keywords", value: 85, color: "bg-amber-500" },
+                    { label: "Projects & impact", value: 80, color: "bg-info" },
+                    { label: "Experience", value: 74, color: "bg-success" },
+                    { label: "ATS keywords", value: 85, color: "bg-warning" },
                   ].map((item) => (
                     <div key={item.label} className="space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
@@ -277,7 +277,7 @@ export default function Home() {
             {FEATURES.map((feature) => (
               <div
                 key={feature.title}
-                className="rounded-xl border border-border bg-card p-6 shadow-xs transition-all duration-150 hover:border-stone-300 hover:shadow-sm"
+                className="rounded-2xl border border-border/80 bg-card p-6 shadow-[var(--surface-shadow)] transition-colors duration-200 hover:border-primary/40"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent text-primary">
                   <feature.icon className="h-5 w-5" aria-hidden />
@@ -307,7 +307,7 @@ export default function Home() {
               {STEPS.map((item) => (
                 <div
                   key={item.step}
-                  className="rounded-xl border border-border bg-card p-6 shadow-xs"
+                  className="rounded-2xl border border-border/80 bg-card p-6 shadow-[var(--surface-shadow)]"
                 >
                   <span className="font-mono text-xs font-bold text-primary">
                     STEP {item.step}

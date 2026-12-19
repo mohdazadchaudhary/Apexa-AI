@@ -164,10 +164,10 @@ export function AnalysisProgress({
 
   if (status === "failed") {
     return (
-      <Card aria-labelledby="failed-title" className="mx-auto max-w-xl border-red-200">
+      <Card aria-labelledby="failed-title" className="mx-auto max-w-xl border-destructive/30">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
               <AlertCircle className="h-5 w-5" aria-hidden />
             </span>
             <div>
@@ -183,7 +183,7 @@ export function AnalysisProgress({
         <CardContent className="space-y-4">
           <div
             role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
           >
             {error ?? "Something went wrong while analysing your resume."}
           </div>
@@ -248,7 +248,7 @@ export function AnalysisProgress({
                 className={cn(
                   "flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm transition-colors",
                   state === "done"
-                    ? "border-emerald-200 bg-emerald-50/40 text-foreground"
+                    ? "border-success/30 bg-success/5 text-foreground"
                     : state === "active"
                       ? "border-primary/40 bg-accent/50 font-medium text-foreground"
                       : "border-border bg-background/50 text-muted-foreground"
@@ -256,7 +256,7 @@ export function AnalysisProgress({
               >
                 <div className="flex items-center gap-3">
                   {state === "done" ? (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden />
+                    <CheckCircle2 className="h-4 w-4 text-success shrink-0" aria-hidden />
                   ) : state === "active" ? (
                     <Loader2 className="h-4 w-4 animate-spin text-primary shrink-0" aria-hidden />
                   ) : (
@@ -282,7 +282,7 @@ export function AnalysisProgress({
         {error && (
           <div
             role="alert"
-            className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+            className="flex items-center gap-2 rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-sm text-destructive"
           >
             <AlertCircle className="h-4 w-4 shrink-0" aria-hidden />
             <span>{error}</span>

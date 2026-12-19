@@ -186,7 +186,7 @@ export function AnalysisForm({ roles }: { roles: RoleOption[] }) {
                 isDragging
                   ? "border-primary bg-accent/60"
                   : selectedFile
-                    ? "border-emerald-300 bg-emerald-50/40"
+                    ? "border-success/40 bg-success/5"
                     : "border-border bg-background/60 hover:border-primary/50 hover:bg-accent/30"
               )}
             >
@@ -194,7 +194,7 @@ export function AnalysisForm({ roles }: { roles: RoleOption[] }) {
                 className={cn(
                   "flex h-11 w-11 items-center justify-center rounded-xl",
                   selectedFile
-                    ? "bg-emerald-100 text-emerald-700"
+                    ? "bg-success/10 text-success"
                     : "bg-secondary text-muted-foreground"
                 )}
               >
@@ -376,7 +376,7 @@ export function AnalysisForm({ roles }: { roles: RoleOption[] }) {
 
       {/* Privacy Notice */}
       <div className="flex items-start gap-3 rounded-xl border border-border bg-card px-4 py-3.5 text-xs text-muted-foreground">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden />
         <p className="leading-relaxed">
           Your resume is stored privately under your account only. Personal details (name, email,
           and phone) are redacted before any external AI call, and you can delete an analysis at any
@@ -387,7 +387,7 @@ export function AnalysisForm({ roles }: { roles: RoleOption[] }) {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <span>{error}</span>
