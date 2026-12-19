@@ -10,14 +10,20 @@ import { fileURLToPath } from "node:url";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SOURCES = [
-  "docs/research/MASTER-RESEARCH.md",
-  "docs/research/HANDBOOK-INTEGRATION.md",
-  "docs/research/SCORING-ENGINE-AUDIT.md",
-];
-const OUTPUT = "docs/research/APEXA-MASTER-RESEARCH.pdf";
-const TITLE = "APEXA AI - MASTER RESEARCH & TECHNICAL ENHANCEMENT BLUEPRINT";
-const SUBTITLE = "Research integration, system audit, scoring methodology and engineering upgrade";
+const args = process.argv.slice(2);
+const SOURCES = args.length
+  ? args
+  : [
+      "docs/research/MASTER-RESEARCH.md",
+      "docs/research/HANDBOOK-INTEGRATION.md",
+      "docs/research/SCORING-ENGINE-AUDIT.md",
+    ];
+const OUTPUT = process.env.PDF_OUT ?? "docs/research/APEXA-MASTER-RESEARCH.pdf";
+const TITLE =
+  process.env.PDF_TITLE ?? "APEXA AI - MASTER RESEARCH & TECHNICAL ENHANCEMENT BLUEPRINT";
+const SUBTITLE =
+  process.env.PDF_SUBTITLE ??
+  "Research integration, system audit, scoring methodology and engineering upgrade";
 
 const PAGE = [595.28, 841.89]; // A4
 const MARGIN = 56;
