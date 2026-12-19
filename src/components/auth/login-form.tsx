@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, Eye, EyeOff, FileText, Lock, Mail } from "lucide-react";
+import { AlertCircle, CheckCircle2, Eye, EyeOff, Lock, Mail } from "lucide-react";
 
 import { resendConfirmation, signIn, signInWithGoogle, signUp } from "@/app/actions/auth";
+import { ApexaMark } from "@/components/layout/logo";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -50,12 +51,8 @@ export function LoginForm({
   return (
     <div className="w-full max-w-md space-y-6 rounded-2xl border border-border bg-card p-7 shadow-[var(--surface-shadow)] sm:p-8">
       <div className="space-y-2 text-center">
-        <Link
-          href="/"
-          className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm"
-          aria-label="Apexa home"
-        >
-          <FileText className="h-5 w-5" aria-hidden />
+        <Link href="/" aria-label="Apexa home" className="mx-auto flex h-12 w-12 items-center justify-center">
+          <ApexaMark className="h-12 w-12" />
         </Link>
         <h1 className="text-2xl font-bold tracking-tight text-foreground">Welcome to Apexa</h1>
         <p className="text-sm text-muted-foreground">
