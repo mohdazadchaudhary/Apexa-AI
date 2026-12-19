@@ -155,12 +155,12 @@ Goal: the visual report. (FR-REP, docs/07)
 Acceptance: AC-06; works with and without platform data.
 
 ## C12 Hardening, history and export (M)
-- [ ] T12.1 History page (list, open, delete)
-- [ ] T12.2 PDF export (print stylesheet or html2pdf)
-- [ ] T12.3 Security checklist from `docs/08` completed
-- [ ] T12.4 Injection and error-path tests (IT-08)
-- [ ] T12.5 Performance check: median under 45 s; cache verified
-- [ ] T12.6 Accessibility pass (labels, focus, not colour-only)
+- [x] T12.1 History page (list, open, delete)
+- [x] T12.2 PDF export (print stylesheet or html2pdf)
+- [x] T12.3 Security checklist from `docs/08` completed
+- [x] T12.4 Injection and error-path tests (IT-08)
+- [x] T12.5 Performance check: median under 45 s; cache verified
+- [x] T12.6 Accessibility pass (labels, focus, not colour-only)
 Acceptance: all Must tests pass; checklist ticked.
 
 ## C13 Deploy and demo prep (S)

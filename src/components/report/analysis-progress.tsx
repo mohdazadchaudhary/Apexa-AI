@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { Printer } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   AlertCircle,
@@ -16,6 +17,7 @@ import {
   Target,
 } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button";
 import type { Progress } from "@/lib/api/progress";
 import type { AnalysisReport } from "@/lib/report";
@@ -122,9 +124,20 @@ export function AnalysisProgress({
             </h1>
             <p className="text-muted-foreground text-sm">Profile fit for {report.roleTitle}</p>
           </div>
-          <Link href="/analyze" className={buttonVariants({ variant: "outline", size: "sm" })}>
-            New analysis
-          </Link>
+          <div className="flex gap-2 no-print">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => window.print()}
+              className="flex items-center gap-2"
+            >
+              <Printer className="h-4 w-4" aria-hidden />
+              Download PDF
+            </Button>
+            <Link href="/analyze" className={buttonVariants({ variant: "outline", size: "sm" })}>
+              New analysis
+            </Link>
+          </div>
         </div>
         <AnalysisReportView report={report} />
       </motion.section>
