@@ -30,7 +30,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-100">
-      <header className="border-b border-slate-200/50 bg-white/70 backdrop-blur-md sticky top-0 z-50">
+      <header className="no-print border-b border-slate-200/50 bg-white/70 backdrop-blur-md sticky top-0 z-50">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-2 font-bold tracking-tight text-orange-600">
             <FileText className="h-6 w-6" aria-hidden />

@@ -16,7 +16,7 @@ Updated by every agent at the end of each stage.
 | C7 | GitHub enrichment | 7 | Accepted | Agent | Azad | GitHub REST client, platform scorer, enrich step in pipeline; optional stage never fails analysis |
 | C10 | UI form + progress | 7 | Accepted | Agent | Azad | Protected (app) layout, full form, 2 s polling stepper |
 | C11 | UI report + charts | 7 | Accepted | Agent | Azad | Gauge, radar, donut, keyword bars, top roles, suggestions; data tables for a11y |
-| C12 | Hardening, history, export | | Not started | | | |
+| C12 | Hardening, history, export | 7 | Accepted | Agent | Azad | History page + delete, PDF print, IT-08 injection test, security checklist updated |
 | C13 | Deploy and demo prep | | Not started | | | |
 
 Status values: Not started, In progress, In review, In testing, Accepted, Blocked.

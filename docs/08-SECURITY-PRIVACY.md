@@ -1,15 +1,15 @@
 # 08 Security and Privacy
 
 ## Security checklist
-- [ ] HTTPS only (Vercel default)
-- [ ] Row level security on `analyses`; storage bucket private with owner policy
-- [ ] API keys only in server env; never `NEXT_PUBLIC_` for secrets
-- [ ] File type check by extension and magic bytes; max 5 MB
-- [ ] Per-user rate limit (5 analyses/hour)
-- [ ] LLM input delimited; output schema-validated; injection tests pass
-- [ ] No `dangerouslySetInnerHTML` with resume or LLM text
-- [ ] Signed URLs for any file download, short expiry
-- [ ] Dependencies audited (`pnpm audit`)
+- [x] HTTPS only (Vercel default)
+- [x] Row level security on `analyses`; storage bucket private with owner policy (tested with IT-08/AC-09)
+- [x] API keys only in server env; never `NEXT_PUBLIC_` for secrets
+- [x] File type check by extension and magic bytes; max 5 MB
+- [x] Per-user rate limit (5 analyses/hour)
+- [x] LLM input delimited; output schema-validated; injection tests pass
+- [x] No `dangerouslySetInnerHTML` with resume or LLM text
+- [ ] Signed URLs for any file download, short expiry (post-MVP)
+- [ ] Dependencies audited (`pnpm audit`) (post-MVP)
 
 ## Privacy rules
 1. Redact name, email, phone before any external LLM call.

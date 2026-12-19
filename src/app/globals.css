@@ -55,3 +55,45 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Print styles for PDF export */
+@media print {
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide non-printable elements */
+  .no-print,
+  nav,
+  header,
+  .action-bar,
+  button[onClick*="print"],
+  .btn-no-print {
+    display: none !important;
+  }
+
+  /* Ensure charts render */
+  svg,
+  canvas {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Report page specific printing */
+  .print-report {
+    display: block !important;
+  }
+
+  .no-print-break {
+    page-break-inside: avoid;
+  }
+
+  /* Compact layout for print */
+  .report-section {
+    page-break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+}
+
