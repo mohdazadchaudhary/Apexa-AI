@@ -1,0 +1,199 @@
+import { progressFor, type Progress } from "@/lib/api/progress";
+import type { ApiErrorCode } from "@/lib/api/errors";
+import { hashResumeText } from "@/lib/cache/hash";
+import { config, getRole } from "@/lib/config";
+import { extractResumeText, ExtractError, MIN_EXTRACTED_CHARS } from "@/lib/extract";
+import { ocrResumeText } from "@/lib/extract/ocr";
+import type { LlmProvider } from "@/lib/llm";
+import { normalisePreferences, matchRoles } from "@/lib/match";
+import { parseResume, type ParsedResume } from "@/lib/parse";
+import type { PlatformData } from "@/lib/platform/types";
+import { redactPersonalData } from "@/lib/redact";
+import { scoreProfile, type Scores } from "@/lib/score";
+import {
+  getAnalysis,
+  saveResult,
+  setResumeHash,
+  updateStatus,
+  type AnalysesClient,
+  type AnalysisStatus,
+} from "@/lib/supabase/repositories/analyses";
+import { downloadResume } from "@/lib/supabase/storage";
+import type { AnalysisRow, Json } from "@/lib/supabase/types";
+import { generateSuggestions } from "@/lib/suggest";
+
+export class PipelineError extends Error {
+  readonly code: ApiErrorCode;
+
+  constructor(code: ApiErrorCode, message: string) {
+    super(message);
+    this.name = "PipelineError";
+    this.code = code;
+  }
+}
+
+export type PipelineStep = "parse" | "score" | "match" | "suggest";
+
+export interface PipelineDeps {
+  provider: LlmProvider;
+}
+
+export interface StepOutcome {
+  analysisId: string;
+  status: string;
+  step: PipelineStep | "done";
+  progress: Progress;
+}
+
+const STEP_STATUS: Record<PipelineStep, AnalysisStatus> = {
+  parse: "parsing",
+  score: "scoring",
+  match: "scoring",
+  suggest: "suggesting",
+};
+
+/** Which step runs next, judged from what is already stored on the row. */
+export function nextStep(row: AnalysisRow): PipelineStep | "done" {
+  if (!row.parsed_resume) return "parse";
+  if (!row.scores) return "score";
+  if (!row.top_roles) return "match";
+  if (!row.suggestions) return "suggest";
+  return "done";
+}
+
+/** Download the stored resume and turn it into text, OCR-ing scans through the LLM. */
+async function readResumeText(
+  client: AnalysesClient,
+  row: AnalysisRow,
+  provider: LlmProvider
+): Promise<string> {
+  if (!row.resume_path) throw new PipelineError("INVALID_INPUT", "No resume stored for this analysis.");
+  const file = await downloadResume(client, row.resume_path);
+
+  try {
+    return (await extractResumeText(file)).text;
+  } catch (error) {
+    if (error instanceof ExtractError && error.code === "SCANNED_FILE") {
+      const ocr = await ocrResumeText(file, provider);
+      if (ocr.length < MIN_EXTRACTED_CHARS) {
+        throw new PipelineError(
+          "SCANNED_FILE",
+          "This file looks scanned and we could not read it. Upload a text-based PDF or DOCX."
+        );
+      }
+      return ocr;
+    }
+    throw error;
+  }
+}
+
+function platformOf(row: AnalysisRow): PlatformData | null {
+  return (row.platform_data as unknown as PlatformData | null) ?? null;
+}
+
+/**
+ * Run one pipeline step for an analysis. Called repeatedly by the client
+ * (POST /api/analyses/:id/step) so no request exceeds the serverless time limit.
+ */
+export async function runNextStep(
+  client: AnalysesClient,
+  analysisId: string,
+  userId: string,
+  deps: PipelineDeps
+): Promise<StepOutcome> {
+  const row = await getAnalysis(client, analysisId, userId);
+  if (!row) throw new PipelineError("NOT_FOUND", "Analysis not found.");
+
+  if (row.status === "completed" || row.status === "failed") {
+    return { analysisId, status: row.status, step: "done", progress: progressFor(row.status) };
+  }
+
+  const step = nextStep(row);
+  if (step === "done") {
+    await updateStatus(client, analysisId, userId, "completed");
+    return {
+      analysisId,
+      status: "completed",
+      step: "done",
+      progress: progressFor("completed"),
+    };
+  }
+
+  await updateStatus(client, analysisId, userId, STEP_STATUS[step]);
+
+  try {
+    switch (step) {
+      case "parse": {
+        const text = await readResumeText(client, row, deps.provider);
+        const redacted = redactPersonalData(text);
+        const result = await parseResume(redacted.text, deps.provider);
+        await saveResult(client, analysisId, userId, {
+          parsedResume: {
+            ...result.parsed,
+            fallbackUsed: result.fallbackUsed,
+          } as unknown as Json,
+        });
+        await setResumeHash(client, analysisId, userId, hashResumeText(text));
+        break;
+      }
+
+      case "score": {
+        const role = getRole(row.target_role_id);
+        if (!role) throw new PipelineError("INVALID_INPUT", "Unknown role.");
+        const text = await readResumeText(client, row, deps.provider);
+        const scores = scoreProfile({
+          parsed: row.parsed_resume as unknown as ParsedResume,
+          resumeText: text,
+          role,
+          platform: platformOf(row),
+        });
+        await saveResult(client, analysisId, userId, { scores: scores as unknown as Json });
+        break;
+      }
+
+      case "match": {
+        const text = await readResumeText(client, row, deps.provider);
+        const parsed = row.parsed_resume as unknown as ParsedResume;
+        const platform = platformOf(row);
+        const candidates = config.roles.map((role) => ({
+          role,
+          profileFit: scoreProfile({ parsed, resumeText: text, role, platform }).profileFit,
+        }));
+        const preferences = normalisePreferences(row.preferences ?? {});
+        const topRoles = matchRoles(candidates, preferences);
+        await saveResult(client, analysisId, userId, { topRoles: topRoles as unknown as Json });
+        break;
+      }
+
+      case "suggest": {
+        const role = getRole(row.target_role_id);
+        if (!role) throw new PipelineError("INVALID_INPUT", "Unknown role.");
+        const text = await readResumeText(client, row, deps.provider);
+        const result = await generateSuggestions(
+          {
+            parsed: row.parsed_resume as unknown as ParsedResume,
+            resumeText: text,
+            role,
+            scores: row.scores as unknown as Scores,
+          },
+          deps.provider
+        );
+        // Store a marker instead of null so the step is not retried forever.
+        await saveResult(client, analysisId, userId, {
+          suggestions: (result.suggestions ?? { unavailable: true }) as unknown as Json,
+        });
+        await updateStatus(client, analysisId, userId, "completed");
+        break;
+      }
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Analysis failed.";
+    await updateStatus(client, analysisId, userId, "failed", message);
+    if (error instanceof PipelineError || error instanceof ExtractError) throw error;
+    throw new PipelineError("INTERNAL", message);
+  }
+
+  const updated = await getAnalysis(client, analysisId, userId);
+  const status = updated?.status ?? STEP_STATUS[step];
+  return { analysisId, status, step, progress: progressFor(status) };
+}

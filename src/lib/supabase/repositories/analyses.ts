@@ -33,6 +33,8 @@ export class RepositoryError extends Error {
 const NO_ROWS = "PGRST116";
 
 export interface CreateAnalysisInput {
+  /** Pre-generated id, so the resume can be stored before the row exists. */
+  id?: string;
   userId: string;
   targetRoleId: string;
   resumePath?: string;
@@ -60,6 +62,7 @@ export async function createAnalysis(
   const { data, error } = await client
     .from("analyses")
     .insert({
+      ...(input.id ? { id: input.id } : {}),
       user_id: input.userId,
       target_role_id: input.targetRoleId,
       resume_path: input.resumePath ?? null,
@@ -168,4 +171,34 @@ export async function deleteAnalysis(
 
   if (error) throw new RepositoryError("DATABASE_ERROR", error.message);
   if (!data || data.length === 0) throw new RepositoryError("NOT_FOUND", "Analysis not found");
+}
+
+export async function countAnalysesSince(
+  client: AnalysesClient,
+  userId: string,
+  sinceIso: string
+): Promise<number> {
+  const { count, error } = await client
+    .from("analyses")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .gte("created_at", sinceIso);
+
+  if (error) throw new RepositoryError("DATABASE_ERROR", error.message);
+  return count ?? 0;
+}
+
+export async function setResumeHash(
+  client: AnalysesClient,
+  id: string,
+  userId: string,
+  hash: string
+): Promise<void> {
+  const { error } = await client
+    .from("analyses")
+    .update({ resume_hash: hash })
+    .eq("id", id)
+    .eq("user_id", userId);
+
+  if (error) throw new RepositoryError("DATABASE_ERROR", error.message);
 }

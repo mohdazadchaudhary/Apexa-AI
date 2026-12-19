@@ -38,6 +38,8 @@ ParsedResume = {
 ```
 Name, email and phone are never stored in `parsed_resume` sent to the LLM; keep them out entirely unless the user needs them in the UI.
 
+Pipeline markers stored alongside the JSON: `parsed_resume.fallbackUsed: boolean` (rule-based parser was used) and `suggestions: { unavailable: true }` when the LLM could not produce advice.
+
 ## Preferences
 ```ts
 Preferences = {
