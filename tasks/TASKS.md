@@ -38,11 +38,11 @@ Acceptance: `pnpm dev` shows a home page; `pnpm test` runs one sample test; CI g
 
 ## C1 Auth and data layer (M)
 Goal: users can sign in; analyses stored securely.
-- [ ] T1.1 Supabase project; run SQL from `docs/03-DATA-MODEL.md`
-- [ ] T1.2 RLS policies on `analyses`; private `resumes` bucket with owner policy
-- [ ] T1.3 Supabase client helpers (browser, server, service role)
-- [ ] T1.4 Login page (email + Google), sign-out, route protection
-- [ ] T1.5 Typed repository functions: createAnalysis, updateStatus, saveResult, getAnalysis, listAnalyses, deleteAnalysis
+- [x] T1.1 Supabase project; run SQL from `docs/03-DATA-MODEL.md`
+- [x] T1.2 RLS policies on `analyses`; private `resumes` bucket with owner policy
+- [x] T1.3 Supabase client helpers (browser, server, service role)
+- [x] T1.4 Login page (email + Google), sign-out, route protection
+- [x] T1.5 Typed repository functions: createAnalysis, updateStatus, saveResult, getAnalysis, listAnalyses, deleteAnalysis
 Acceptance: user A cannot read user B's row (test AC-09); sign in/out works.
 
 ## C2 Role knowledge base and config (S)
