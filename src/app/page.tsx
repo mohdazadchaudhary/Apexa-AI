@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Sparkles,
   Target,
+  Wand2,
 } from "lucide-react";
 
 import { AppFooter } from "@/components/layout/app-footer";
@@ -79,10 +80,33 @@ const STEPS = [
   },
 ] as const;
 
+const FAQ = [
+  {
+    q: "What exactly does Apexa score?",
+    a: "Profile fit for a target role: skills 35%, projects 20%, experience 15%, platform (GitHub) 15%, ATS keywords 10% and college credibility 5%. Each component is shown with its weight, and missing platform data redistributes its weight instead of penalising you.",
+  },
+  {
+    q: "Is the score an AI guess?",
+    a: "No. The score is computed by deterministic code from your parsed resume and the role knowledge base - the same inputs always give the same score. The AI only parses text, rewrites bullets and explains.",
+  },
+  {
+    q: "Is my resume private?",
+    a: "Yes. Resumes live in a private storage bucket, rows are protected by row-level security, and your name, email and phone are redacted before any external AI call.",
+  },
+  {
+    q: "Which files can I upload?",
+    a: "PDF and DOCX up to 5 MB. Scanned PDFs are handled with an OCR fallback.",
+  },
+  {
+    q: "Does a good score guarantee a job?",
+    a: "No. It is a readiness indicator, not a hiring prediction. It shows what matches the role and what to improve next.",
+  },
+] as const;
+
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="sticky top-0 z-40 border-b border-border bg-card shadow-[var(--surface-shadow)]">
+      <header className="sticky top-0 z-40 border-b border-border bg-card/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Logo />
 
@@ -99,8 +123,8 @@ export default function Home() {
             <Link href="/templates" className="hover:text-foreground transition-colors">
               Templates
             </Link>
-            <Link href="/about" className="hover:text-foreground transition-colors">
-              About
+            <Link href="#faq" className="hover:text-foreground transition-colors">
+              FAQ
             </Link>
           </nav>
 
@@ -119,48 +143,55 @@ export default function Home() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="premium-hero overflow-hidden border-b border-border">
-          <div className="mx-auto max-w-6xl px-4 pb-16 pt-20 sm:px-6 sm:pt-28 lg:pb-20">
+        <section className="relative overflow-hidden border-b border-border">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{ background: "radial-gradient(800px circle at 50% 0%, var(--hero-glow), transparent 65%)" }}
+          />
+          <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-20 sm:px-6 sm:pt-28 lg:pb-20">
             <div className="mx-auto max-w-4xl space-y-7 text-center">
               <Reveal className="space-y-7">
-              <Badge variant="default" className="px-3 py-1">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-                Evidence-based resume analysis
-              </Badge>
+                <Badge variant="default" className="px-3 py-1">
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+                  Evidence-based resume analysis
+                </Badge>
 
-              <h1 className="premium-heading text-5xl font-semibold leading-[0.98] tracking-tight text-foreground sm:text-6xl lg:text-8xl">
-                Know what your resume proves.
-              </h1>
+                <h1 className="text-5xl font-semibold leading-[0.98] tracking-tight text-foreground sm:text-6xl lg:text-8xl">
+                  Know what your
+                  <br />
+                  resume <span className="bg-gradient-to-r from-[#F9706B] via-[#F9A03F] to-[#F6D53C] bg-clip-text text-transparent">proves</span>.
+                </h1>
 
-              <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Compare your experience with a target role. See the skills and keywords that match,
-                what is missing, and how each score is calculated.
-              </p>
+                <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  Compare your experience with a target role. See the skills and keywords that match,
+                  what is missing, and how each score is calculated.
+                </p>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                <Link href="/analyze" className={buttonVariants({ size: "lg" })}>
-                  Analyze my resume
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
-                <Link href="/builder" className={buttonVariants({ variant: "outline", size: "lg" })}>
-                  Open Resume Builder
-                </Link>
-              </div>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                  <Link href="/analyze" className={buttonVariants({ size: "lg" })}>
+                    Analyze my resume
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                  <Link href="/builder" className={buttonVariants({ variant: "outline", size: "lg" })}>
+                    Open Resume Builder
+                  </Link>
+                </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="h-4 w-4 text-success" aria-hidden />
-                  PDF & DOCX up to 5 MB
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="h-4 w-4 text-success" aria-hidden />
-                  PII redacted before AI calls
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="h-4 w-4 text-success" aria-hidden />
-                  Exportable visual report
-                </span>
-              </div>
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="h-4 w-4 text-success" aria-hidden />
+                    PDF & DOCX up to 5 MB
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="h-4 w-4 text-success" aria-hidden />
+                    PII redacted before AI calls
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="h-4 w-4 text-success" aria-hidden />
+                    Exportable visual report
+                  </span>
+                </div>
               </Reveal>
             </div>
 
@@ -200,7 +231,7 @@ export default function Home() {
                       </div>
                       <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
                         <div
-                          className={cn("h-full rounded-full", item.color)}
+                          className={cn("h-full rounded-full transition-[width] duration-700", item.color)}
                           style={{ width: `${item.value}%` }}
                         />
                       </div>
@@ -230,26 +261,75 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Entry Point 1: AI Resume Improver */}
+        {/* Before / after rewrite */}
+        <section className="border-b border-border bg-card">
+          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-20">
+            <Reveal className="space-y-4">
+              <Badge variant="secondary">
+                <Wand2 className="h-3.5 w-3.5" aria-hidden />
+                Grounded rewriting
+              </Badge>
+              <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                See a bullet rewritten for the role.
+              </h2>
+              <p className="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Apexa does not just say &quot;add metrics&quot;. It rewrites the bullet using only facts
+                that already exist in your resume - and asks you for a real number when one is
+                missing. It never invents one.
+              </p>
+              <Link href="/improve" className={buttonVariants({ variant: "outline" })}>
+                Try the Resume Improver
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </Reveal>
+
+            <Reveal className="space-y-3">
+              <div className="rounded-xl border border-border bg-background p-4">
+                <p className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  Before
+                </p>
+                <p className="text-sm text-muted-foreground line-through decoration-destructive/40">
+                  Responsible for working on the Android app and fixing bugs.
+                </p>
+              </div>
+              <div className="rounded-xl border border-primary/30 bg-accent/50 p-4">
+                <p className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
+                  After / grounded rewrite
+                </p>
+                <p className="text-sm leading-relaxed text-foreground">
+                  Built Kotlin features for the Android app with Jetpack Compose and MVVM,
+                  cutting crash reports by <span className="rounded bg-secondary px-1 font-mono text-xs">[add your real %]</span>.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {["Kotlin", "Jetpack Compose", "MVVM", "impact verb"].map((chip) => (
+                    <span key={chip} className="rounded-full border border-border bg-card px-2 py-0.5 text-[11px] text-muted-foreground">
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <p className="text-[11px] text-muted-foreground">Illustrative example - the placeholder is where you add a verified number.</p>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* AI Resume Improver entry */}
         <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
           <div className="flex flex-col justify-between gap-6 rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)] sm:flex-row sm:items-center sm:p-8">
             <div className="max-w-2xl space-y-2">
               <Badge variant="default">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden />
-                New Feature
+                AI Resume Improver
               </Badge>
               <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 Improve Your Resume with AI
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Transform your existing resume into a professional, ATS-friendly resume using
-                AI-powered insights.
+                A 10-dimension audit with section-by-section rewrites, an editable improved draft
+                and a clean PDF export.
               </p>
             </div>
-            <Link
-              href="/improve"
-              className={cn(buttonVariants({ size: "lg" }), "shrink-0")}
-            >
+            <Link href="/improve" className={cn(buttonVariants({ size: "lg" }), "shrink-0")}>
               Improve My Resume
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
@@ -259,9 +339,7 @@ export default function Home() {
         {/* Features */}
         <section id="features" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
           <div className="max-w-2xl space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Why Apexa
-            </p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">Why Apexa</p>
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Built for clarity, privacy, and verifiable proof
             </h2>
@@ -292,9 +370,7 @@ export default function Home() {
         <section id="how-it-works" className="border-t border-border bg-card">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
             <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                Workflow
-              </p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary">Workflow</p>
               <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                 From resume upload to actionable report
               </h2>
@@ -306,9 +382,7 @@ export default function Home() {
                   key={item.step}
                   className="motion-card rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)]"
                 >
-                  <span className="font-mono text-xs font-bold text-primary">
-                    STEP {item.step}
-                  </span>
+                  <span className="font-mono text-xs font-bold text-primary">STEP {item.step}</span>
                   <h3 className="mt-2 text-base font-semibold text-foreground">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {item.description}
@@ -331,6 +405,29 @@ export default function Home() {
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-20">
+          <div className="space-y-2 text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">FAQ</p>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              Resume analysis, answered.
+            </h2>
+          </div>
+          <div className="mt-8 divide-y divide-border rounded-xl border border-border bg-card">
+            {FAQ.map((item) => (
+              <details key={item.q} className="group px-5 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium text-foreground">
+                  {item.q}
+                  <span className="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden>
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
+              </details>
+            ))}
           </div>
         </section>
       </main>
