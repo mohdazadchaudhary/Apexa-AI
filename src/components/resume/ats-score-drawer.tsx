@@ -55,7 +55,7 @@ export function AtsScoreDrawer({
           <motion.aside
             role="dialog"
             aria-modal="true"
-            aria-labelledby="ats-inspector-title"
+            aria-labelledby="jd-inspector-title"
             initial={reducedMotion ? false : { x: motionTokens.distance.panel }}
             animate={{ x: 0 }}
             exit={{ x: motionTokens.distance.panel, transition: motionTransitions.exit }}
@@ -67,15 +67,15 @@ export function AtsScoreDrawer({
                 <p className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
                   Job description analysis
                 </p>
-                <h2 id="ats-inspector-title" className="mt-1 text-base font-semibold">
-                  ATS match inspector
+                <h2 id="jd-inspector-title" className="mt-1 text-base font-semibold">
+                  Job match inspector
                 </h2>
               </div>
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                aria-label="Close ATS inspector"
+                aria-label="Close job match inspector"
                 onClick={onClose}
               >
                 <X className="h-4 w-4" />

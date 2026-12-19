@@ -430,12 +430,12 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
         <div className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-primary" aria-hidden />
           <h2 id="keywords" className="text-lg font-bold tracking-tight text-foreground">
-            ATS Keywords
+            Role keywords
           </h2>
         </div>
         <ChartCard
           title="Matched vs missing keywords"
-          description="Role-specific terms searched by applicant tracking systems."
+          description="Role-specific terms employers commonly scan for. Keyword coverage is a relevance signal, not a guarantee of passing any ATS."
           table={
             <SimpleTable
               head={["Keyword", "Status"]}

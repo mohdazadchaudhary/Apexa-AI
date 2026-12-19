@@ -141,6 +141,22 @@ describe("scoreExperience", () => {
     // 6 relevant months (API) of 12 for full marks -> 50
     expect(scoreExperience(parsed, role)).toBe(50);
   });
+
+  it("does not count JavaScript work as Java experience (whole-word match)", () => {
+    const jsDev = {
+      ...parsed,
+      experience: [{ title: "JavaScript Developer", months: 36, bullets: ["Built web apps"] }],
+    };
+    expect(scoreExperience(jsDev, { ...role, keywords: ["Java"] })).toBe(0);
+  });
+
+  it("still counts a real Java job", () => {
+    const javaDev = {
+      ...parsed,
+      experience: [{ title: "Java Developer", months: 24, bullets: [] }],
+    };
+    expect(scoreExperience(javaDev, { ...role, keywords: ["Java"] })).toBe(100);
+  });
 });
 
 describe("scoreKeywords", () => {
@@ -172,6 +188,12 @@ describe("scoreCollege", () => {
   it("returns the default for unknown or missing college", () => {
     expect(scoreCollege("Some Other College", tiers)).toBe(50);
     expect(scoreCollege(undefined, tiers)).toBe(50);
+  });
+
+  it("recognises the full name of a listed college", () => {
+    expect(scoreCollege("Indian Institute of Technology Bombay, Powai", config.collegeTiers)).toBe(
+      100
+    );
   });
 });
 
@@ -214,6 +236,17 @@ describe("resolveWeights", () => {
     expect(weights.platform).toBe(0);
     expect(Object.values(weights).reduce((a, b) => a + b, 0)).toBeCloseTo(1);
     expect(weights.skills).toBeCloseTo(0.35 / 0.85);
+  });
+
+  it("falls back to the defaults when a role override leaves zero weight for available components", () => {
+    const platformOnly = {
+      ...role,
+      weights: { skills: 0, projects: 0, experience: 0, platform: 1, keywords: 0, college: 0 },
+    };
+    const without = new Set([...all].filter((component) => component !== "platform"));
+    const weights = resolveWeights(config.weights, platformOnly, without);
+    expect(Object.values(weights).reduce((a, b) => a + b, 0)).toBeCloseTo(1);
+    expect(weights.skills).toBeGreaterThan(0);
   });
 });
 

@@ -14,7 +14,7 @@ All functions are pure and deterministic. Weights come from `src/config/weights.
 | keywords | 0.10 |
 | college | 0.05 |
 
-If platform data is missing, drop its weight and rescale the others so they sum to 1.
+If platform data is missing, drop its weight and rescale the others so they sum to 1. If a role override leaves zero weight for every available component, the defaults are used instead (so the score is never silently zeroed).
 
 ## Component formulas (each returns 0 to 100)
 **Skills**
@@ -36,7 +36,7 @@ No projects: 0.
 relevantMonths = sum of months where title or bullets contain role keywords
 experience = min(100, relevantMonths / role.fullMarksMonths * 100)
 ```
-`fullMarksMonths` default 12 for fresher roles.
+Keywords are matched as whole words (so "Java" does not match a "JavaScript Developer" title). `fullMarksMonths` default 12 for fresher roles.
 
 **Keywords**
 ```
