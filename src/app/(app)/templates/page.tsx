@@ -32,7 +32,7 @@ const TEMPLATES = [
     name: "Creative Designer",
     category: "Design & UI/UX",
     preview: "Expressive layout with clear visual hierarchy for design, product, and content roles.",
-    accent: "bg-violet-600",
+    accent: "bg-primary",
     icon: Sparkles,
   },
   {
@@ -41,7 +41,7 @@ const TEMPLATES = [
     name: "Tech Stack",
     category: "Engineering",
     preview: "Skills-first structure highlighting technical stack, systems, and GitHub projects.",
-    accent: "bg-sky-600",
+    accent: "bg-primary",
     icon: Code2,
   },
   {
@@ -50,7 +50,7 @@ const TEMPLATES = [
     name: "Executive",
     category: "Leadership",
     preview: "Senior-level structure emphasizing ownership, team scale, and business outcomes.",
-    accent: "bg-emerald-600",
+    accent: "bg-primary",
     icon: FileText,
   },
   {
@@ -59,7 +59,7 @@ const TEMPLATES = [
     name: "Fresher Friendly",
     category: "Students & Grads",
     preview: "Designed for students and entry-level candidates leading with projects and education.",
-    accent: "bg-amber-600",
+    accent: "bg-primary",
     icon: FileText,
   },
 ] as const;

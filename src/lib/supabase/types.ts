@@ -50,6 +50,16 @@ export type ProfileRow = {
   role: string;
   created_at: string;
   updated_at: string;
+  avatar_url: string | null;
+  phone: string | null;
+  location: string | null;
+  headline: string | null;
+  linkedin_url: string | null;
+  github_url: string | null;
+  stackoverflow_url: string | null;
+  instagram_url: string | null;
+  x_url: string | null;
+  website_url: string | null;
 };
 
 export type ResumeTemplateRow = {

@@ -15,17 +15,17 @@ Product: Apexa AI, tagline "From Claim to Proof, From Resume to Job". A career t
 
 Look: a real, working productivity website. Calm, precise, dense but readable. Flat surfaces, 1px borders, 8px radius on panels, 6px on controls. No purple or indigo gradients, glassmorphism, neon, stock illustrations, emoji or heavy shadows.
 
-Light colors: page #F6F7F6, surface #FFFFFF, border #DDE1DE, text #171B19, muted #5C665F, accent forest green #23633F, text on accent #FFFFFF.
-Dark colors: page #121514, surface #1A1E1C, border #2D3430, text #E7EBE8, muted #9AA59E, accent #5FAE82, text on accent #0E1A13.
+Light colors: page #FAFAFA, surface #FFFFFF, border #E4E4E7, text #18181B, muted #71717A, accent slate blue #1D4ED8, text on accent #FFFFFF.
+Dark colors: page #0F1115, surface #16181D, border #27272A, text #F4F4F5, muted #A1A1AA, accent #60A5FA, text on accent #0F172A.
 Status: success green, warning amber, error red, always with an icon and a word.
 
 Type: IBM Plex Sans for interface text, IBM Plex Mono for scores, counts and dates. Body 14px, page title 24px, section title 16px. Sentence case everywhere.
 
-Logo: a peak shaped like the letter A, whose crossbar is a green check mark, followed by the wordmark "Apexa AI". Use the same logo on every screen.
+Logo: a peak shaped like the letter A, whose crossbar is a slate-blue check mark, followed by the wordmark "Apexa AI". Use the same logo on every screen.
 
-Controls: 36px high. One primary button per view, filled green. Secondary buttons outlined. Every field has a visible label. Visible focus ring.
+Controls: 36px high. One primary button per view, filled slate blue. Secondary buttons outlined. Every field has a visible label. Visible focus ring.
 
-App header (signed-in screens): logo left; links Analyze, Improve, Builder, Templates, History; theme toggle and user menu right. Active link has a green underline. Slim footer with About and Contact.
+App header (signed-in screens): logo left; links Analyze, Improve, Builder, Templates, History; theme toggle and user menu right. Active link has a slate-blue underline. Slim footer with About and Contact.
 
 Content: plain short copy. No lorem ipsum. No invented ratings, user counts or testimonials. Sample user data is clearly fictional.
 

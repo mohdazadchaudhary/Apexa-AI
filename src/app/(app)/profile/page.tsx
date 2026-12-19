@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import { signOut } from "@/app/actions/auth";
-import { ProfileSettings } from "@/components/profile/profile-settings";
+import { ProfileEditor } from "@/components/profile/profile-editor";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,6 +20,7 @@ import { getRole } from "@/lib/config";
 import { listAnalyses } from "@/lib/supabase/repositories/analyses";
 import { getProfile } from "@/lib/supabase/repositories/platform";
 import { createClient } from "@/lib/supabase/server";
+import type { ProfileRow } from "@/lib/supabase/types";
 
 export default async function ProfilePage() {
   const supabase = await createClient();
@@ -35,12 +36,11 @@ export default async function ProfilePage() {
     .filter((score): score is number => typeof score === "number");
 
   // Profiles table may not be migrated yet - fall back to the email name.
-  let profileName: string | null = null;
+  let profile: ProfileRow | null = null;
   try {
-    const profile = await getProfile(supabase, user.id);
-    profileName = profile?.full_name ?? null;
+    profile = await getProfile(supabase, user.id);
   } catch {
-    profileName = null;
+    profile = null;
   }
 
   const averageScore =
@@ -65,14 +65,26 @@ export default async function ProfilePage() {
         <CardContent className="p-6 sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-2xl font-bold text-primary">
-                {initial}
-              </div>
+              {profile?.avatar_url ? (
+                // eslint-disable-next-line @next/next/no-img-element -- user-provided remote avatar
+                <img
+                  src={profile.avatar_url}
+                  alt="Your profile photo"
+                  className="h-16 w-16 shrink-0 rounded-2xl border border-border object-cover"
+                />
+              ) : (
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-2xl font-bold text-primary">
+                  {initial}
+                </div>
+              )}
               <div className="min-w-0">
                 <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                  {email.split("@")[0]}
+                  {profile?.full_name ?? email.split("@")[0]}
                 </h1>
-                <p className="truncate text-sm text-muted-foreground">{email}</p>
+                <p className="truncate text-sm text-muted-foreground">
+                  {profile?.headline ? `${profile.headline} · ` : ""}
+                  {email}
+                </p>
               </div>
             </div>
 
@@ -95,7 +107,7 @@ export default async function ProfilePage() {
 
             <div className="rounded-xl border border-border bg-background/60 p-4">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden />
+                <ShieldCheck className="h-3.5 w-3.5 text-success" aria-hidden />
                 <span>Email verification</span>
               </div>
               <p className="mt-1.5 text-sm font-semibold text-foreground">
@@ -105,7 +117,7 @@ export default async function ProfilePage() {
 
             <div className="rounded-xl border border-border bg-background/60 p-4">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Clock className="h-3.5 w-3.5 text-sky-600" aria-hidden />
+                <Clock className="h-3.5 w-3.5 text-info" aria-hidden />
                 <span>Member since</span>
               </div>
               <p className="mt-1.5 text-sm font-semibold text-foreground">{joinedDate}</p>
@@ -113,7 +125,7 @@ export default async function ProfilePage() {
 
             <div className="rounded-xl border border-border bg-background/60 p-4">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Award className="h-3.5 w-3.5 text-amber-600" aria-hidden />
+                <Award className="h-3.5 w-3.5 text-warning" aria-hidden />
                 <span>Average fit score</span>
               </div>
               <p className="mt-1.5 font-mono text-sm font-bold text-foreground">
@@ -128,11 +140,28 @@ export default async function ProfilePage() {
         {/* Account settings */}
         <Card className="lg:col-span-12">
           <CardHeader>
-            <CardTitle>Account settings</CardTitle>
-            <CardDescription>Update your display name and appearance.</CardDescription>
+            <CardTitle>Your profile</CardTitle>
+            <CardDescription>
+              Photo, contacts and social links. Import them straight from your resume.
+            </CardDescription>
           </CardHeader>
           <CardContent>
-            <ProfileSettings initialName={profileName} email={email} />
+            <ProfileEditor
+              email={email}
+              avatarUrl={profile?.avatar_url ?? null}
+              initial={{
+                fullName: profile?.full_name ?? "",
+                headline: profile?.headline ?? "",
+                phone: profile?.phone ?? "",
+                location: profile?.location ?? "",
+                linkedinUrl: profile?.linkedin_url ?? "",
+                githubUrl: profile?.github_url ?? "",
+                stackoverflowUrl: profile?.stackoverflow_url ?? "",
+                instagramUrl: profile?.instagram_url ?? "",
+                xUrl: profile?.x_url ?? "",
+                websiteUrl: profile?.website_url ?? "",
+              }}
+            />
           </CardContent>
         </Card>
 

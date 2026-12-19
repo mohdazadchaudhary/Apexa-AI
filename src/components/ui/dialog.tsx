@@ -46,13 +46,13 @@ export function Dialog({
       aria-labelledby={titleId}
     >
       <div
-        className="fixed inset-0 bg-stone-950/40 backdrop-blur-[2px] transition-opacity"
+        className="fixed inset-0 bg-foreground/40 transition-opacity"
         onClick={onClose}
         aria-hidden
       />
       <div
         className={cn(
-          "relative z-10 w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl",
+          "relative z-10 w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-[var(--surface-shadow)]",
           className
         )}
       >

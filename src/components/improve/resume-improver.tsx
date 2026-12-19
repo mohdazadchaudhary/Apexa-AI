@@ -451,7 +451,7 @@ export function ResumeImprover({
             {error && (
               <div
                 role="alert"
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
               >
                 <div className="flex items-start gap-2.5">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
@@ -463,7 +463,7 @@ export function ResumeImprover({
                   size="sm"
                   onClick={() => void runImprovement(Boolean(originalText))}
                   disabled={loading}
-                  className="border-red-200 bg-white text-red-700 hover:bg-red-100"
+                  className="border-destructive/30 bg-card text-destructive hover:bg-destructive/10"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden />
                   Retry
@@ -515,10 +515,10 @@ export function ResumeImprover({
                           className={cn(
                             "h-4 w-4 shrink-0",
                             item.status === "strong"
-                              ? "text-emerald-600"
+                              ? "text-success"
                               : item.status === "needs_improvement"
-                                ? "text-amber-600"
-                                : "text-red-600"
+                                ? "text-warning"
+                                : "text-destructive"
                           )}
                           aria-hidden
                         />

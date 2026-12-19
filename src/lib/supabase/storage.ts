@@ -44,3 +44,20 @@ export async function downloadResume(
   const buffer = new Uint8Array(await data.arrayBuffer());
   return { name: path.split("/").pop() ?? "resume.pdf", size: buffer.byteLength, buffer };
 }
+
+export const AVATAR_BUCKET = "avatars";
+
+/** Upload (or replace) the user's avatar in the public bucket; returns its URL. */
+export async function uploadAvatar(
+  client: StorageClient,
+  args: { userId: string; buffer: Uint8Array; contentType: string; extension: string }
+): Promise<string> {
+  const path = `${args.userId}/avatar.${args.extension}`;
+  const { error } = await client.storage
+    .from(AVATAR_BUCKET)
+    .upload(path, args.buffer, { contentType: args.contentType, upsert: true });
+  if (error) throw new Error(`Avatar upload failed: ${error.message}`);
+  const { data } = client.storage.from(AVATAR_BUCKET).getPublicUrl(path);
+  // Cache-bust so a replaced avatar shows immediately.
+  return `${data.publicUrl}?v=${Date.now()}`;
+}

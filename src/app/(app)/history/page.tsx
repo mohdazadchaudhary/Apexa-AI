@@ -143,9 +143,9 @@ export default function HistoryPage() {
           </CardContent>
         </Card>
       ) : error ? (
-        <Card className="border-red-200">
+        <Card className="border-destructive/30">
           <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-red-50 text-red-600">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
               <AlertCircle className="h-5 w-5" aria-hidden />
             </span>
             <div className="space-y-1">

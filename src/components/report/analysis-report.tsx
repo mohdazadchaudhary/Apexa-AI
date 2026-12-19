@@ -40,16 +40,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import type { AnalysisReport } from "@/lib/report";
 import { cn } from "@/lib/utils";
 
-const PALETTE = ["#16a34a", "#0284c7", "#0d9488", "#7c3aed", "#d97706", "#64748b"];
+const PALETTE = ["var(--primary)", "var(--info)", "var(--success)", "var(--warning)", "var(--muted-foreground)"];
 
 function getScoreTier(score: number): {
   label: string;
   variant: "success" | "warning" | "destructive";
   color: string;
 } {
-  if (score >= 75) return { label: "Strong Fit", variant: "success", color: "#16a34a" };
-  if (score >= 50) return { label: "Moderate Fit", variant: "warning", color: "#d97706" };
-  return { label: "Needs Work", variant: "destructive", color: "#dc2626" };
+  if (score >= 75) return { label: "Strong Fit", variant: "success", color: "var(--success)" };
+  if (score >= 50) return { label: "Moderate Fit", variant: "warning", color: "var(--warning)" };
+  return { label: "Needs Work", variant: "destructive", color: "var(--destructive)" };
 }
 
 function ChartCard({
@@ -120,7 +120,7 @@ function ScoreGauge({ score, fill }: { score: number; fill: string }) {
           startAngle={180}
           endAngle={0}
         >
-          <RadialBar dataKey="value" background={{ fill: "#f5f5f4" }} cornerRadius={8} fill={fill} />
+          <RadialBar dataKey="value" background={{ fill: "var(--muted)" }} cornerRadius={8} fill={fill} />
         </RadialBarChart>
       </ResponsiveContainer>
       <div className="absolute inset-x-0 bottom-1 text-center">
@@ -135,17 +135,17 @@ const RESULT_META = {
   meets: {
     Icon: CheckCircle2,
     label: "Meets",
-    className: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    className: "border-success/30 bg-success/10 text-success",
   },
   close: {
     Icon: AlertTriangle,
     label: "Close",
-    className: "border-amber-200 bg-amber-50 text-amber-700",
+    className: "border-warning/30 bg-warning/10 text-warning",
   },
   fails: {
     Icon: XCircle,
     label: "Fails",
-    className: "border-red-200 bg-red-50 text-red-700",
+    className: "border-destructive/30 bg-destructive/10 text-destructive",
   },
 } as const;
 
@@ -173,15 +173,15 @@ function Chips({ items, variant }: { items: string[]; variant: "good" | "must" |
   const config = {
     good: {
       Icon: CheckCircle2,
-      classes: "border-emerald-200 bg-emerald-50 text-emerald-800",
+      classes: "border-success/30 bg-success/10 text-success",
     },
     must: {
       Icon: XCircle,
-      classes: "border-red-200 bg-red-50 text-red-800",
+      classes: "border-destructive/30 bg-destructive/10 text-destructive",
     },
     warn: {
       Icon: AlertTriangle,
-      classes: "border-amber-200 bg-amber-50 text-amber-800",
+      classes: "border-warning/30 bg-warning/10 text-warning",
     },
   }[variant];
 
@@ -236,7 +236,7 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
       {report.fallbackUsed && (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+          className="flex items-start gap-3 rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning"
         >
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <span>
@@ -358,12 +358,12 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart data={radarData}>
-                  <PolarGrid stroke="#e2e8f0" />
-                  <PolarAngleAxis dataKey="category" tick={{ fontSize: 11, fill: "#475569" }} />
+                  <PolarGrid stroke="var(--border)" />
+                  <PolarAngleAxis dataKey="category" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} />
                   <Radar
                     dataKey="score"
-                    stroke="#16a34a"
-                    fill="#16a34a"
+                    stroke="var(--primary)"
+                    fill="var(--primary)"
                     fillOpacity={0.22}
                     strokeWidth={2}
                   />
@@ -450,13 +450,13 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
             <div className="h-44 md:col-span-5">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={keywordData}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e7e5e4" />
-                  <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#57534e" }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "#57534e" }} width={28} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+                  <XAxis dataKey="name" tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} width={28} />
                   <Tooltip />
                   <Bar dataKey="count" radius={[6, 6, 0, 0]} maxBarSize={56}>
                     {keywordData.map((entry, index) => (
-                      <Cell key={entry.name} fill={index === 0 ? "#16a34a" : "#dc2626"} />
+                      <Cell key={entry.name} fill={index === 0 ? "var(--success)" : "var(--destructive)"} />
                     ))}
                   </Bar>
                 </BarChart>
@@ -493,7 +493,7 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
             <CardContent className="p-5">
               {report.platform.github.error ? (
                 <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden />
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden />
                   <p>
                     GitHub could not be checked ({report.platform.github.error}) — platform weight
                     was redistributed fairly, so nothing was lost.
@@ -573,7 +573,7 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
                   <ul className="space-y-2 text-sm text-foreground">
                     {suggestions.quick_wins.map((win) => (
                       <li key={win} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden />
                         <span>{win}</span>
                       </li>
                     ))}
@@ -605,7 +605,7 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
                         </p>
                       </div>
                       <div className="space-y-1 border-t border-border pt-3 md:border-l md:border-t-0 md:pl-4 md:pt-0">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-success">
                           Improved
                         </span>
                         <p className="text-sm font-medium text-foreground">{rewrite.improved}</p>
@@ -671,7 +671,7 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
 
         <div className="space-y-3">
           {report.topRoles.map((role, index) => (
-            <Card key={role.roleId} className={cn(role.excluded && "border-red-200 bg-red-50/20")}>
+            <Card key={role.roleId} className={cn(role.excluded && "border-destructive/30 bg-destructive/5")}>
               <CardContent className="p-5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">
@@ -701,7 +701,7 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
                 </div>
 
                 {role.excluded && (
-                  <p className="mt-2.5 flex items-center gap-1.5 text-xs font-medium text-red-700">
+                  <p className="mt-2.5 flex items-center gap-1.5 text-xs font-medium text-destructive">
                     <XCircle className="h-3.5 w-3.5 shrink-0" aria-hidden />
                     {role.note ?? "Doesn't meet your must-have requirements."}
                   </p>
@@ -759,11 +759,11 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
                 layout="vertical"
                 margin={{ left: 8, right: 16 }}
               >
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e2e8f0" />
-                <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 12, fill: "#475569" }} />
-                <YAxis type="category" dataKey="name" width={140} tick={{ fontSize: 11, fill: "#0f172a" }} />
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--border)" />
+                <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} />
+                <YAxis type="category" dataKey="name" width={140} tick={{ fontSize: 11, fill: "var(--foreground)" }} />
                 <Tooltip />
-                <Bar dataKey="fit" fill="#16a34a" radius={[0, 6, 6, 0]} maxBarSize={28} />
+                <Bar dataKey="fit" fill="var(--primary)" radius={[0, 6, 6, 0]} maxBarSize={28} />
               </BarChart>
             </ResponsiveContainer>
           </div>

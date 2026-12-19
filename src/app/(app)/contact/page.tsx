@@ -99,7 +99,7 @@ export default function ContactPage() {
             {submitted ? (
               <div
                 role="status"
-                className="flex flex-col items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-sm text-emerald-800"
+                className="flex flex-col items-start gap-3 rounded-xl border border-success/30 bg-success/10 p-5 text-sm text-success"
               >
                 <div className="flex items-center gap-2 font-semibold">
                   <CheckCircle2 className="h-4 w-4" aria-hidden />
