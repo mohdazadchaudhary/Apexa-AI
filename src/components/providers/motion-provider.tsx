@@ -2,10 +2,13 @@
 
 import { MotionConfig } from "framer-motion";
 
+import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
+
 /**
- * Global motion policy: respects the user's prefers-reduced-motion setting
- * for every framer-motion animation in the app.
+ * Global motion policy: removes transform and layout movement when reduced
+ * motion is requested while keeping brief opacity feedback where useful.
  */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  const reducedMotion = useReducedMotionPreference();
+  return <MotionConfig reducedMotion={reducedMotion ? "always" : "never"}>{children}</MotionConfig>;
 }
