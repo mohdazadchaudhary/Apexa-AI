@@ -56,14 +56,17 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
   };
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !mobileOpen) return;
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setMenuOpen(false);
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setMobileOpen(false);
+      }
     };
     document.addEventListener("mousedown", handleClickOutside);
     window.addEventListener("keydown", handleKeyDown);
@@ -71,7 +74,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
       document.removeEventListener("mousedown", handleClickOutside);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, mobileOpen]);
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-border bg-card shadow-[var(--surface-shadow)]">
