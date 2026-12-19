@@ -2,6 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import dynamic from "next/dynamic";
 import { Download, FileSearch, FileText, Printer } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,12 @@ import {
   type PaperSize,
   type ResumeStyle,
 } from "@/components/resume/ats-resume-preview";
-import { AtsScoreDrawer } from "@/components/resume/ats-score-drawer";
+
+// The inspector is only needed when opened, so it is split out of the initial bundle.
+const AtsScoreDrawer = dynamic(
+  () => import("@/components/resume/ats-score-drawer").then((module) => module.AtsScoreDrawer),
+  { ssr: false }
+);
 import { ResumeEditor } from "@/components/resume/resume-editor";
 import { config } from "@/lib/config";
 import { downloadBlob, resumeFileName } from "@/lib/resume/download";
