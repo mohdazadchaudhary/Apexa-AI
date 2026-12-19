@@ -9,7 +9,7 @@ Updated by every agent at the end of each stage.
 | C2 | Role KB and config | 7 | Accepted | Agent | Azad | 10 roles, Zod-validated at startup, /api/roles |
 | C3 | Upload and extraction | 7 | Accepted | Agent | Azad | unpdf + mammoth, magic-byte validation, OCR fallback hook |
 | C4 | Redaction, LLM, parsing | 7 | Accepted | Agent | Azad | Gemini + Ollama adapter, Zod-validated parse, retry, fallback; AC-08 tested |
-| C5 | Scoring engine | | Not started | | | |
+| C5 | Scoring engine | 7 | Accepted | Agent | Azad | All formulas per docs/05; worked example = 66; AC-02 and AC-07 tested |
 | C6 | Role matching + preferences | | Not started | | | |
 | C8 | Suggestions | | Not started | | | |
 | C9 | Orchestration and API | | Not started | | | |
