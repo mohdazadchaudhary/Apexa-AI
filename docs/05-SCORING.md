@@ -1,5 +1,7 @@
 # 05 Scoring and Matching
 
+> Note: this is the role-fit score of the MVP. The platform-level "Apexa Score" (readiness: resume 20%, evidence 30%, assessment 20%, interview 20%, progress 10%) is defined in the PRD and belongs to a later phase.
+
 All functions are pure and deterministic. Weights come from `src/config/weights.json` with per-role overrides in `roles.json`.
 
 ## Default weights

@@ -14,6 +14,9 @@ Reviews a resume against a selected job role, highlights relevant skills, scores
 7. Top 3 job roles with % fit
 8. User minimum requirements (salary, location, hours, workload) used to filter and rank roles
 
+## Product vision (PRD/SRS)
+The full Apexa AI platform also covers skill verification (Claimed / Likely / Verified), an 8-week learning roadmap, AI mock interviews, a career coach, job matching and a QR profile. This repo builds the **PS-08 hackathon MVP**: resume analysis, role-fit scoring, suggestions and top-3 role matching. The official PRD and condensed project documentation are in `docs/submission/`; the later platform phases are out of scope for this build.
+
 ## Stack
 Next.js (App Router, TypeScript), Tailwind CSS, shadcn/ui, Recharts, Supabase (Auth, Postgres, Storage), Zod, unpdf / mammoth, LLM adapter (Gemini free tier or Ollama), GitHub REST API, Vitest, Vercel.
 
