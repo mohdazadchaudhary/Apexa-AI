@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -38,14 +39,18 @@ function ChartCard({
   table: React.ReactNode;
 }) {
   return (
-    <figure className="rounded-lg border p-4">
+    <motion.figure
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="rounded-lg border p-4"
+    >
       <figcaption className="mb-2 text-sm font-semibold">{title}</figcaption>
       {children}
       <details className="mt-2">
         <summary className="text-muted-foreground cursor-pointer text-xs">Data table</summary>
         {table}
       </details>
-    </figure>
+    </motion.figure>
   );
 }
 
@@ -90,10 +95,14 @@ function ScoreGauge({ score }: { score: number }) {
           <RadialBar dataKey="value" background cornerRadius={8} fill="#f97316" />
         </RadialBarChart>
       </ResponsiveContainer>
-      <div className="absolute inset-x-0 bottom-0 text-center">
-        <span className="text-4xl font-semibold tabular-nums">{score}</span>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="absolute inset-x-0 bottom-0 text-center"
+      >
+        <span className="text-5xl font-semibold tabular-nums">{score}</span>
         <span className="text-muted-foreground text-sm">/100</span>
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -151,11 +160,19 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
   const suggestions = report.suggestions;
 
   return (
-    <div className="space-y-8">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="space-y-8"
+    >
       {report.fallbackUsed && (
-        <p className="rounded-md border border-amber-600/40 bg-amber-600/10 p-3 text-sm">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="rounded-md border border-amber-600/40 bg-amber-600/10 p-3 text-sm"
+        >
           Basic parsing was used for this resume, so some details may be missing.
-        </p>
+        </motion.div>
       )}
 
       <section aria-labelledby="overview" className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
@@ -175,7 +192,11 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
         <h2 id="skills" className="text-lg font-semibold tracking-tight">
           Skill match
         </h2>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="grid gap-3 sm:grid-cols-3"
+        >
           <div className="rounded-lg border p-3">
             <h3 className="mb-2 text-sm font-medium">Matched</h3>
             <Chips items={report.matchedSkills} variant="good" />
@@ -188,7 +209,7 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
             <h3 className="mb-2 text-sm font-medium">Missing good-to-have</h3>
             <Chips items={report.missingGoodSkills} variant="warn" />
           </div>
-        </div>
+        </motion.div>
       </section>
 
       <section aria-labelledby="charts" className="grid gap-4 sm:grid-cols-2">
@@ -284,7 +305,11 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
           <h2 id="platform" className="text-lg font-semibold tracking-tight">
             Platform evidence
           </h2>
-          <div className="rounded-lg border p-4 text-sm">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="rounded-lg border p-4 text-sm"
+          >
             {report.platform.github.error ? (
               <p className="text-muted-foreground">
                 GitHub could not be checked ({report.platform.github.error}) - platform weight was
@@ -298,7 +323,7 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
                 <li>Role-relevant repos: {report.platform.github.relevantRepos}</li>
               </ul>
             )}
-          </div>
+          </motion.div>
         </section>
       )}
 
@@ -307,11 +332,19 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
           How to improve
         </h2>
         {report.suggestionsUnavailable || !suggestions ? (
-          <p className="text-muted-foreground text-sm">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-muted-foreground text-sm"
+          >
             Suggestions are unavailable right now - your scores above are complete.
-          </p>
+          </motion.p>
         ) : (
-          <div className="space-y-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="space-y-4"
+          >
             {suggestions.quick_wins.length > 0 && (
               <div className="rounded-lg border p-4">
                 <h3 className="mb-2 text-sm font-semibold">Quick wins</h3>
@@ -361,7 +394,7 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
                 </ul>
               </div>
             )}
-          </div>
+          </motion.div>
         )}
       </section>
 
@@ -399,7 +432,11 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
           </div>
         </ChartCard>
 
-        <div className="space-y-2">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="space-y-2"
+        >
           {report.topRoles.map((role) => (
             <div key={role.roleId} className="rounded-lg border p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -433,8 +470,8 @@ export function AnalysisReport({ report }: { report: AnalysisReport }) {
               )}
             </div>
           ))}
-        </div>
+        </motion.div>
       </section>
-    </div>
+    </motion.div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import {
   AlertCircle,
@@ -68,7 +69,6 @@ export function AnalysisProgress({
 
     const tick = async () => {
       try {
-        // Advance the pipeline one step, then read the fresh state.
         await fetch(`/api/analyses/${analysisId}/step`, { method: "POST" });
         const response = await fetch(`/api/analyses/${analysisId}`);
         if (!response.ok) {
@@ -108,7 +108,13 @@ export function AnalysisProgress({
 
   if (status === "completed" && report) {
     return (
-      <section aria-labelledby="result-title" className="space-y-6">
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0 }}
+        aria-labelledby="result-title"
+        className="space-y-6"
+      >
         <div className="flex items-start justify-between gap-2">
           <div className="space-y-1">
             <h1 id="result-title" className="text-2xl font-semibold tracking-tight">
@@ -121,13 +127,18 @@ export function AnalysisProgress({
           </Link>
         </div>
         <AnalysisReportView report={report} />
-      </section>
+      </motion.section>
     );
   }
 
   if (status === "failed") {
     return (
-      <section aria-labelledby="failed-title" className="space-y-4">
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        aria-labelledby="failed-title"
+        className="space-y-4"
+      >
         <h1 id="failed-title" className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
           <AlertCircle className="h-6 w-6 text-red-600" aria-hidden />
           Analysis failed
@@ -138,12 +149,17 @@ export function AnalysisProgress({
         <Link href="/analyze" className={buttonVariants()}>
           Try again
         </Link>
-      </section>
+      </motion.section>
     );
   }
 
   return (
-    <section aria-labelledby="progress-title" className="space-y-6">
+    <motion.section
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      aria-labelledby="progress-title"
+      className="space-y-6"
+    >
       <div className="space-y-1">
         <h1 id="progress-title" className="text-2xl font-semibold tracking-tight">
           Analysing your resume
@@ -160,16 +176,25 @@ export function AnalysisProgress({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label="Analysis progress"
-        className="bg-muted h-2 w-full overflow-hidden rounded-full"
+        className="relative h-3 w-full overflow-hidden rounded-full bg-muted"
       >
-        <div className="bg-primary h-full transition-all" style={{ width: `${percent}%` }} />
+        <motion.div
+          animate={{ width: `${percent}%` }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="bg-gradient-to-r from-primary to-amber-500 h-full transition-all"
+        />
       </div>
 
       <ol className="space-y-3">
         {STAGES.map((stage, index) => {
           const state = index < activeIndex ? "done" : index === activeIndex ? "active" : "pending";
           return (
-            <li key={stage.label} className="flex items-center gap-3 text-sm">
+            <motion.li
+              key={stage.label}
+              initial={{ opacity: 0.4, x: -10 }}
+              animate={{ opacity: state === "pending" ? 0.5 : 1, x: 0 }}
+              className="flex items-center gap-3 text-sm"
+            >
               {state === "done" ? (
                 <CheckCircle2 className="h-5 w-5 text-green-600" aria-hidden />
               ) : state === "active" ? (
@@ -183,16 +208,22 @@ export function AnalysisProgress({
               <span className="sr-only">
                 {state === "done" ? "(done)" : state === "active" ? "(in progress)" : "(pending)"}
               </span>
-            </li>
+            </motion.li>
           );
         })}
       </ol>
 
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <motion.p
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          role="alert"
+          className="text-sm text-red-600"
+        >
           {error}
-        </p>
+        </motion.p>
       )}
-    </section>
+    </motion.section>
   );
 }

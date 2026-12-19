@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Loader2, ShieldCheck, Upload } from "lucide-react";
@@ -17,6 +18,11 @@ export interface RoleOption {
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
+const itemVariants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: { opacity: 1, y: 0 },
+};
+
 function Section({
   title,
   hint,
@@ -27,11 +33,16 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <fieldset className="space-y-4 rounded-lg border p-4">
+    <motion.fieldset
+      initial="hidden"
+      animate="visible"
+      variants={itemVariants}
+      className="space-y-4 rounded-lg border p-4"
+    >
       <legend className="px-1 text-sm font-semibold">{title}</legend>
       {hint && <p className="text-muted-foreground -mt-2 text-xs">{hint}</p>}
       {children}
-    </fieldset>
+    </motion.fieldset>
   );
 }
 
@@ -120,13 +131,20 @@ export function AnalysisForm({ roles }: { roles: RoleOption[] }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-6" noValidate>
+    <motion.form
+      initial="hidden"
+      animate="visible"
+      variants={itemVariants}
+      onSubmit={onSubmit}
+      className="space-y-6"
+      noValidate
+    >
       <Section title="Resume and role">
         <div className="space-y-2">
           <Label htmlFor="resume">Resume (PDF or DOCX, max 5 MB)</Label>
           <label
             htmlFor="resume"
-            className="hover:border-foreground/40 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed px-4 py-6 text-center"
+            className="hover:border-foreground/40 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed px-4 py-6 text-center transition-colors"
           >
             <Upload className="text-muted-foreground h-5 w-5" aria-hidden />
             <span className="text-sm font-medium">{fileName ?? "Click to choose a file"}</span>
@@ -234,15 +252,21 @@ export function AnalysisForm({ roles }: { roles: RoleOption[] }) {
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <motion.p
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          role="alert"
+          className="text-sm text-red-600"
+        >
           {error}
-        </p>
+        </motion.p>
       )}
 
       <Button type="submit" className="w-full" disabled={submitting}>
         {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
         {submitting ? "Uploading..." : "Analyze my resume"}
       </Button>
-    </form>
+    </motion.form>
   );
 }
