@@ -92,13 +92,13 @@ Acceptance: all formulas equal `docs/05-SCORING.md`; AC-02 and AC-07 pass.
 
 ## C6 Role matching and preferences (M)
 Goal: top 3 roles filtered by user minimums. (FR-MAT, F8)
-- [ ] T6.1 Preferences Zod schema and normaliser (blank = not applicable)
-- [ ] T6.2 Factor comparers: salary, location, hours, workload (meets/close/fails)
-- [ ] T6.3 Preference fit calculator (null if none applicable)
-- [ ] T6.4 Must-have exclusion logic
-- [ ] T6.5 Score all roles + ranking formula + tie-break by title
-- [ ] T6.6 Fallback: closest roles with explanation when none pass
-- [ ] T6.7 Unit tests incl. IT-06, AC-04, AC-05
+- [x] T6.1 Preferences Zod schema and normaliser (blank = not applicable)
+- [x] T6.2 Factor comparers: salary, location, hours, workload (meets/close/fails)
+- [x] T6.3 Preference fit calculator (null if none applicable)
+- [x] T6.4 Must-have exclusion logic
+- [x] T6.5 Score all roles + ranking formula + tie-break by title
+- [x] T6.6 Fallback: closest roles with explanation when none pass
+- [x] T6.7 Unit tests incl. IT-06, AC-04, AC-05
 Acceptance: AC-04, AC-05; blank preferences never reduce a score.
 
 ## C8 Suggestions (M)
