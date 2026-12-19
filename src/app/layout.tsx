@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 
+import { MotionProvider } from "@/components/providers/motion-provider";
+
 import "./globals.css";
 
 const sans = IBM_Plex_Sans({
@@ -39,7 +41,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-primary/15 selection:text-primary">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

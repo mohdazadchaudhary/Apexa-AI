@@ -17,6 +17,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div className="min-h-screen bg-background">
+      <a href="#admin-content" className="skip-link">
+        Skip to content
+      </a>
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
           <div className="flex items-center gap-2 font-semibold">
@@ -44,7 +47,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             ))}
           </nav>
         </aside>
-        <main className="min-w-0 flex-1">{children}</main>
+        <main id="admin-content" className="min-w-0 flex-1">
+          {children}
+        </main>
       </div>
     </div>
   );
