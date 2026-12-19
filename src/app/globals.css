@@ -259,6 +259,7 @@
   .motion-card:hover,
   .motion-button:active:not(:disabled) { transform: none !important; }
   .motion-tilt-card { will-change: auto; }
+  .motion-tilt-glare { opacity: 0 !important; }
   ::view-transition-old(route-content),
   ::view-transition-new(route-content) { animation: none !important; }
 }

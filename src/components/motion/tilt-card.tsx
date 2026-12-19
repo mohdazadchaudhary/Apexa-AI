@@ -1,6 +1,6 @@
 "use client";
 
-import type { PointerEvent, ReactNode } from "react";
+import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
@@ -31,6 +31,14 @@ export function TiltCard({
     useTransform(pointerX, [0, 1], [-maxTilt, maxTilt]),
     motionTokens.spring.gentle
   );
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!reducedMotion) return;
+    pointerX.set(0.5);
+    pointerY.set(0.5);
+    wrapperRef.current?.classList.remove("is-hover");
+  }, [pointerX, pointerY, reducedMotion]);
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     if (reducedMotion || event.pointerType !== "mouse") return;
@@ -52,6 +60,7 @@ export function TiltCard({
 
   return (
     <div
+      ref={wrapperRef}
       className={cn("motion-tilt", className)}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}

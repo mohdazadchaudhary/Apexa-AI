@@ -96,9 +96,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
                   href={link.href}
                   className={cn(
                     "relative px-3 py-1.5 text-sm font-medium transition-colors duration-[var(--motion-fast)]",
-                    active
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
+                    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {link.label}
@@ -120,10 +118,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
           <ThemeToggle />
           <Link
             href="/analyze"
-            className={cn(
-              buttonVariants({ size: "sm" }),
-              "hidden sm:inline-flex"
-            )}
+            className={cn(buttonVariants({ size: "sm" }), "hidden sm:inline-flex")}
           >
             <Plus className="h-4 w-4" aria-hidden />
             New analysis
@@ -151,75 +146,80 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
             </button>
 
             <AnimatePresence>
-            {menuOpen && (
-              <motion.div
-                role="menu"
-                initial={reducedMotion ? false : { opacity: 0, y: -4, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -2, scale: 0.99, transition: { duration: motionTokens.duration.fast } }}
-                transition={motionTransitions.enter}
-                style={{ transformOrigin: "top right" }}
-                className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-border bg-card p-1.5 shadow-[var(--surface-shadow)]"
-              >
-                {userEmail && (
-                  <div className="border-b border-border px-3 py-2 mb-1">
-                    <p className="text-xs font-medium text-foreground truncate">{displayName}</p>
-                    <p className="text-xs text-muted-foreground truncate">{userEmail}</p>
-                  </div>
-                )}
-                <Link
-                  href="/history"
-                  role="menuitem"
-                  onClick={closeMenus}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-secondary transition-colors"
+              {menuOpen && (
+                <motion.div
+                  role="menu"
+                  initial={reducedMotion ? false : { opacity: 0, y: -4, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{
+                    opacity: 0,
+                    y: -2,
+                    scale: 0.99,
+                    transition: { duration: motionTokens.duration.fast },
+                  }}
+                  transition={motionTransitions.enter}
+                  style={{ transformOrigin: "top right" }}
+                  className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-border bg-card p-1.5 shadow-[var(--surface-shadow)]"
                 >
-                  <History className="h-4 w-4 text-muted-foreground" aria-hidden />
-                  Analysis history
-                </Link>
-                <Link
-                  href="/profile"
-                  role="menuitem"
-                  onClick={closeMenus}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-secondary transition-colors"
-                >
-                  <Settings className="h-4 w-4 text-muted-foreground" aria-hidden />
-                  Profile & settings
-                </Link>
-                {isAdmin && (
+                  {userEmail && (
+                    <div className="border-b border-border px-3 py-2 mb-1">
+                      <p className="text-xs font-medium text-foreground truncate">{displayName}</p>
+                      <p className="text-xs text-muted-foreground truncate">{userEmail}</p>
+                    </div>
+                  )}
                   <Link
-                    href="/admin"
+                    href="/history"
                     role="menuitem"
                     onClick={closeMenus}
                     className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-secondary transition-colors"
                   >
-                    <Settings className="h-4 w-4 text-primary" aria-hidden />
-                    Admin dashboard
+                    <History className="h-4 w-4 text-muted-foreground" aria-hidden />
+                    Analysis history
                   </Link>
-                )}
-                {isAdmin && (
                   <Link
-                    href="/admin"
+                    href="/profile"
                     role="menuitem"
                     onClick={closeMenus}
                     className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-secondary transition-colors"
                   >
-                    <ShieldCheck className="h-4 w-4 text-muted-foreground" aria-hidden />
-                    Admin dashboard
+                    <Settings className="h-4 w-4 text-muted-foreground" aria-hidden />
+                    Profile & settings
                   </Link>
-                )}
-                <div className="my-1 border-t border-border" />
-                <form action={signOut}>
-                  <button
-                    type="submit"
-                    role="menuitem"
-                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
-                  >
-                    <LogOut className="h-4 w-4" aria-hidden />
-                    Sign out
-                  </button>
-                </form>
-              </motion.div>
-            )}
+                  {isAdmin && (
+                    <Link
+                      href="/admin"
+                      role="menuitem"
+                      onClick={closeMenus}
+                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-secondary transition-colors"
+                    >
+                      <Settings className="h-4 w-4 text-primary" aria-hidden />
+                      Admin dashboard
+                    </Link>
+                  )}
+                  {isAdmin && (
+                    <Link
+                      href="/admin"
+                      role="menuitem"
+                      onClick={closeMenus}
+                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-secondary transition-colors"
+                    >
+                      <ShieldCheck className="h-4 w-4 text-muted-foreground" aria-hidden />
+                      Admin dashboard
+                    </Link>
+                  )}
+                  <div className="my-1 border-t border-border" />
+                  <form action={signOut}>
+                    <button
+                      type="submit"
+                      role="menuitem"
+                      className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
+                    >
+                      <LogOut className="h-4 w-4" aria-hidden />
+                      Sign out
+                    </button>
+                  </form>
+                </motion.div>
+              )}
             </AnimatePresence>
           </div>
 
@@ -237,11 +237,23 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
                 key={mobileOpen ? "close" : "menu"}
                 initial={reducedMotion ? false : { opacity: 0, rotate: -35, scale: 0.88 }}
                 animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: 35, scale: 0.88, transition: { duration: motionTokens.duration.micro } }}
-                transition={{ duration: motionTokens.duration.fast, ease: motionTokens.ease.standard }}
+                exit={{
+                  opacity: 0,
+                  rotate: 35,
+                  scale: 0.88,
+                  transition: { duration: motionTokens.duration.micro },
+                }}
+                transition={{
+                  duration: motionTokens.duration.fast,
+                  ease: motionTokens.ease.standard,
+                }}
                 className="flex"
               >
-                {mobileOpen ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+                {mobileOpen ? (
+                  <X className="h-5 w-5" aria-hidden />
+                ) : (
+                  <Menu className="h-5 w-5" aria-hidden />
+                )}
               </motion.span>
             </AnimatePresence>
           </Button>
@@ -249,48 +261,51 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
       </div>
 
       <AnimatePresence initial={false}>
-      {mobileOpen && (
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0, transition: { duration: motionTokens.duration.fast } }}
-                transition={motionTransitions.enter}
-          className="overflow-hidden border-t border-border bg-card xl:hidden"
-        >
-          <div className="px-4 py-3">
-          <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => {
-              const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={closeMenus}
-                  className={cn(
-                    "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                    active
-                      ? "bg-accent text-accent-foreground"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-            <div className="mt-2 pt-2 border-t border-border flex items-center justify-between gap-2">
-              <Link href="/profile" className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-foreground">
-                <User className="h-4 w-4 text-muted-foreground" aria-hidden />
-                Profile
-              </Link>
-              <Link href="/analyze" className={buttonVariants({ size: "sm" })}>
-                <Plus className="h-4 w-4" aria-hidden />
-                New analysis
-              </Link>
+        {mobileOpen && (
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0, transition: { duration: motionTokens.duration.fast } }}
+            transition={motionTransitions.enter}
+            className="overflow-hidden border-t border-border bg-card xl:hidden"
+          >
+            <div className="px-4 py-3">
+              <nav aria-label="Mobile" className="flex flex-col gap-1">
+                {NAV_LINKS.map((link) => {
+                  const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={closeMenus}
+                      className={cn(
+                        "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                        active
+                          ? "bg-accent text-accent-foreground"
+                          : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+                <div className="mt-2 pt-2 border-t border-border flex items-center justify-between gap-2">
+                  <Link
+                    href="/profile"
+                    className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-foreground"
+                  >
+                    <User className="h-4 w-4 text-muted-foreground" aria-hidden />
+                    Profile
+                  </Link>
+                  <Link href="/analyze" className={buttonVariants({ size: "sm" })}>
+                    <Plus className="h-4 w-4" aria-hidden />
+                    New analysis
+                  </Link>
+                </div>
+              </nav>
             </div>
-          </nav>
-          </div>
-        </motion.div>
-      )}
+          </motion.div>
+        )}
       </AnimatePresence>
     </header>
   );

@@ -21,14 +21,7 @@ interface DialogProps {
 /**
  * Accessible modal dialog with Escape key & backdrop dismissal.
  */
-export function Dialog({
-  open,
-  onClose,
-  title,
-  description,
-  children,
-  className,
-}: DialogProps) {
+export function Dialog({ open, onClose, title, description, children, className }: DialogProps) {
   const titleId = React.useId();
   const reducedMotion = useReducedMotionPreference();
 
@@ -51,43 +44,46 @@ export function Dialog({
           exit={{ opacity: 0, transition: motionTransitions.exit }}
           transition={motionTransitions.enter}
         >
-          <div
-            className="fixed inset-0 bg-foreground/40"
-            onClick={onClose}
-            aria-hidden
-          />
+          <div className="fixed inset-0 bg-foreground/40" onClick={onClose} aria-hidden />
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            initial={reducedMotion ? false : { opacity: 0, scale: motionTokens.scale.dialog, y: motionTokens.distance.small }}
+            initial={
+              reducedMotion
+                ? false
+                : { opacity: 0, scale: motionTokens.scale.dialog, y: motionTokens.distance.small }
+            }
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: motionTokens.scale.dialog, y: 4, transition: motionTransitions.exit }}
+            exit={{
+              opacity: 0,
+              scale: motionTokens.scale.dialog,
+              y: 4,
+              transition: motionTransitions.exit,
+            }}
             transition={motionTokens.spring.responsive}
             className={cn(
               "relative z-10 w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-[var(--surface-shadow)]",
               className
             )}
           >
-        <div className="flex items-start justify-between gap-4">
-          <div className="space-y-1">
-            <h2 id={titleId} className="text-lg font-semibold text-foreground">
-              {title}
-            </h2>
-            {description && (
-              <p className="text-sm text-muted-foreground">{description}</p>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close dialog"
-            className="rounded-lg p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer"
-          >
-            <X className="h-4 w-4" aria-hidden />
-          </button>
-        </div>
-        <div className="mt-5">{children}</div>
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <h2 id={titleId} className="text-lg font-semibold text-foreground">
+                  {title}
+                </h2>
+                {description && <p className="text-sm text-muted-foreground">{description}</p>}
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close dialog"
+                className="rounded-lg p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer"
+              >
+                <X className="h-4 w-4" aria-hidden />
+              </button>
+            </div>
+            <div className="mt-5">{children}</div>
           </motion.div>
         </motion.div>
       )}
