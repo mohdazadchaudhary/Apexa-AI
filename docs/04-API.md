@@ -8,6 +8,7 @@ All endpoints require a signed-in user (Supabase JWT) except health. JSON respon
 | Method + path | Purpose |
 |---|---|
 | POST /api/analyses | Create analysis and start pipeline |
+| POST /api/analyses/:id/step | Run the next pipeline step (the client calls it until completed) |
 | GET /api/analyses/:id | Status and, when complete, the report |
 | GET /api/analyses | History (summaries) |
 | DELETE /api/analyses/:id | Delete analysis and its file |

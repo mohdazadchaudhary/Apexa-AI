@@ -28,3 +28,19 @@ export async function removeResume(client: StorageClient, path: string): Promise
   const { error } = await client.storage.from(RESUME_BUCKET).remove([path]);
   if (error) throw new Error(`Resume delete failed: ${error.message}`);
 }
+
+export interface StoredResumeFile {
+  name: string;
+  size: number;
+  buffer: Uint8Array;
+}
+
+export async function downloadResume(
+  client: StorageClient,
+  path: string
+): Promise<StoredResumeFile> {
+  const { data, error } = await client.storage.from(RESUME_BUCKET).download(path);
+  if (error || !data) throw new Error(`Resume download failed: ${error?.message ?? "no data"}`);
+  const buffer = new Uint8Array(await data.arrayBuffer());
+  return { name: path.split("/").pop() ?? "resume.pdf", size: buffer.byteLength, buffer };
+}

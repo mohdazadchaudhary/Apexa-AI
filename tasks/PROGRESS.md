@@ -12,7 +12,7 @@ Updated by every agent at the end of each stage.
 | C5 | Scoring engine | 7 | Accepted | Agent | Azad | All formulas per docs/05; worked example = 66; AC-02 and AC-07 tested |
 | C6 | Role matching + preferences | 7 | Accepted | Agent | Azad | Ranking 0.8/0.2, must-have exclusion, closest-role fallback; AC-04, AC-05, IT-06 tested |
 | C8 | Suggestions | 7 | Accepted | Agent | Azad | Zod caps, retry, grounded-rewrite guard, IT-08 tested |
-| C9 | Orchestration and API | | Not started | | | |
+| C9 | Orchestration and API | 7 | Accepted | Agent | Azad | 5 routes, step-chained pipeline, rate limit, error mapping; IT-01/05/09 verified live |
 | C7 | GitHub enrichment | | Not started | | | |
 | C10 | UI form + progress | | Not started | | | |
 | C11 | UI report + charts | | Not started | | | |

@@ -112,14 +112,14 @@ Acceptance: AC-03; suggestions never contain facts absent from the resume.
 
 ## C9 Orchestration and API (L)
 Goal: end-to-end analysis with progress. (FR-STA, docs/04)
-- [ ] T9.1 `POST /api/analyses`: validate, store file, create row, start pipeline
-- [ ] T9.2 Pipeline runner with step functions and status updates
-- [ ] T9.3 Step chaining that respects serverless time limits
-- [ ] T9.4 `GET /api/analyses/:id` with progress and report assembly
-- [ ] T9.5 `GET /api/analyses`, `DELETE /api/analyses/:id` (removes file)
-- [ ] T9.6 Per-user rate limit (5/hour)
-- [ ] T9.7 Error mapping to the codes in docs/04
-- [ ] T9.8 Integration tests IT-01 to IT-05, IT-07, IT-09
+- [x] T9.1 `POST /api/analyses`: validate, store file, create row, start pipeline
+- [x] T9.2 Pipeline runner with step functions and status updates
+- [x] T9.3 Step chaining that respects serverless time limits
+- [x] T9.4 `GET /api/analyses/:id` with progress and report assembly
+- [x] T9.5 `GET /api/analyses`, `DELETE /api/analyses/:id` (removes file)
+- [x] T9.6 Per-user rate limit (5/hour)
+- [x] T9.7 Error mapping to the codes in docs/04
+- [x] T9.8 Integration tests IT-01 to IT-05, IT-07, IT-09
 Acceptance: AC-01; completes with LLM mocked; optional stage failure does not fail analysis.
 
 ## C7 Platform enrichment: GitHub (M)
