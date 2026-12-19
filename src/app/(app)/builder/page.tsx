@@ -45,6 +45,7 @@ function BuilderWorkspace() {
   const [exporting, setExporting] = useState<"pdf" | "docx" | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
   const [targetRoleId, setTargetRoleId] = useState(config.roles[0]?.id ?? "");
+  const [mobileView, setMobileView] = useState<"edit" | "preview">("edit");
   const [scores, setScores] = useState<Scores | null>(null);
   const [aiBusy, setAiBusy] = useState<"improve" | null>(null);
   const [aiNote, setAiNote] = useState<string | null>(null);
@@ -444,14 +445,36 @@ function BuilderWorkspace() {
         )}
       </div>
 
+      <div className="mb-3 flex gap-1 rounded-lg bg-secondary p-1 lg:hidden" role="tablist" aria-label="Builder view">
+        {(["edit", "preview"] as const).map((view) => (
+          <button
+            key={view}
+            type="button"
+            role="tab"
+            aria-selected={mobileView === view}
+            onClick={() => setMobileView(view)}
+            className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+              mobileView === view
+                ? "bg-card text-foreground shadow-xs"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {view === "edit" ? "Edit" : "Preview"}
+          </button>
+        ))}
+      </div>
+
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.92fr)] xl:gap-7">
         <section
-          className="no-print min-w-0 border border-border bg-card px-4 sm:px-5"
+          className={`no-print min-w-0 border border-border bg-card px-4 sm:px-5 ${mobileView === "edit" ? "block" : "hidden"} lg:block`}
           aria-label="Resume editor"
         >
           <ResumeEditor value={resume} onChange={updateResume} jobDescription={jobDescription} />
         </section>
-        <section className="min-w-0 lg:sticky lg:top-20" aria-label="Resume preview">
+        <section
+          className={`min-w-0 lg:sticky lg:top-20 lg:block ${mobileView === "preview" ? "block" : "hidden"}`}
+          aria-label="Resume preview"
+        >
           <AtsResumePreview
             resume={resume}
             templateId={templateId}

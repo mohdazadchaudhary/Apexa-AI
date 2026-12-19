@@ -17,23 +17,23 @@ export function AppFooter() {
           </span>
         </div>
 
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-5 text-xs font-medium text-muted-foreground">
-          <Link href="/analyze" className="hover:text-foreground transition-colors">
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium text-muted-foreground">
+          <Link href="/analyze" className="inline-flex min-h-6 items-center py-1 hover:text-foreground transition-colors">
             Analyze
           </Link>
-          <Link href="/improve" className="hover:text-foreground transition-colors">
+          <Link href="/improve" className="inline-flex min-h-6 items-center py-1 hover:text-foreground transition-colors">
             Improve
           </Link>
-          <Link href="/builder" className="hover:text-foreground transition-colors">
+          <Link href="/builder" className="inline-flex min-h-6 items-center py-1 hover:text-foreground transition-colors">
             Builder
           </Link>
-          <Link href="/templates" className="hover:text-foreground transition-colors">
+          <Link href="/templates" className="inline-flex min-h-6 items-center py-1 hover:text-foreground transition-colors">
             Templates
           </Link>
-          <Link href="/about" className="hover:text-foreground transition-colors">
+          <Link href="/about" className="inline-flex min-h-6 items-center py-1 hover:text-foreground transition-colors">
             About
           </Link>
-          <Link href="/contact" className="hover:text-foreground transition-colors">
+          <Link href="/contact" className="inline-flex min-h-6 items-center py-1 hover:text-foreground transition-colors">
             Contact
           </Link>
         </nav>
