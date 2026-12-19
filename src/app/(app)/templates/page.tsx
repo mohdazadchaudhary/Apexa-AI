@@ -1,108 +1,179 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { FileText, Sparkles } from "lucide-react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Code2, FileText, Layers, Sparkles } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { listTemplates } from "@/lib/supabase/repositories/platform";
+import { createClient } from "@/lib/supabase/server";
 
 const TEMPLATES = [
   {
     id: "modern",
+    builderId: "modern",
     name: "Modern Professional",
-    preview: "Clean typography with accent colors — perfect for corporate and startup roles.",
-    color: "from-orange-400 to-pink-500",
+    category: "General & Product",
+    preview: "Clean typography with warm accent headers — balanced for corporate and startup roles.",
+    accent: "bg-primary",
     icon: FileText,
   },
   {
     id: "minimal",
+    builderId: "minimal",
     name: "Minimalist",
-    preview: "Black and white, distraction-free — ideal for conservative industries.",
-    color: "from-slate-700 to-slate-900",
-    icon: FileText,
+    category: "ATS Classic",
+    preview: "Monochrome, distraction-free layout built for strict applicant tracking systems.",
+    accent: "bg-stone-800",
+    icon: Layers,
   },
   {
     id: "creative",
+    builderId: "creative",
     name: "Creative Designer",
-    preview: "Bold layout for creative roles — UI/UX, design, marketing.",
-    color: "from-purple-500 to-pink-600",
+    category: "Design & UI/UX",
+    preview: "Expressive layout with clear visual hierarchy for design, product, and content roles.",
+    accent: "bg-violet-600",
     icon: Sparkles,
   },
   {
     id: "tech",
+    builderId: "tech",
     name: "Tech Stack",
-    preview: "Skills-first layout for engineering and developer roles.",
-    color: "from-blue-500 to-cyan-500",
-    icon: FileText,
+    category: "Engineering",
+    preview: "Skills-first structure highlighting technical stack, systems, and GitHub projects.",
+    accent: "bg-sky-600",
+    icon: Code2,
   },
   {
     id: "executive",
+    builderId: "modern",
     name: "Executive",
-    preview: "Senior-level design with emphasis on leadership and achievements.",
-    color: "from-emerald-500 to-teal-600",
+    category: "Leadership",
+    preview: "Senior-level structure emphasizing ownership, team scale, and business outcomes.",
+    accent: "bg-emerald-600",
     icon: FileText,
   },
   {
     id: "fresher",
+    builderId: "minimal",
     name: "Fresher Friendly",
-    preview: "Designed for students and entry-level candidates with limited experience.",
-    color: "from-rose-500 to-amber-500",
+    category: "Students & Grads",
+    preview: "Designed for students and entry-level candidates leading with projects and education.",
+    accent: "bg-amber-600",
     icon: FileText,
   },
-];
+] as const;
 
-export default function TemplatesPage() {
+export default async function TemplatesPage() {
+  const supabase = await createClient();
+  // Admin-published templates; empty when the platform migration has not run.
+  const published = await listTemplates(supabase, "resume_templates", {
+    publishedOnly: true,
+  }).catch(() => []);
+
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 space-y-8">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col items-center gap-4 text-center pb-8"
-      >
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center shadow-lg shadow-orange-200">
-          <FileText className="h-8 w-8 text-white" aria-hidden />
-        </div>
-        <h1 className="text-3xl font-bold text-slate-800">Sample Templates</h1>
-        <p className="text-slate-600 max-w-md">
-          Pick a starter template for your resume builder. All templates are ATS-friendly
-          and fully customizable.
+    <main className="mx-auto max-w-6xl px-4 py-8 space-y-10 sm:px-6 sm:py-10">
+      <div className="space-y-2">
+        <Badge variant="default">
+          <FileText className="h-3.5 w-3.5" aria-hidden />
+          ATS-Ready Layouts
+        </Badge>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          Resume Templates
+        </h1>
+        <p className="max-w-2xl text-sm text-muted-foreground">
+          Pick a starter layout for the Resume Builder. Every template uses clean, single-column
+          text structure so ATS parsers read your experience accurately.
         </p>
-      </motion.div>
+      </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {TEMPLATES.map((template) => (
-          <motion.div
-            key={template.id}
-            whileHover={{ y: -8 }}
-            className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition-all hover:shadow-md"
-          >
-            <div className={`h-20 rounded-2xl mb-4 flex items-center justify-center text-white shadow-lg ${template.color}`}>
-              <template.icon className="h-10 w-10" aria-hidden />
+          <Card key={template.id} className="flex flex-col justify-between transition-all hover:border-stone-300 hover:shadow-sm">
+            <div>
+              <CardHeader className="pb-3">
+                <div className="mb-3 flex items-center justify-between">
+                  <span
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-xs ${template.accent}`}
+                  >
+                    <template.icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <Badge variant="secondary">{template.category}</Badge>
+                </div>
+                <CardTitle className="text-base">{template.name}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-relaxed text-muted-foreground">{template.preview}</p>
+              </CardContent>
             </div>
-            <h3 className="text-lg font-bold text-slate-800 mb-2">{template.name}</h3>
-            <p className="text-sm text-slate-600 mb-6">{template.preview}</p>
-            <Link
-              href="/builder"
-              className="w-full text-xs font-semibold border-orange-400 text-orange-600 hover:bg-orange-50 flex items-center justify-center gap-2"
-            >
-              Use this template <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-            </Link>
-          </motion.div>
+
+            <CardFooter className="pt-2">
+              <Link
+                href={`/builder?template=${template.builderId}`}
+                className={buttonVariants({ variant: "outline", className: "w-full" })}
+              >
+                Use this template
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </CardFooter>
+          </Card>
         ))}
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-orange-100 bg-orange-50 p-8 text-center"
-      >
-        <h2 className="text-lg font-bold text-orange-800 mb-3">Ready to build?</h2>
-        <p className="text-sm text-orange-700 mb-4">
-          Start from scratch or pick any template above — your data stays private.
-        </p>
-        <Link href="/builder" className="px-4 py-2 bg-orange-600 text-white rounded-lg font-medium hover:bg-orange-700 transition-colors">
-          Open Resume Builder
-        </Link>
-      </motion.div>
+      {published.length > 0 && (
+        <section className="space-y-3" aria-labelledby="library-templates">
+          <h2 id="library-templates" className="text-lg font-semibold tracking-tight">
+            From the Apexa library
+          </h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {published.map((template) => (
+              <Card key={template.id} className="flex flex-col justify-between">
+                <div>
+                  <CardHeader className="pb-3">
+                    <div className="mb-3 flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
+                        <Layers className="h-5 w-5" aria-hidden />
+                      </span>
+                      <Badge variant="secondary">{template.category}</Badge>
+                    </div>
+                    <CardTitle className="text-base">{template.name}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {template.description}
+                    </p>
+                    <p className="mt-2 text-xs text-muted-foreground">Version {template.version}</p>
+                  </CardContent>
+                </div>
+                <CardFooter className="pt-2">
+                  <Link
+                    href={`/builder?template=${template.id}`}
+                    className={buttonVariants({ variant: "outline", className: "w-full" })}
+                  >
+                    Use this template
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <Card className="bg-accent/50 border-primary/20">
+        <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="space-y-1">
+            <h2 className="text-lg font-semibold text-foreground">Already have a resume?</h2>
+            <p className="text-sm text-muted-foreground">
+              Upload your existing PDF or DOCX to get an instant role-fit score and keyword check.
+            </p>
+          </div>
+          <Link href="/analyze" className={buttonVariants()}>
+            Analyze existing resume
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </CardContent>
+      </Card>
     </main>
   );
 }

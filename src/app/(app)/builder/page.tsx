@@ -1,153 +1,418 @@
 "use client";
 
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { Sparkles, Edit2, Palette } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Check, Download, FileText, Palette, Printer, Sparkles } from "lucide-react";
 
-const SAMPLE_TEMPLATES = [
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+
+const TEMPLATES = [
   {
     id: "modern",
     name: "Modern Professional",
-    preview: "Clean typography with accent colors",
-    color: "bg-gradient-to-br from-orange-400 to-pink-500",
+    preview: "Clean typography with warm accent headers",
+    accentClass: "border-l-4 border-l-primary",
+    headingClass: "text-primary",
   },
   {
     id: "minimal",
     name: "Minimalist",
-    preview: "Black and white, distraction-free",
-    color: "bg-gradient-to-br from-slate-700 to-slate-900",
+    preview: "Monochrome, distraction-free ATS layout",
+    accentClass: "border-t-4 border-t-stone-900",
+    headingClass: "text-stone-900",
   },
   {
     id: "creative",
     name: "Creative Designer",
-    preview: "Bold layout for creative roles",
-    color: "bg-gradient-to-br from-purple-500 to-pink-600",
+    preview: "Expressive header treatment for product & UI roles",
+    accentClass: "border-l-4 border-l-violet-600",
+    headingClass: "text-violet-700",
   },
   {
     id: "tech",
     name: "Tech Stack",
-    preview: "Skills-first for engineering roles",
-    color: "bg-gradient-to-br from-blue-500 to-cyan-500",
+    preview: "Skills-first structure for engineering roles",
+    accentClass: "border-l-4 border-l-sky-600",
+    headingClass: "text-sky-700",
   },
-];
+] as const;
 
-const FORM_FIELDS = [
-  { label: "Full Name", placeholder: "e.g. Mohd Azad Chaudhary", type: "text" },
-  { label: "Email", placeholder: "e.g. azad@example.com", type: "email" },
-  { label: "Phone", placeholder: "+91 98765 43210", type: "tel" },
-  { label: "LinkedIn URL", placeholder: "linkedin.com/in/yourname", type: "url" },
-  { label: "GitHub URL", placeholder: "github.com/yourname", type: "url" },
-  { label: "Summary / Objective", placeholder: "Tell us about yourself in 2-3 lines...", type: "textarea" },
-  { label: "Key Skills", placeholder: "React, Node.js, SQL, Git...", type: "text" },
-  { label: "Experience", placeholder: "Software Engineer at XYZ (2 years)...", type: "textarea" },
-  { label: "Projects", placeholder: "Project name, tech stack, outcome...", type: "textarea" },
-  { label: "Education", placeholder: "Degree, college, year...", type: "text" },
-];
+type TemplateId = (typeof TEMPLATES)[number]["id"];
+
+interface ResumeDraft {
+  fullName: string;
+  email: string;
+  phone: string;
+  linkedin: string;
+  github: string;
+  summary: string;
+  skills: string;
+  experience: string;
+  projects: string;
+  education: string;
+}
+
+const INITIAL_DRAFT: ResumeDraft = {
+  fullName: "",
+  email: "",
+  phone: "",
+  linkedin: "",
+  github: "",
+  summary: "",
+  skills: "",
+  experience: "",
+  projects: "",
+  education: "",
+};
+
+function BuilderWorkspace() {
+  const searchParams = useSearchParams();
+  const initialParam = searchParams.get("template");
+  const initialTemplate: TemplateId =
+    initialParam && TEMPLATES.some((item) => item.id === initialParam)
+      ? (initialParam as TemplateId)
+      : "modern";
+  const [selectedTemplate, setSelectedTemplate] = useState<TemplateId>(initialTemplate);
+  const [draft, setDraft] = useState<ResumeDraft>(INITIAL_DRAFT);
+
+  const activeTemplate =
+    TEMPLATES.find((item) => item.id === selectedTemplate) ?? TEMPLATES[0];
+
+  function updateField<K extends keyof ResumeDraft>(key: K, value: ResumeDraft[K]) {
+    setDraft((prev) => ({ ...prev, [key]: value }));
+  }
+
+  function downloadTextResume() {
+    const lines = [
+      draft.fullName || "Your Name",
+      [draft.email, draft.phone, draft.linkedin, draft.github].filter(Boolean).join(" | "),
+      "",
+      draft.summary ? `SUMMARY\n${draft.summary}\n` : "",
+      draft.skills ? `SKILLS\n${draft.skills}\n` : "",
+      draft.experience ? `EXPERIENCE\n${draft.experience}\n` : "",
+      draft.projects ? `PROJECTS\n${draft.projects}\n` : "",
+      draft.education ? `EDUCATION\n${draft.education}\n` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${(draft.fullName || "resume").toLowerCase().replace(/\s+/g, "-")}.txt`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-8 space-y-8 sm:px-6 sm:py-10">
+      <div className="no-print flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1.5">
+          <Badge variant="default">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden />
+            ATS-Friendly Builder
+          </Badge>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            Resume Builder
+          </h1>
+          <p className="max-w-xl text-sm text-muted-foreground">
+            Pick a template, enter your details, and see a live printable preview. Your draft stays
+            in your browser.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button type="button" variant="outline" size="sm" onClick={downloadTextResume}>
+            <Download className="h-4 w-4" aria-hidden />
+            Download .txt
+          </Button>
+          <Button type="button" size="sm" onClick={() => window.print()}>
+            <Printer className="h-4 w-4" aria-hidden />
+            Print / Save PDF
+          </Button>
+        </div>
+      </div>
+
+      {/* Template Selector */}
+      <section aria-labelledby="template-heading" className="no-print space-y-3">
+        <div className="flex items-center gap-2">
+          <Palette className="h-4 w-4 text-primary" aria-hidden />
+          <h2 id="template-heading" className="text-sm font-semibold text-foreground">
+            Choose a template
+          </h2>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {TEMPLATES.map((template) => {
+            const selected = template.id === selectedTemplate;
+            return (
+              <button
+                key={template.id}
+                type="button"
+                onClick={() => setSelectedTemplate(template.id)}
+                className={cn(
+                  "flex flex-col items-start rounded-xl border bg-card p-4 text-left transition-all cursor-pointer",
+                  selected
+                    ? "border-primary ring-2 ring-primary/20 shadow-xs"
+                    : "border-border hover:border-stone-300"
+                )}
+              >
+                <div className="flex w-full items-center justify-between gap-2">
+                  <span className="text-sm font-semibold text-foreground">{template.name}</span>
+                  {selected && (
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                      <Check className="h-3 w-3" aria-hidden />
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">{template.preview}</p>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="grid gap-6 lg:grid-cols-12">
+        {/* Form */}
+        <Card className="no-print lg:col-span-6">
+          <CardHeader>
+            <CardTitle>Your Details</CardTitle>
+            <CardDescription>
+              Fill in the sections below to update the live preview.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="fullName">Full Name</Label>
+                <Input
+                  id="fullName"
+                  placeholder="e.g. Aarav Sharma"
+                  value={draft.fullName}
+                  onChange={(e) => updateField("fullName", e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="builder-email">Email</Label>
+                <Input
+                  id="builder-email"
+                  type="email"
+                  placeholder="aarav@example.com"
+                  value={draft.email}
+                  onChange={(e) => updateField("email", e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="phone">Phone</Label>
+                <Input
+                  id="phone"
+                  type="tel"
+                  placeholder="+91 98765 43210"
+                  value={draft.phone}
+                  onChange={(e) => updateField("phone", e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="linkedin">LinkedIn URL</Label>
+                <Input
+                  id="linkedin"
+                  type="url"
+                  placeholder="linkedin.com/in/yourname"
+                  value={draft.linkedin}
+                  onChange={(e) => updateField("linkedin", e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="github-url">GitHub URL</Label>
+              <Input
+                id="github-url"
+                type="url"
+                placeholder="github.com/yourname"
+                value={draft.github}
+                onChange={(e) => updateField("github", e.target.value)}
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="summary">Professional Summary</Label>
+              <Textarea
+                id="summary"
+                rows={3}
+                placeholder="2-3 concise lines highlighting your target role and strengths..."
+                value={draft.summary}
+                onChange={(e) => updateField("summary", e.target.value)}
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="builder-skills">Key Skills</Label>
+              <Input
+                id="builder-skills"
+                placeholder="TypeScript, React, Node.js, PostgreSQL, Docker"
+                value={draft.skills}
+                onChange={(e) => updateField("skills", e.target.value)}
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="experience">Experience</Label>
+              <Textarea
+                id="experience"
+                rows={3}
+                placeholder="Software Engineer at Acme Corp (2024–Present) — Built..."
+                value={draft.experience}
+                onChange={(e) => updateField("experience", e.target.value)}
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="projects">Projects</Label>
+              <Textarea
+                id="projects"
+                rows={3}
+                placeholder="Project name, stack used, and measurable outcome..."
+                value={draft.projects}
+                onChange={(e) => updateField("projects", e.target.value)}
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="education">Education</Label>
+              <Input
+                id="education"
+                placeholder="B.Tech in Computer Science, XYZ University (2025)"
+                value={draft.education}
+                onChange={(e) => updateField("education", e.target.value)}
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Live Printable Preview */}
+        <div className="lg:col-span-6">
+          <div className="no-print mb-2 flex items-center justify-between text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <FileText className="h-3.5 w-3.5" aria-hidden />
+              Live Preview ({activeTemplate.name})
+            </span>
+            <span>A4 / Letter ready</span>
+          </div>
+
+          <div
+            className={cn(
+              "rounded-2xl border border-border bg-white p-7 shadow-sm sm:p-8 print:border-0 print:shadow-none print:p-0",
+              activeTemplate.accentClass
+            )}
+          >
+            <header className="border-b border-stone-200 pb-4">
+              <h2 className="text-2xl font-bold tracking-tight text-stone-900">
+                {draft.fullName || "Your Full Name"}
+              </h2>
+              <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-stone-600">
+                <span>{draft.email || "you@example.com"}</span>
+                {draft.phone && <span>· {draft.phone}</span>}
+                {draft.linkedin && <span>· {draft.linkedin}</span>}
+                {draft.github && <span>· {draft.github}</span>}
+              </p>
+            </header>
+
+            <div className="mt-5 space-y-5 text-sm text-stone-800">
+              <section>
+                <h3
+                  className={cn(
+                    "text-xs font-bold uppercase tracking-wider",
+                    activeTemplate.headingClass
+                  )}
+                >
+                  Summary
+                </h3>
+                <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-stone-700">
+                  {draft.summary ||
+                    "Write a concise summary of your experience, core strengths, and target role."}
+                </p>
+              </section>
+
+              <section>
+                <h3
+                  className={cn(
+                    "text-xs font-bold uppercase tracking-wider",
+                    activeTemplate.headingClass
+                  )}
+                >
+                  Skills
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-stone-700">
+                  {draft.skills || "React, TypeScript, Node.js, SQL, Git"}
+                </p>
+              </section>
+
+              <section>
+                <h3
+                  className={cn(
+                    "text-xs font-bold uppercase tracking-wider",
+                    activeTemplate.headingClass
+                  )}
+                >
+                  Experience
+                </h3>
+                <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-stone-700">
+                  {draft.experience || "Add internships, full-time roles, and measurable impact."}
+                </p>
+              </section>
+
+              <section>
+                <h3
+                  className={cn(
+                    "text-xs font-bold uppercase tracking-wider",
+                    activeTemplate.headingClass
+                  )}
+                >
+                  Projects
+                </h3>
+                <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-stone-700">
+                  {draft.projects || "Highlight 2–3 relevant projects with tech stack and outcomes."}
+                </p>
+              </section>
+
+              <section>
+                <h3
+                  className={cn(
+                    "text-xs font-bold uppercase tracking-wider",
+                    activeTemplate.headingClass
+                  )}
+                >
+                  Education
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-stone-700">
+                  {draft.education || "Degree, institution, and graduation year."}
+                </p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
 
 export default function ResumeBuilderPage() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 space-y-8">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col items-center gap-4 text-center pb-8"
-      >
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center shadow-lg shadow-orange-200">
-          <Sparkles className="h-8 w-8 text-white" aria-hidden />
-        </div>
-        <h1 className="text-3xl font-bold text-slate-800">Create a Better Resume</h1>
-        <p className="text-slate-600 max-w-md">
-          Build a polished, ATS-friendly resume from scratch or pick a sample template.
-          Your data stays private — nothing is shared externally.
-        </p>
-      </motion.div>
-
-      <div className="grid gap-6 lg:grid-cols-3">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="lg:col-span-1 space-y-6"
-        >
-          <h2 className="text-lg font-bold text-slate-800">Choose a template</h2>
-          <div className="space-y-3">
-            {SAMPLE_TEMPLATES.map((template) => (
-              <motion.div
-                key={template.id}
-                whileHover={{ y: -5 }}
-                className="rounded-xl border-2 border-slate-100 p-4 cursor-pointer transition-colors hover:border-orange-400/50 hover:bg-orange-50/20"
-              >
-                <div className={`h-14 rounded-xl mb-4 ${template.color} flex items-center justify-center shadow-sm`}>
-                  <Palette className="h-6 w-6 text-white" aria-hidden />
-                </div>
-                <h3 className="text-sm font-medium text-slate-700">{template.name}</h3>
-                <p className="text-xs text-slate-500">{template.preview}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm space-y-6"
-        >
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-800">Your Details</h2>
-            <Button variant="outline" size="sm">
-              <Edit2 className="h-4 w-4 mr-2" aria-hidden />
-              Edit template
-            </Button>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            {FORM_FIELDS.map((field) => (
-              <motion.div
-                key={field.label}
-                className="space-y-2 transition-colors"
-                whileHover={{ borderColor: "orange-400/50" }}
-              >
-                <label className="text-sm font-medium text-slate-700 block">
-                  {field.label}
-                </label>
-                {field.type === "textarea" ? (
-                  <Textarea
-                    placeholder={field.placeholder}
-                    rows={2}
-                    className="border-slate-200 focus:border-orange-500 focus:ring-orange-500"
-                  />
-                ) : (
-                  <Input
-                    placeholder={field.placeholder}
-                    type={field.type}
-                    className="border-slate-200 focus:border-orange-500 focus:ring-orange-500"
-                  />
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm text-center"
-      >
-        <h2 className="text-lg font-bold text-slate-800 mb-2">Preview & Export</h2>
-        <p className="text-slate-600 text-sm mb-6">
-          Fill in your details above to see a live preview.
-        </p>
-        <div className="flex gap-3 justify-center">
-          <Link href="#" className="px-4 py-2 border border-orange-400 text-orange-600 rounded-lg font-medium hover:bg-orange-50 transition-colors">
-            Preview PDF
-          </Link>
-          <Link href="#" className="px-4 py-2 bg-orange-600 text-white rounded-lg font-medium hover:bg-orange-700 transition-colors">
-            Download Resume
-          </Link>
-        </div>
-      </motion.div>
-    </main>
+    <Suspense
+      fallback={
+        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+          <div className="h-96 animate-pulse rounded-2xl bg-secondary/60" />
+        </main>
+      }
+    >
+      <BuilderWorkspace />
+    </Suspense>
   );
 }

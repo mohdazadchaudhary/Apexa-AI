@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Printer } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   AlertCircle,
@@ -12,15 +10,21 @@ import {
   Code2,
   FileText,
   Gauge,
+  History,
   Loader2,
+  Plus,
+  Printer,
+  RotateCcw,
   Sparkles,
   Target,
 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { buttonVariants } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Progress } from "@/lib/api/progress";
 import type { AnalysisReport } from "@/lib/report";
+import { cn } from "@/lib/utils";
 
 import { AnalysisReport as AnalysisReportView } from "./analysis-report";
 
@@ -110,133 +114,181 @@ export function AnalysisProgress({
 
   if (status === "completed" && report) {
     return (
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0 }}
-        aria-labelledby="result-title"
-        className="space-y-6"
-      >
-        <div className="flex items-start justify-between gap-2">
+      <section aria-labelledby="result-title" className="space-y-6">
+        <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <h1 id="result-title" className="text-2xl font-semibold tracking-tight">
-              Your report is ready
+            <div className="flex items-center gap-2">
+              <Badge variant="success">
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
+                Analysis Complete
+              </Badge>
+            </div>
+            <h1 id="result-title" className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              {report.roleTitle}
             </h1>
-            <p className="text-muted-foreground text-sm">Profile fit for {report.roleTitle}</p>
+            <p className="text-sm text-muted-foreground">
+              Deterministic profile score, skill breakdown, suggestions, and top-3 role matches.
+            </p>
           </div>
-          <div className="flex gap-2 no-print">
+          <div className="flex flex-wrap items-center gap-2.5 no-print">
+            <Link
+              href={`/improve?analysisId=${analysisId}`}
+              className={buttonVariants({ size: "sm" })}
+            >
+              <Sparkles className="h-4 w-4" aria-hidden />
+              Improve with AI
+            </Link>
             <Button
               variant="outline"
               size="sm"
               onClick={() => window.print()}
-              className="flex items-center gap-2"
             >
               <Printer className="h-4 w-4" aria-hidden />
-              Download PDF
+              Export PDF
             </Button>
+            <Link href="/history" className={buttonVariants({ variant: "outline", size: "sm" })}>
+              <History className="h-4 w-4" aria-hidden />
+              History
+            </Link>
             <Link href="/analyze" className={buttonVariants({ variant: "outline", size: "sm" })}>
+              <Plus className="h-4 w-4" aria-hidden />
               New analysis
             </Link>
           </div>
         </div>
+
         <AnalysisReportView report={report} />
-      </motion.section>
+      </section>
     );
   }
 
   if (status === "failed") {
     return (
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        aria-labelledby="failed-title"
-        className="space-y-4"
-      >
-        <h1 id="failed-title" className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
-          <AlertCircle className="h-6 w-6 text-red-600" aria-hidden />
-          Analysis failed
-        </h1>
-        <p className="text-sm" role="alert">
-          {error ?? "Something went wrong while analysing your resume."}
-        </p>
-        <Link href="/analyze" className={buttonVariants()}>
-          Try again
-        </Link>
-      </motion.section>
+      <Card aria-labelledby="failed-title" className="mx-auto max-w-xl border-red-200">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
+              <AlertCircle className="h-5 w-5" aria-hidden />
+            </span>
+            <div>
+              <CardTitle id="failed-title" className="text-lg">
+                Analysis failed
+              </CardTitle>
+              <p className="mt-1 text-sm text-muted-foreground">
+                We couldn&apos;t complete this resume analysis.
+              </p>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          >
+            {error ?? "Something went wrong while analysing your resume."}
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/analyze" className={buttonVariants()}>
+              <RotateCcw className="h-4 w-4" aria-hidden />
+              Try again
+            </Link>
+            <Link href="/history" className={buttonVariants({ variant: "outline" })}>
+              Back to history
+            </Link>
+          </div>
+        </CardContent>
+      </Card>
     );
   }
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      aria-labelledby="progress-title"
-      className="space-y-6"
-    >
-      <div className="space-y-1">
-        <h1 id="progress-title" className="text-2xl font-semibold tracking-tight">
-          Analysing your resume
-        </h1>
-        <p aria-live="polite" className="text-muted-foreground flex items-center gap-2 text-sm">
-          <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-          {progress.label}
-        </p>
-      </div>
+    <Card aria-labelledby="progress-title" className="mx-auto max-w-xl">
+      <CardHeader className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <Badge variant="default">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+            In progress
+          </Badge>
+          <span className="font-mono text-sm font-semibold tabular-nums text-foreground">
+            {percent}%
+          </span>
+        </div>
+        <div>
+          <CardTitle id="progress-title" className="text-xl">
+            Analysing your resume
+          </CardTitle>
+          <p aria-live="polite" className="mt-1 text-sm text-muted-foreground">
+            {progress.label}
+          </p>
+        </div>
+      </CardHeader>
 
-      <div
-        role="progressbar"
-        aria-valuenow={percent}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label="Analysis progress"
-        className="relative h-3 w-full overflow-hidden rounded-full bg-muted"
-      >
-        <motion.div
-          animate={{ width: `${percent}%` }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="bg-gradient-to-r from-primary to-amber-500 h-full transition-all"
-        />
-      </div>
-
-      <ol className="space-y-3">
-        {STAGES.map((stage, index) => {
-          const state = index < activeIndex ? "done" : index === activeIndex ? "active" : "pending";
-          return (
-            <motion.li
-              key={stage.label}
-              initial={{ opacity: 0.4, x: -10 }}
-              animate={{ opacity: state === "pending" ? 0.5 : 1, x: 0 }}
-              className="flex items-center gap-3 text-sm"
-            >
-              {state === "done" ? (
-                <CheckCircle2 className="h-5 w-5 text-green-600" aria-hidden />
-              ) : state === "active" ? (
-                <Loader2 className="text-foreground h-5 w-5 animate-spin" aria-hidden />
-              ) : (
-                <Circle className="text-muted-foreground h-5 w-5" aria-hidden />
-              )}
-              <span className={state === "pending" ? "text-muted-foreground" : ""}>
-                {stage.label}
-              </span>
-              <span className="sr-only">
-                {state === "done" ? "(done)" : state === "active" ? "(in progress)" : "(pending)"}
-              </span>
-            </motion.li>
-          );
-        })}
-      </ol>
-
-      {error && (
-        <motion.p
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          role="alert"
-          className="text-sm text-red-600"
+      <CardContent className="space-y-6">
+        <div
+          role="progressbar"
+          aria-valuenow={percent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Analysis progress"
+          className="h-2.5 w-full overflow-hidden rounded-full bg-secondary"
         >
-          {error}
-        </motion.p>
-      )}
-    </motion.section>
+          <div
+            className="h-full rounded-full bg-primary transition-all duration-500 ease-out"
+            style={{ width: `${percent}%` }}
+          />
+        </div>
+
+        <ol className="space-y-2.5">
+          {STAGES.map((stage, index) => {
+            const state =
+              index < activeIndex ? "done" : index === activeIndex ? "active" : "pending";
+            return (
+              <li
+                key={stage.label}
+                className={cn(
+                  "flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm transition-colors",
+                  state === "done"
+                    ? "border-emerald-200 bg-emerald-50/40 text-foreground"
+                    : state === "active"
+                      ? "border-primary/40 bg-accent/50 font-medium text-foreground"
+                      : "border-border bg-background/50 text-muted-foreground"
+                )}
+              >
+                <div className="flex items-center gap-3">
+                  {state === "done" ? (
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden />
+                  ) : state === "active" ? (
+                    <Loader2 className="h-4 w-4 animate-spin text-primary shrink-0" aria-hidden />
+                  ) : (
+                    <Circle className="h-4 w-4 text-muted-foreground/50 shrink-0" aria-hidden />
+                  )}
+                  <span>{stage.label}</span>
+                </div>
+                <stage.Icon
+                  className={cn(
+                    "h-4 w-4 shrink-0",
+                    state === "active" ? "text-primary" : "text-muted-foreground/60"
+                  )}
+                  aria-hidden
+                />
+                <span className="sr-only">
+                  {state === "done" ? "(done)" : state === "active" ? "(in progress)" : "(pending)"}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+
+        {error && (
+          <div
+            role="alert"
+            className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden />
+            <span>{error}</span>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }

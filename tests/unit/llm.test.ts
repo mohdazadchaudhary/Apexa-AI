@@ -55,6 +55,20 @@ describe("GeminiProvider", () => {
     });
   });
 
+  it("retries and falls back to secondary model on 503", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("overloaded", { status: 503 }))
+      .mockResolvedValueOnce(new Response("overloaded", { status: 503 }))
+      .mockResolvedValueOnce(geminiReply('{"recovered":true}'));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(new GeminiProvider("key", "gemini-3.5-flash-lite").completeJson(args)).resolves.toBe(
+      '{"recovered":true}'
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
   it("maps abort timeouts to LLM_TIMEOUT", async () => {
     const timeout = Object.assign(new Error("timed out"), { name: "TimeoutError" });
     vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(timeout)));
