@@ -102,4 +102,4 @@ Priority: **M** Must, **S** Should, **C** Could.
 | NFR-MNT-01..03 | Config separate from code, LLM adapter, unit tests on scoring |
 
 ## Out of scope
-Job applications, job portal integration, LinkedIn scraping, native mobile apps, non-English resumes, handwriting OCR.
+Job applications, job portal integration, LinkedIn scraping, native mobile apps, non-English resumes, handwriting OCR. (Future scope: the AI job search framework - see the backlog in `tasks/TASKS.md`.)

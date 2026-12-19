@@ -178,3 +178,6 @@ Keep 15% of time free. If behind, cut in this order: C12 export, C7 platforms, h
 
 ## Backlog (not in MVP)
 OCR for scanned PDFs, live job posting ingestion, resume rewrite export to DOCX, more roles, multi-language resumes.
+
+### Post-MVP: AI job search framework
+After the MVP is complete, adopt the workflow from [ai-job-search-dev/ai-job-search](https://github.com/ai-job-search-dev/ai-job-search) (MIT): profile setup, job scraping and ranking, tailored CV + cover letter drafting with an ATS parseability check, interview prep and outcome tracking. It is built for Claude Code; we will run it through the opencode agent (SubQ) instead - the skill files are read and executed by the agent, so the slash-command layer is re-created as our own commands/workflows.
