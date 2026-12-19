@@ -5,7 +5,7 @@ const eslintConfig = [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: [".next/**", "node_modules/**", "coverage/**", "next-env.d.ts", ".agents/**"],
+    ignores: [".next/**", "node_modules/**", "coverage/**", "next-env.d.ts", ".agents/**", "design-lab/**"],
   },
 ];
 

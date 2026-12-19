@@ -20,6 +20,21 @@ export class GitHubError extends Error {
 
 const GITHUB_API = "https://api.github.com";
 
+const GITHUB_USERNAME = /^[A-Za-z0-9-]+$/;
+
+/** Accept "mohdazadchaudhary", "@mohdazadchaudhary" or a full profile URL. */
+export function normaliseGitHubUsername(input: string): string {
+  const trimmed = input.trim().replace(/\/+$/, "");
+  const fromUrl = /(?:https?:\/\/)?(?:www\.)?github\.com\/([A-Za-z0-9-]+)/i.exec(trimmed);
+  const name = fromUrl ? fromUrl[1] : trimmed.replace(/^@/, "");
+  return name ?? "";
+}
+
+export function isValidGitHubUsername(input: string): boolean {
+  const name = normaliseGitHubUsername(input);
+  return name.length > 0 && GITHUB_USERNAME.test(name);
+}
+
 async function fetchWithTimeout(
   url: string,
   { headers, timeoutMs }: { headers: Record<string, string>; timeoutMs: number }
@@ -39,12 +54,17 @@ async function fetchWithTimeout(
  * so the analysis can continue without platform data.
  */
 export async function getGitHubMetrics(
-  username: string,
+  rawUsername: string,
   options: { token?: string; timeoutMs?: number } = {}
 ): Promise<GitHubMetrics | { error: string }> {
   const { token, timeoutMs = 10_000 } = options;
   const headers: Record<string, string> = { Accept: "application/vnd.github+json" };
   if (token) headers.Authorization = `token ${token}`;
+
+  const username = normaliseGitHubUsername(rawUsername);
+  if (!isValidGitHubUsername(username)) {
+    return { error: "invalid username" };
+  }
 
   // 1. User profile: public repo count.
   const userRes = await fetchWithTimeout(`${GITHUB_API}/users/${encodeURIComponent(username)}`, {

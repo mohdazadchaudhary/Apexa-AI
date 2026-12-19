@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Role } from "@/lib/config/schemas";
 import { scorePlatform } from "@/lib/score/platform";
 import { countRelevantRepos } from "@/lib/platform";
+import { isValidGitHubUsername, normaliseGitHubUsername } from "@/lib/platform/client";
 
 const role: Role = {
   id: "android-dev",
@@ -16,6 +17,21 @@ const role: Role = {
   typical_hours: "fixed",
   workload: "balanced",
 };
+
+describe("normaliseGitHubUsername", () => {
+  it("accepts a plain username, an @handle and a profile URL", () => {
+    expect(normaliseGitHubUsername("mohdazadchaudhary")).toBe("mohdazadchaudhary");
+    expect(normaliseGitHubUsername("@mohdazadchaudhary")).toBe("mohdazadchaudhary");
+    expect(normaliseGitHubUsername("https://github.com/mohdazadchaudhary")).toBe("mohdazadchaudhary");
+    expect(normaliseGitHubUsername("github.com/mohdazadchaudhary/")).toBe("mohdazadchaudhary");
+  });
+
+  it("rejects empty or invalid input", () => {
+    expect(isValidGitHubUsername("")).toBe(false);
+    expect(isValidGitHubUsername("not a username!")).toBe(false);
+    expect(isValidGitHubUsername("https://github.com/mohdazadchaudhary")).toBe(true);
+  });
+});
 
 describe("countRelevantRepos", () => {
   it("sums repos in role languages", () => {
