@@ -47,11 +47,11 @@ Acceptance: user A cannot read user B's row (test AC-09); sign in/out works.
 
 ## C2 Role knowledge base and config (S)
 Goal: editable, validated configuration.
-- [ ] T2.1 Zod schemas for Role, Weights, Synonyms
-- [ ] T2.2 `roles.json` with 8 to 10 roles from `docs/11-ROLE-KB.md` (verify values against real job postings)
-- [ ] T2.3 `weights.json`, `synonyms.json`, tier list for college score
-- [ ] T2.4 Config loader that validates at startup (weights sum to 1, min skills/keywords per role)
-- [ ] T2.5 `GET /api/roles`
+- [x] T2.1 Zod schemas for Role, Weights, Synonyms
+- [x] T2.2 `roles.json` with 8 to 10 roles from `docs/11-ROLE-KB.md` (verify values against real job postings)
+- [x] T2.3 `weights.json`, `synonyms.json`, tier list for college score
+- [x] T2.4 Config loader that validates at startup (weights sum to 1, min skills/keywords per role)
+- [x] T2.5 `GET /api/roles`
 Acceptance: invalid config fails fast with a clear message; roles endpoint returns id + title.
 
 ## C3 Upload and text extraction (M)

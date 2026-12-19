@@ -6,7 +6,7 @@ Updated by every agent at the end of each stage.
 |---|---|---|---|---|---|---|
 | C0 | Project setup | 7 | Accepted | Agent | chunk/C0-setup | Next.js 16 + Tailwind 4 + Vitest + ESLint 9 + CI |
 | C1 | Auth and data layer | 7 | Accepted | Agent | Azad | AC-09 verified by RLS integration test; login-form manual check pending |
-| C2 | Role KB and config | | Not started | | | |
+| C2 | Role KB and config | 7 | Accepted | Agent | Azad | 10 roles, Zod-validated at startup, /api/roles |
 | C3 | Upload and extraction | | Not started | | | |
 | C4 | Redaction, LLM, parsing | | Not started | | | |
 | C5 | Scoring engine | | Not started | | | |

@@ -1,0 +1,7 @@
+{
+  "tiers": [
+    { "score": 100, "colleges": ["IIT Bombay", "IIT Delhi", "IIT Madras", "IIT Kanpur"] },
+    { "score": 80, "colleges": ["BITS Pilani", "VJTI", "COEP", "DJ Sanghvi", "SPIT"] }
+  ],
+  "defaultScore": 50
+}

@@ -1,0 +1,14 @@
+{
+  "JavaScript": ["js", "java script", "ecmascript"],
+  "TypeScript": ["ts"],
+  "React": ["reactjs", "react.js"],
+  "Node.js": ["node", "nodejs"],
+  "Next.js": ["nextjs", "next js"],
+  "Tailwind": ["tailwindcss", "tailwind css"],
+  "Kotlin": ["kt"],
+  "Machine Learning": ["ml"],
+  "PostgreSQL": ["postgres", "psql"],
+  "Spring Boot": ["springboot"],
+  "GitHub Actions": ["gh actions"],
+  "Docker": ["containerization"]
+}
