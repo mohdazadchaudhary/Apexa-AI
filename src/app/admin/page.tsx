@@ -46,7 +46,22 @@ export default function AdminOverviewPage() {
     );
   }
 
-  if (!data) return <p className="text-sm text-muted-foreground">Loading...</p>;
+  if (!data) {
+    return (
+      <div className="space-y-6" aria-busy="true" aria-label="Loading dashboard">
+        <h1 className="text-xl font-semibold tracking-tight">Overview</h1>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[0, 1, 2, 3].map((index) => (
+            <div
+              key={index}
+              className="h-24 animate-pulse rounded-xl border border-border bg-secondary/60"
+            />
+          ))}
+        </div>
+        <div className="h-48 animate-pulse rounded-xl border border-border bg-secondary/60" />
+      </div>
+    );
+  }
 
   const cards = [
     { label: "Registered users", value: data.users, Icon: Users },

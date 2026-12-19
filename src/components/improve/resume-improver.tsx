@@ -29,6 +29,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Textarea } from "@/components/ui/textarea";
 import type { ImprovedResumeSections, ResumeImproveOutput } from "@/lib/improve/schema";
 import { cn } from "@/lib/utils";
@@ -851,9 +852,12 @@ export function ResumeImprover({
               <div className="mt-5 space-y-5 text-sm text-slate-800">
                 {editableResume.summary && (
                   <section>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
-                      Professional Summary
-                    </h4>
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
+                        Professional Summary
+                      </h4>
+                      <CopyButton value={editableResume.summary} label="Copy summary" />
+                    </div>
                     <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-700">
                       {editableResume.summary}
                     </p>
@@ -862,9 +866,12 @@ export function ResumeImprover({
 
                 {editableResume.skills && (
                   <section>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
-                      Technical Skills
-                    </h4>
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
+                        Technical Skills
+                      </h4>
+                      <CopyButton value={editableResume.skills} label="Copy skills" />
+                    </div>
                     <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-700">
                       {editableResume.skills}
                     </p>
@@ -873,9 +880,12 @@ export function ResumeImprover({
 
                 {editableResume.experience && (
                   <section>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
-                      Work Experience
-                    </h4>
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
+                        Work Experience
+                      </h4>
+                      <CopyButton value={editableResume.experience} label="Copy experience" />
+                    </div>
                     <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-700">
                       {editableResume.experience}
                     </p>
