@@ -1,0 +1,122 @@
+[
+  {
+    "id": "frontend-dev",
+    "title": "Frontend Developer",
+    "must_skills": ["HTML", "CSS", "JavaScript", "React", "Git"],
+    "good_skills": ["TypeScript", "Next.js", "Tailwind", "Testing"],
+    "keywords": ["responsive design", "component", "accessibility", "REST API", "state management"],
+    "languages": ["TypeScript", "JavaScript", "CSS", "HTML"],
+    "salary_lpa": [4, 10],
+    "work_mode": ["onsite", "hybrid", "remote"],
+    "typical_hours": "flexible",
+    "workload": "balanced"
+  },
+  {
+    "id": "backend-dev",
+    "title": "Backend Developer",
+    "must_skills": ["Java or Node.js", "SQL", "REST", "Git"],
+    "good_skills": ["Spring Boot", "Docker", "Redis", "Kafka"],
+    "keywords": ["API design", "database", "microservices", "authentication", "caching"],
+    "languages": ["Java", "JavaScript", "TypeScript", "SQL", "Go", "Python"],
+    "salary_lpa": [5, 14],
+    "work_mode": ["onsite", "hybrid"],
+    "typical_hours": "fixed",
+    "workload": "balanced"
+  },
+  {
+    "id": "fullstack-dev",
+    "title": "Full-Stack Developer",
+    "must_skills": ["JavaScript", "React", "Node.js", "SQL", "REST"],
+    "good_skills": ["TypeScript", "Docker", "CI/CD"],
+    "keywords": ["full stack", "deployment", "database design", "API", "Git"],
+    "languages": ["TypeScript", "JavaScript", "SQL", "HTML", "CSS"],
+    "salary_lpa": [5, 15],
+    "work_mode": ["hybrid", "remote"],
+    "typical_hours": "flexible",
+    "workload": "balanced"
+  },
+  {
+    "id": "android-dev",
+    "title": "Android Developer",
+    "must_skills": ["Kotlin", "Android SDK", "Jetpack Compose", "Git"],
+    "good_skills": ["Room", "Retrofit", "MVVM", "Coroutines"],
+    "keywords": ["Material Design", "Play Store", "REST", "architecture", "mobile"],
+    "languages": ["Kotlin", "Java"],
+    "salary_lpa": [4, 12],
+    "work_mode": ["onsite", "hybrid"],
+    "typical_hours": "fixed",
+    "workload": "balanced"
+  },
+  {
+    "id": "flutter-dev",
+    "title": "Flutter Developer",
+    "must_skills": ["Dart", "Flutter", "REST", "Git"],
+    "good_skills": ["Firebase", "State management"],
+    "keywords": ["cross-platform", "widget", "Play Store", "iOS", "mobile"],
+    "languages": ["Dart"],
+    "salary_lpa": [4, 10],
+    "work_mode": ["remote", "hybrid"],
+    "typical_hours": "flexible",
+    "workload": "balanced"
+  },
+  {
+    "id": "data-analyst",
+    "title": "Data Analyst",
+    "must_skills": ["SQL", "Excel", "Python", "Statistics"],
+    "good_skills": ["Power BI", "Tableau", "Pandas"],
+    "keywords": ["dashboard", "data cleaning", "visualization", "reporting", "insights"],
+    "languages": ["Python", "SQL", "R"],
+    "salary_lpa": [4, 9],
+    "work_mode": ["hybrid", "onsite"],
+    "typical_hours": "fixed",
+    "workload": "relaxed"
+  },
+  {
+    "id": "ml-engineer",
+    "title": "ML Engineer",
+    "must_skills": ["Python", "Machine Learning", "NumPy", "Pandas"],
+    "good_skills": ["PyTorch", "TensorFlow", "MLOps"],
+    "keywords": ["model", "training", "evaluation", "deployment", "data pipeline"],
+    "languages": ["Python"],
+    "salary_lpa": [6, 18],
+    "work_mode": ["hybrid", "remote"],
+    "typical_hours": "flexible",
+    "workload": "intense"
+  },
+  {
+    "id": "devops-engineer",
+    "title": "DevOps Engineer",
+    "must_skills": ["Linux", "Docker", "CI/CD", "Git"],
+    "good_skills": ["Kubernetes", "Terraform", "AWS"],
+    "keywords": ["automation", "monitoring", "cloud", "shell scripting", "infrastructure"],
+    "languages": ["Shell", "Python", "Go", "YAML"],
+    "salary_lpa": [6, 16],
+    "work_mode": ["remote", "hybrid"],
+    "typical_hours": "shift",
+    "workload": "intense"
+  },
+  {
+    "id": "ui-ux-designer",
+    "title": "UI/UX Designer",
+    "must_skills": ["Figma", "Wireframing", "User Research"],
+    "good_skills": ["Prototyping", "Design Systems"],
+    "keywords": ["usability", "interaction design", "accessibility", "user flows", "visual design"],
+    "languages": [],
+    "salary_lpa": [4, 10],
+    "work_mode": ["remote", "hybrid"],
+    "typical_hours": "flexible",
+    "workload": "balanced"
+  },
+  {
+    "id": "qa-engineer",
+    "title": "QA / Test Engineer",
+    "must_skills": ["Testing", "Selenium or Playwright", "SQL"],
+    "good_skills": ["API testing", "CI/CD"],
+    "keywords": ["test cases", "regression", "bug reporting", "automation", "quality assurance"],
+    "languages": ["Java", "JavaScript", "Python"],
+    "salary_lpa": [4, 9],
+    "work_mode": ["onsite", "hybrid"],
+    "typical_hours": "fixed",
+    "workload": "balanced"
+  }
+]
