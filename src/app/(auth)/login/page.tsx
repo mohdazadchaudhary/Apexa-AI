@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 import { resendConfirmation, signIn, signInWithGoogle, signUp } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,11 @@ export default async function LoginPage({
 
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
-      <div className="w-full max-w-sm space-y-6 rounded-lg border p-6 shadow-sm">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="w-full max-w-sm space-y-6 rounded-lg border p-6 shadow-sm"
+      >
         <div className="space-y-1 text-center">
           <Link href="/" className="text-2xl font-semibold tracking-tight">
             Apexa
@@ -43,17 +48,32 @@ export default async function LoginPage({
         </div>
 
         {error && (
-          <p role="alert" className="text-sm text-red-600">
+          <motion.p
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            role="alert"
+            className="text-sm text-red-600"
+          >
             {error}
-          </p>
+          </motion.p>
         )}
         {message && (
-          <p role="status" className="text-sm text-green-700">
+          <motion.p
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            role="status"
+            className="text-sm text-green-700"
+          >
             {message}
-          </p>
+          </motion.p>
         )}
 
-        <form className="space-y-4">
+        <motion.form
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="space-y-4"
+          noValidate
+        >
           {next && <input type="hidden" name="next" value={next} />}
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
@@ -90,7 +110,7 @@ export default async function LoginPage({
               Resend confirmation email
             </Button>
           )}
-        </form>
+        </motion.form>
 
         {googleEnabled && (
           <>
@@ -110,7 +130,7 @@ export default async function LoginPage({
             </form>
           </>
         )}
-      </div>
+      </motion.div>
     </main>
   );
 }
