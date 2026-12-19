@@ -17,8 +17,22 @@ export async function signIn(formData: FormData) {
   const supabase = await createClient();
 
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) redirect(`/login?error=${encodeURIComponent(error.message)}`);
+  if (error) {
+    const hint = /confirm/i.test(error.message)
+      ? " - check your inbox, or resend the confirmation email below."
+      : "";
+    redirect(`/login?error=${encodeURIComponent(error.message + hint)}`);
+  }
   redirect(nextPath(formData));
+}
+
+export async function resendConfirmation(formData: FormData) {
+  const email = String(formData.get("email") ?? "");
+  const supabase = await createClient();
+
+  const { error } = await supabase.auth.resend({ type: "signup", email });
+  if (error) redirect(`/login?error=${encodeURIComponent(error.message)}`);
+  redirect(`/login?message=${encodeURIComponent("Confirmation email sent - check your inbox.")}`);
 }
 
 export async function signUp(formData: FormData) {
