@@ -6,7 +6,7 @@ export interface GitHubPlatformData {
   languages: Record<string, number>;
   stars: number;
   recentCommits90d: number;
-  relevantRepos: number;
+  relevantRepos?: number;
   readmeRatio: number;
   error?: string;
 }

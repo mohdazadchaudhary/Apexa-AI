@@ -13,7 +13,7 @@ Updated by every agent at the end of each stage.
 | C6 | Role matching + preferences | 7 | Accepted | Agent | Azad | Ranking 0.8/0.2, must-have exclusion, closest-role fallback; AC-04, AC-05, IT-06 tested |
 | C8 | Suggestions | 7 | Accepted | Agent | Azad | Zod caps, retry, grounded-rewrite guard, IT-08 tested |
 | C9 | Orchestration and API | 7 | Accepted | Agent | Azad | 5 routes, step-chained pipeline, rate limit, error mapping; IT-01/05/09 verified live |
-| C7 | GitHub enrichment | | Not started | | | |
+| C7 | GitHub enrichment | 7 | Accepted | Agent | Azad | GitHub REST client, platform scorer, enrich step in pipeline; optional stage never fails analysis |
 | C10 | UI form + progress | 7 | Accepted | Agent | Azad | Protected (app) layout, full form, 2 s polling stepper |
 | C11 | UI report + charts | 7 | Accepted | Agent | Azad | Gauge, radar, donut, keyword bars, top roles, suggestions; data tables for a11y |
 | C12 | Hardening, history, export | | Not started | | | |

@@ -124,11 +124,11 @@ Acceptance: AC-01; completes with LLM mocked; optional stage failure does not fa
 
 ## C7 Platform enrichment: GitHub (M)
 Goal: real-activity evidence. (FR-PLT)
-- [ ] T7.1 GitHub client with token, timeouts, rate-limit handling
-- [ ] T7.2 Metrics: repos, languages, stars, commits in 90 days, README ratio, role-relevant repos
-- [ ] T7.3 Platform scorer per `docs/05-SCORING.md`
-- [ ] T7.4 Pasted LinkedIn text merged through the parser (dedupe)
-- [ ] T7.5 Tests with recorded responses (IT-03, IT-04)
+- [x] T7.1 GitHub client with token, timeouts, rate-limit handling
+- [x] T7.2 Metrics: repos, languages, stars, commits in 90 days, README ratio, role-relevant repos
+- [x] T7.3 Platform scorer per `docs/05-SCORING.md`
+- [x] T7.4 Pasted LinkedIn text merged through the parser (dedupe)
+- [x] T7.5 Tests with recorded responses (IT-03, IT-04)
 Acceptance: missing/404/rate-limited profile skips platform and completes with a notice.
 
 ## C10 UI: form and progress (M)
