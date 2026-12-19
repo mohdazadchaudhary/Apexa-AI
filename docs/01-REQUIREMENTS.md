@@ -30,6 +30,7 @@ Priority: **M** Must, **S** Should, **C** Could.
 | FR-EXT-01 | Extract text from text-based PDF/DOCX | M |
 | FR-EXT-02 | Normalise whitespace and bullets | M |
 | FR-EXT-03 | Under 200 characters extracted: tell user the file may be scanned | M |
+| FR-EXT-04 | Scan detected: OCR fallback via the multimodal LLM, then continue the pipeline | S |
 | FR-PAR-01 | Redact name, email, phone before external LLM call | M |
 | FR-PAR-02 | Produce structured resume JSON (see 03-DATA-MODEL) | M |
 | FR-PAR-03 | Validate parser output with Zod | M |
@@ -63,6 +64,7 @@ Priority: **M** Must, **S** Should, **C** Could.
 | FR-SUG-03 | Rewritten bullets using only facts in the resume | M |
 | FR-SUG-04 | Skill gaps with reasons | S |
 | FR-SUG-06 | Validate suggestions against schema | M |
+| FR-SUG-07 | Tailored resume variant for the target role: rewritten bullets and summary, exportable from the report | S |
 
 ### Matching
 | ID | Requirement | P |
@@ -98,4 +100,4 @@ Priority: **M** Must, **S** Should, **C** Could.
 | NFR-MNT-01..03 | Config separate from code, LLM adapter, unit tests on scoring |
 
 ## Out of scope
-Job applications, job portal integration, LinkedIn scraping, native mobile apps, non-English resumes, OCR (stretch).
+Job applications, job portal integration, LinkedIn scraping, native mobile apps, non-English resumes, handwriting OCR.
