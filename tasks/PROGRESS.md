@@ -36,7 +36,7 @@ Status values: Not started, In progress, In review, In testing, Accepted, Blocke
 4. Keep or drop college score
 
 ## Backlog
-(add ideas here; do not expand the current chunk)
+- [ ] Post-MVP: AI job search framework - scrape/rank/apply/interview/outcome workflow adapted from `ai-job-search-dev/ai-job-search` (MIT), run via the opencode agent instead of Claude Code.
 
 ## Bugs
 | # | Chunk | Description | Severity | Status |
