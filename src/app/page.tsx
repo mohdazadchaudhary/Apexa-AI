@@ -3,7 +3,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Code2,
-  FileText,
   Gauge,
   Lock,
   ShieldCheck,
@@ -12,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { AppFooter } from "@/components/layout/app-footer";
+import { Logo } from "@/components/layout/logo";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -84,12 +84,7 @@ export default function Home() {
     <div className="flex min-h-screen flex-col bg-background">
       <header className="sticky top-0 z-40 border-b border-border bg-card shadow-[var(--surface-shadow)]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5 font-bold tracking-tight text-foreground">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
-              <FileText className="h-4 w-4" aria-hidden />
-            </span>
-            <span className="text-lg">Apexa</span>
-          </Link>
+          <Logo />
 
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted-foreground">
             <Link href="#features" className="hover:text-foreground transition-colors">

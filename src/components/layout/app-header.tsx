@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronDown,
-  FileText,
   History,
   LogOut,
   Menu,
@@ -18,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { signOut } from "@/app/actions/auth";
+import { Logo } from "@/components/layout/logo";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
@@ -77,15 +77,7 @@ export function AppHeader({ userEmail, isAdmin = false }: AppHeaderProps) {
     <header className="no-print sticky top-0 z-40 border-b border-border bg-card shadow-[var(--surface-shadow)]">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-8">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 font-bold tracking-tight text-foreground hover:opacity-90 transition-opacity"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
-              <FileText className="h-4 w-4" aria-hidden />
-            </span>
-            <span className="text-lg">Apexa</span>
-          </Link>
+          <Logo />
 
           <nav aria-label="Main" className="hidden xl:flex items-center gap-1">
             {NAV_LINKS.map((link) => {
