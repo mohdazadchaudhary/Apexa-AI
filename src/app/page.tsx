@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -104,13 +105,38 @@ const FAQ = [
   },
 ] as const;
 
-export default async function Home() {
+/**
+ * Auth-aware header control, streamed separately: the rest of the landing
+ * page must never wait on the Supabase session check (it blocked LCP).
+ */
+async function HeaderAccount() {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const displayName = user?.email?.split("@")[0] ?? "Account";
+  if (!user) {
+    return (
+      <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+        Sign in
+      </Link>
+    );
+  }
+  const displayName = user.email?.split("@")[0] ?? "Account";
+  return (
+    <Link
+      href="/profile"
+      className={buttonVariants({ variant: "ghost", size: "sm" })}
+      aria-label={`Profile of ${displayName}`}
+    >
+      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-[10px] font-semibold text-primary">
+        {displayName.charAt(0).toUpperCase()}
+      </span>
+      <span className="hidden sm:inline">{displayName}</span>
+    </Link>
+  );
+}
 
+export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <header className="sticky top-0 z-40 border-b border-border bg-card/85 backdrop-blur-md">
@@ -137,22 +163,15 @@ export default async function Home() {
 
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
-            {user ? (
-              <Link
-                href="/profile"
-                className={buttonVariants({ variant: "ghost", size: "sm" })}
-                aria-label={`Profile of ${displayName}`}
-              >
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-[10px] font-semibold text-primary">
-                  {displayName.charAt(0).toUpperCase()}
-                </span>
-                <span className="hidden sm:inline">{displayName}</span>
-              </Link>
-            ) : (
-              <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>
-                Sign in
-              </Link>
-            )}
+            <Suspense
+              fallback={
+                <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+                  Sign in
+                </Link>
+              }
+            >
+              <HeaderAccount />
+            </Suspense>
             <Link href="/analyze" className={buttonVariants({ size: "sm" })}>
               Analyze resume
               <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -171,10 +190,11 @@ export default async function Home() {
           />
           <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-20 sm:px-6 sm:pt-28 lg:pb-20">
             <div className="mx-auto max-w-4xl space-y-7 text-center">
-              <Reveal className="space-y-7">
+              {/* The hero is the LCP candidate: it must paint on first HTML, so no opacity-0 motion wrapper here. */}
+              <div className="space-y-7">
                 <Badge variant="default" className="px-3 py-1">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden />
-                  AI-powered resume analysis
+                  From claim to proof
                 </Badge>
 
                 <h1 className="text-5xl font-semibold leading-[0.98] tracking-tight text-foreground sm:text-6xl lg:text-8xl">
@@ -212,7 +232,7 @@ export default async function Home() {
                     Exportable visual report
                   </span>
                 </div>
-              </Reveal>
+              </div>
             </div>
 
             {/* Hero Preview Card */}
