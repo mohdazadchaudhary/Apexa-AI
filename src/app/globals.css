@@ -50,8 +50,8 @@
   --motion-distance-small: 6px;
   --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-ease-linear: linear;
-  --hero-glow: rgb(167 139 250 / 16%);
-  --background: #130b0e;
+  --hero-glow: rgb(167 139 250 / 26%);
+  --background: #170d11;
   --foreground: #fdf7f5;
   --card: #1c1216;
   --card-foreground: #fdf7f5;
