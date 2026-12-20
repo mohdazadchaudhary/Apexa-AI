@@ -27,6 +27,8 @@ Updated by every agent at the end of each stage.
 | C20   | Mobile responsiveness           | 7           | In review   | Agent | Azad           | All routes measured at 320/375/768/1440 - zero horizontal overflow; builder Edit/Preview tabs below lg, footer tap targets, Escape closes mobile nav; docs/APEXA_MOBILE_RESPONSIVENESS.md. |
 | C21   | Judge project report            | 7           | In review   | Agent | Azad           | PS-08 report in Azad-report style with PS-08 mapping, judging-criteria table, demo script, test reports: docs/APEXA-PROJECT-REPORT.md + .pdf. |
 
+| C22   | Performance optimization pass   | 7           | In review   | Agent | Azad           | LCP path: hero no longer inside an opacity-0 motion wrapper and the landing auth chip streams in Suspense (LCP = H1 at 672 ms local, CLS 0). Bundle: report charts lazy-loaded, `/analyses/[id]` first-load JS 1,230,696 → 719,502 bytes. Fonts 7 → 4 files (2 weights per family). Auth: one session check per request via React cache; proxy skips Supabase entirely for cookie-less visitors. Pipeline: extracted resume text cached, so steps no longer re-download/re-parse/re-OCR the same file. History is server-rendered (no client fetch waterfall). Indexes migration 0004. Lint, typecheck, build and 181 tests pass. |
+
 Quality gate at C21: 181/181 tests across 22 files, lint clean, typecheck clean, production build succeeds.
 
 Status values: Not started, In progress, In review, In testing, Accepted, Blocked.
