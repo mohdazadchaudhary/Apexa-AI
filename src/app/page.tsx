@@ -19,7 +19,7 @@ import { TiltCard } from "@/components/motion/tilt-card";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/auth";
 import { cn } from "@/lib/utils";
 
 const FEATURES = [
@@ -110,10 +110,7 @@ const FAQ = [
  * page must never wait on the Supabase session check (it blocked LCP).
  */
 async function HeaderAccount() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { user } = await getCurrentUser();
   if (!user) {
     return (
       <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>

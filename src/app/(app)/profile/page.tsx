@@ -17,31 +17,26 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getRole } from "@/lib/config";
+import { getCurrentUser } from "@/lib/supabase/auth";
 import { listAnalyses } from "@/lib/supabase/repositories/analyses";
 import { getProfile } from "@/lib/supabase/repositories/platform";
-import { createClient } from "@/lib/supabase/server";
 import type { ProfileRow } from "@/lib/supabase/types";
 
 export default async function ProfilePage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getCurrentUser();
 
   if (!user) redirect("/login");
 
-  const rows = await listAnalyses(supabase, user.id);
+  // The two reads are independent: run them together instead of paying two round trips.
+  const [rows, profileResult] = await Promise.all([
+    listAnalyses(supabase, user.id),
+    // Profiles table may not be migrated yet - fall back to the email name.
+    getProfile(supabase, user.id).catch<ProfileRow | null>(() => null),
+  ]);
+  const profile = profileResult;
   const completedScores = rows
     .map((row) => (row.scores as { profileFit?: number } | null)?.profileFit)
     .filter((score): score is number => typeof score === "number");
-
-  // Profiles table may not be migrated yet - fall back to the email name.
-  let profile: ProfileRow | null = null;
-  try {
-    profile = await getProfile(supabase, user.id);
-  } catch {
-    profile = null;
-  }
 
   const averageScore =
     completedScores.length > 0

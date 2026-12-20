@@ -3,8 +3,8 @@ import { Sparkles } from "lucide-react";
 import { ResumeImprover, type InitialAnalysisContext } from "@/components/improve/resume-improver";
 import { Badge } from "@/components/ui/badge";
 import { config, getRole } from "@/lib/config";
+import { getCurrentUser } from "@/lib/supabase/auth";
 import { getAnalysis } from "@/lib/supabase/repositories/analyses";
-import { createClient } from "@/lib/supabase/server";
 
 export default async function ImprovePage({
   searchParams,
@@ -16,10 +16,7 @@ export default async function ImprovePage({
 
   let initialAnalysis: InitialAnalysisContext | null = null;
   if (analysisId) {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const { supabase, user } = await getCurrentUser();
     if (user) {
       const row = await getAnalysis(supabase, analysisId, user.id);
       if (row && row.resume_path) {

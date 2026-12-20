@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { LoginForm } from "@/components/auth/login-form";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/auth";
 
 async function isGoogleEnabled(): Promise<boolean> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -28,10 +28,7 @@ export default async function LoginPage({
   const { error, message, next } = await searchParams;
 
   // Already signed in? Skip the form and go straight to the profile.
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { user } = await getCurrentUser();
   if (user) {
     redirect(next && next.startsWith("/") && !next.startsWith("//") ? next : "/profile");
   }

@@ -4,12 +4,12 @@ import { AnalysisProgress } from "@/components/report/analysis-progress";
 import { progressFor } from "@/lib/api/progress";
 import { buildReport } from "@/lib/report";
 import { getAnalysis } from "@/lib/supabase/repositories/analyses";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/auth";
 
 export default async function AnalysisPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const supabase = await createClient();
-  const row = await getAnalysis(supabase, id, (await supabase.auth.getUser()).data.user?.id ?? "");
+  const { supabase, user } = await getCurrentUser();
+  const row = await getAnalysis(supabase, id, user?.id ?? "");
 
   if (!row) notFound();
 
