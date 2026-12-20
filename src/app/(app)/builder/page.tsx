@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useDeferredValue, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import { Download, FileSearch, FileText, Printer } from "lucide-react";
@@ -58,6 +58,8 @@ function BuilderWorkspace() {
 
   const targetRole = config.roles.find((role) => role.id === targetRoleId) ?? config.roles[0]!;
   const suggestedTemplate = suggestTemplate(resume);
+  // Typing updates the editor immediately; the heavy preview renders at lower priority.
+  const deferredResume = useDeferredValue(resume);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -482,7 +484,7 @@ function BuilderWorkspace() {
           aria-label="Resume preview"
         >
           <AtsResumePreview
-            resume={resume}
+            resume={deferredResume}
             templateId={templateId}
             style={resumeStyle}
             paperSize={paperSize}
