@@ -83,8 +83,8 @@
 
 .light {
   color-scheme: light;
-  --hero-glow: rgb(249 160 63 / 10%);
-  --background: #fdfbf8;
+  --hero-glow: rgb(249 160 63 / 18%);
+  --background: #f8f1e7;
   --foreground: #1c1218;
   --card: #ffffff;
   --card-foreground: #1c1218;
@@ -93,9 +93,9 @@
   --primary: #7c3aed;
   --primary-hover: #6d28d9;
   --primary-foreground: #ffffff;
-  --secondary: #f6f0ea;
+  --secondary: #f1e7da;
   --secondary-foreground: #1c1218;
-  --muted: #f6f0ea;
+  --muted: #f1e7da;
   --muted-foreground: #5d524b;
   --accent: #f3ebff;
   --accent-foreground: #6d28d9;
@@ -104,8 +104,8 @@
   --success: #059669;
   --warning: #d97706;
   --info: #2563eb;
-  --border: #e3d9cf;
-  --input: #e3d9cf;
+  --border: #ddd0c1;
+  --input: #ddd0c1;
   --ring: #7c3aed;
   --surface-shadow: 0 1px 2px rgb(24 24 27 / 4%);
 }
