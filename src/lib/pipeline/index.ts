@@ -72,17 +72,30 @@ export function nextStep(row: AnalysisRow): PipelineStep | "done" {
   return "done";
 }
 
-/** Download the stored resume and turn it into text, OCR-ing scans through the LLM. */
+/** Extraction is a pure function of the stored file; keep it across pipeline steps. */
+const EXTRACT_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+/**
+ * Download the stored resume and turn it into text, OCR-ing scans through the
+ * LLM. The result is cached durably per analysis: without this, every pipeline
+ * step re-downloads and re-parses (or re-OCRs) the same file.
+ */
 async function readResumeText(
   client: AnalysesClient,
   row: AnalysisRow,
-  provider: LlmProvider
+  provider: LlmProvider,
+  userId: string
 ): Promise<string> {
+  const cacheKey = `extract:v1:${row.id}`;
+  const cached = await getCachedJson(client, userId, cacheKey);
+  if (typeof cached === "string" && cached.length > 0) return cached;
+
   if (!row.resume_path) throw new PipelineError("INVALID_INPUT", "No resume stored for this analysis.");
   const file = await downloadResume(client, row.resume_path);
 
+  let text: string;
   try {
-    return (await extractResumeText(file)).text;
+    text = (await extractResumeText(file)).text;
   } catch (error) {
     if (error instanceof ExtractError && error.code === "SCANNED_FILE") {
       const ocr = await ocrResumeText(file, provider);
@@ -92,10 +105,14 @@ async function readResumeText(
           "This file looks scanned and we could not read it. Upload a text-based PDF or DOCX."
         );
       }
-      return ocr;
+      text = ocr;
+    } else {
+      throw error;
     }
-    throw error;
   }
+
+  await setCachedJson(client, userId, cacheKey, text, EXTRACT_CACHE_TTL_MS);
+  return text;
 }
 
 function platformOf(row: AnalysisRow): PlatformData | null {
@@ -135,7 +152,7 @@ export async function runNextStep(
   try {
     switch (step) {
       case "parse": {
-        const text = await readResumeText(client, row, deps.provider);
+        const text = await readResumeText(client, row, deps.provider, userId);
         const redacted = redactPersonalData(text);
         const cacheKey = `parse:v1:${hashResumeText(redacted.text)}`;
 
@@ -171,7 +188,7 @@ export async function runNextStep(
             | string
             | undefined,
           parsed: row.parsed_resume as unknown as ParsedResume | undefined,
-          resumeText: await readResumeText(client, row, deps.provider),
+          resumeText: await readResumeText(client, row, deps.provider, userId),
         });
         await saveResult(client, analysisId, userId, {
           platformData: platform as unknown as Json,
@@ -182,7 +199,7 @@ export async function runNextStep(
       case "score": {
         const role = getRole(row.target_role_id);
         if (!role) throw new PipelineError("INVALID_INPUT", "Unknown role.");
-        const text = await readResumeText(client, row, deps.provider);
+        const text = await readResumeText(client, row, deps.provider, userId);
         const scores = scoreProfile({
           parsed: row.parsed_resume as unknown as ParsedResume,
           resumeText: text,
@@ -194,7 +211,7 @@ export async function runNextStep(
       }
 
       case "match": {
-        const text = await readResumeText(client, row, deps.provider);
+        const text = await readResumeText(client, row, deps.provider, userId);
         const parsed = row.parsed_resume as unknown as ParsedResume;
         const platform = platformOf(row);
         const candidates = config.roles.map((role) => ({
@@ -210,7 +227,7 @@ export async function runNextStep(
       case "suggest": {
         const role = getRole(row.target_role_id);
         if (!role) throw new PipelineError("INVALID_INPUT", "Unknown role.");
-        const text = await readResumeText(client, row, deps.provider);
+        const text = await readResumeText(client, row, deps.provider, userId);
         const cacheKey = `suggest:v1:${hashResumeText(text)}:${role.id}`;
 
         const cached = await getCachedJson(client, userId, cacheKey);
