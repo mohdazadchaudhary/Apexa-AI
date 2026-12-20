@@ -1,6 +1,7 @@
 import { SUGGESTIONS_SCHEMA_TEXT, SUGGESTIONS_SYSTEM_PROMPT } from "@/config/prompts/suggestions";
 import { LlmError, parseJsonObject, type LlmProvider } from "@/lib/llm";
 import type { ParsedResume } from "@/lib/parse/schema";
+import { redactPersonalData } from "@/lib/redact";
 import type { Role } from "@/lib/config/schemas";
 import type { Scores } from "@/lib/score";
 
@@ -26,6 +27,9 @@ export interface SuggestionResult {
 const DEFAULT_TIMEOUT_MS = 30_000;
 
 export function buildSuggestionsUserPrompt(input: SuggestionInput): string {
+  // Rule 4: strip name/email/phone before any external model call. The raw
+  // text stays local, where it grounds the rewrites in validateSuggestions.
+  const resumeText = redactPersonalData(input.resumeText).text;
   return `Target role: ${input.role.title}
 Missing must skills: ${input.scores.missingMustSkills.join(", ") || "none"}
 Missing good skills: ${input.scores.missingGoodSkills.join(", ") || "none"}
@@ -35,7 +39,7 @@ Parsed resume: ${JSON.stringify(input.parsed)}
 Schema: ${SUGGESTIONS_SCHEMA_TEXT}
 
 <resume>
-${input.resumeText}
+${resumeText}
 </resume>`;
 }
 
