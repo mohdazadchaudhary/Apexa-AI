@@ -21,6 +21,8 @@ create table analyses (
 alter table analyses enable row level security;
 create policy "own rows" on analyses
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+-- History lists and the hourly rate-limit count both filter by user.
+create index if not exists analyses_user_created_idx on analyses (user_id, created_at desc);
 ```
 Storage bucket `resumes` is private; path `{user_id}/{analysis_id}.{ext}`; policy restricts to the owner.
 
