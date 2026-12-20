@@ -192,11 +192,6 @@ export default function Home() {
             <div className="mx-auto max-w-4xl space-y-7 text-center">
               {/* The hero is the LCP candidate: it must paint on first HTML, so no opacity-0 motion wrapper here. */}
               <div className="space-y-7">
-                <Badge variant="default" className="px-3 py-1">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden />
-                  From claim to proof
-                </Badge>
-
                 <h1 className="text-5xl font-semibold leading-[0.98] tracking-tight text-foreground sm:text-6xl lg:text-8xl">
                   Know what your
                   <br />
