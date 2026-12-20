@@ -156,7 +156,7 @@ describe.skipIf(!canRun)("analysis pipeline (live Supabase, mocked LLM)", () => 
     const admin = adminClient();
     if (storagePaths.length > 0) await admin.storage.from("resumes").remove(storagePaths);
     for (const id of userIds) await admin.auth.admin.deleteUser(id);
-  });
+  }, 60_000);
 
   it(
     "completes a full analysis end to end (IT-01)",
