@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -28,7 +29,20 @@ import { motionTokens } from "@/lib/motion/tokens";
 import type { AnalysisReport } from "@/lib/report";
 import { cn } from "@/lib/utils";
 
-import { AnalysisReport as AnalysisReportView } from "./analysis-report";
+// The charts are the single heaviest client dependency (~500 KB). They are only
+// needed once an analysis has completed, so load them then - not while the
+// user is still watching the progress card.
+const AnalysisReportView = dynamic(
+  () => import("./analysis-report").then((module) => module.AnalysisReport),
+  {
+    loading: () => (
+      <div
+        className="h-64 animate-pulse rounded-lg border border-border bg-secondary/40"
+        aria-hidden
+      />
+    ),
+  }
+);
 
 const STAGES = [
   { label: "Reading your resume", Icon: FileText },
