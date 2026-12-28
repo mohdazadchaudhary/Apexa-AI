@@ -2,6 +2,7 @@ import Link from "next/link";
 import { KeyRound, Mail } from "lucide-react";
 
 import { requestPasswordReset } from "@/app/actions/auth";
+import { DeveloperCredit } from "@/components/layout/developer-credit";
 import { Logo } from "@/components/layout/logo";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -73,6 +74,9 @@ export default async function ForgotPasswordPage({
           </p>
         </div>
       </div>
+      <footer className="border-t border-border px-4 py-4 text-center text-xs text-muted-foreground">
+        <DeveloperCredit />
+      </footer>
     </main>
   );
 }

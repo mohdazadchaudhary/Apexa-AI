@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { LoginForm } from "@/components/auth/login-form";
+import { DeveloperCredit } from "@/components/layout/developer-credit";
 import { getCurrentUser } from "@/lib/supabase/auth";
 
 async function isGoogleEnabled(): Promise<boolean> {
@@ -37,14 +38,19 @@ export default async function LoginPage({
   const needsConfirmation = error ? /confirm/i.test(error) : false;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background p-4">
-      <LoginForm
-        error={error}
-        message={message}
-        next={next}
-        googleEnabled={googleEnabled}
-        needsConfirmation={needsConfirmation}
-      />
-    </main>
+    <div className="flex min-h-screen flex-col bg-background">
+      <main className="flex flex-1 items-center justify-center p-4">
+        <LoginForm
+          error={error}
+          message={message}
+          next={next}
+          googleEnabled={googleEnabled}
+          needsConfirmation={needsConfirmation}
+        />
+      </main>
+      <footer className="border-t border-border px-4 py-4 text-center text-xs text-muted-foreground">
+        <DeveloperCredit />
+      </footer>
+    </div>
   );
 }

@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 
+import { DeveloperCredit } from "@/components/layout/developer-credit";
 import { ApexaMark } from "@/components/layout/logo";
 
 export function AppFooter() {
   return (
     <footer className="no-print mt-auto border-t border-border bg-card">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
           <ApexaMark className="h-5 w-5" />
           <span className="font-semibold text-foreground">Apexa</span>
           <span>·</span>
@@ -37,6 +39,11 @@ export function AppFooter() {
             Contact
           </Link>
         </nav>
+        </div>
+
+        <div className="mt-4 border-t border-border pt-4 text-xs text-muted-foreground">
+          <DeveloperCredit />
+        </div>
       </div>
     </footer>
   );

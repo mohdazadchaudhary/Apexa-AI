@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, LayoutDashboard, Settings, ShieldCheck, Users, FileStack } from "lucide-react";
 
+import { AppFooter } from "@/components/layout/app-footer";
 import { getAdminSession } from "@/lib/admin/guard";
 
 const LINKS = [
@@ -16,7 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (!session) redirect("/analyze");
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="flex min-h-screen flex-col bg-background">
       <a href="#admin-content" className="skip-link">
         Skip to content
       </a>
@@ -32,7 +33,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </Link>
         </div>
       </header>
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 md:flex-row">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 md:flex-row">
         <aside className="md:w-48 md:shrink-0">
           <nav aria-label="Admin" className="flex gap-1 overflow-x-auto md:flex-col">
             {LINKS.map(({ href, label, Icon }) => (
@@ -51,6 +52,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           {children}
         </main>
       </div>
+      <AppFooter />
     </div>
   );
 }
