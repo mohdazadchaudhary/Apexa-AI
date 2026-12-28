@@ -3,6 +3,7 @@ import { ShieldCheck } from "lucide-react";
 
 import { DeveloperCredit } from "@/components/layout/developer-credit";
 import { ApexaMark } from "@/components/layout/logo";
+import { OrgContact } from "@/components/layout/org-contact";
 
 export function AppFooter() {
   return (
@@ -41,7 +42,8 @@ export function AppFooter() {
         </nav>
         </div>
 
-        <div className="mt-4 border-t border-border pt-4 text-xs text-muted-foreground">
+        <div className="mt-4 flex flex-col items-center gap-2 border-t border-border pt-4 text-center text-xs text-muted-foreground">
+          <OrgContact className="justify-center" />
           <DeveloperCredit />
         </div>
       </div>

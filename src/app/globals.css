@@ -29,6 +29,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-linkedin: var(--linkedin);
 
   /* 8px panels, 6px controls (docs/12-DESIGN-SYSTEM.md) */
   --radius-sm: calc(var(--radius) - 4px);
@@ -74,6 +75,7 @@
   --border: #46323a;
   --input: #46323a;
   --ring: #a78bfa;
+  --linkedin: #70b5f9;
   --surface-shadow: 0 1px 2px rgb(0 0 0 / 40%);
 }
 
@@ -107,6 +109,7 @@
   --border: #ddd0c1;
   --input: #ddd0c1;
   --ring: #7c3aed;
+  --linkedin: #0a66c2;
   --surface-shadow: 0 1px 2px rgb(24 24 27 / 4%);
 }
 

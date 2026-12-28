@@ -7,7 +7,7 @@ export function DeveloperCredit({ className = "" }: { className?: string }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Developed by © Mohd Azad Chaudhary on LinkedIn (opens in a new tab)"
-      className={`inline-flex min-h-6 items-center gap-1.5 rounded-sm font-medium transition-colors hover:text-foreground ${className}`}
+      className={`inline-flex min-h-6 cursor-pointer items-center justify-center gap-1.5 rounded-sm text-center font-medium transition-colors duration-[var(--motion-fast)] hover:text-linkedin ${className}`}
     >
       <svg
         aria-hidden="true"

@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { ORG_CONTACT } from "@/config/contact";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -66,10 +67,10 @@ export default function ContactPage() {
                 <div>
                   <p className="font-medium text-foreground">Email</p>
                   <a
-                    href="mailto:support@apexa.ai"
+                    href={`mailto:${ORG_CONTACT.email}`}
                     className="text-xs font-medium text-primary hover:underline"
                   >
-                    support@apexa.ai
+                    {ORG_CONTACT.email}
                   </a>
                 </div>
               </div>
@@ -79,10 +80,10 @@ export default function ContactPage() {
                 <div>
                   <p className="font-medium text-foreground">Phone</p>
                   <a
-                    href="tel:+919876543210"
+                    href={ORG_CONTACT.phoneHref}
                     className="text-xs font-medium text-primary hover:underline"
                   >
-                    +91 98765 43210
+                    {ORG_CONTACT.phoneDisplay}
                   </a>
                 </div>
               </div>

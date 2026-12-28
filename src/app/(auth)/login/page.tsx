@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 
 import { LoginForm } from "@/components/auth/login-form";
 import { DeveloperCredit } from "@/components/layout/developer-credit";
+import { OrgContact } from "@/components/layout/org-contact";
 import { getCurrentUser } from "@/lib/supabase/auth";
 
 async function isGoogleEnabled(): Promise<boolean> {
@@ -48,7 +49,8 @@ export default async function LoginPage({
           needsConfirmation={needsConfirmation}
         />
       </main>
-      <footer className="border-t border-border px-4 py-4 text-center text-xs text-muted-foreground">
+      <footer className="flex flex-col items-center gap-2 border-t border-border px-4 py-4 text-center text-xs text-muted-foreground">
+        <OrgContact className="justify-center" />
         <DeveloperCredit />
       </footer>
     </div>
